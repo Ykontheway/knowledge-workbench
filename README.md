@@ -1,6 +1,8 @@
-# Knowledge 知识工作台
+# Knowledge Workbench · 知识工作台
 
 配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d1`。
+
+前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
 D1 增加统一入口、服务连接状态和本机开发启动脚本。快照、回放、证据与版本页面复用上游发行源码，来源与修改记录见 [NOTICE](NOTICE)。
 
@@ -80,11 +82,13 @@ PowerShell 先设置上面的 `KNOWLEDGE_PYTHON`，再运行 `node scripts/verif
 
 D1 的实际验收记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。目前在 Linux 隔离环境完成验证；macOS 和 Windows 的启动与进程树清理仍需按 D2 及后续平台工单验证。
 
-## GitHub 发布状态
+## 源码托管与公开预览
 
-本地 Git 仓库已初始化，工作分支为 `aime/d1-workbench-entry`。尚未配置远端仓库，也未发布 GitHub Pages。
+独立前端仓库目标为 `Ykontheway/knowledge-workbench`。工作分支为 `aime/d1-workbench-entry`，首次推送用同一已验证提交初始化新仓库的 `main` 和工作分支；后续开发继续使用工作分支。
 
-D2 准备 Pages 流水线，D7 发布首个在线样例预览；实际目标账号、组织和仓库名待指定。公开发布只上传 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+当前尚未发布 GitHub Pages。D2 准备 Pages 流水线，D7 发布首个在线样例预览；源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+
+本项目暂不发布 npm 或 PyPI 包，也没有复制上游的 PyPI 发布工作流或 Secret。未来如果需要独立的 Python distribution，再确定新的包名与发布权限。
 
 ## 许可
 
