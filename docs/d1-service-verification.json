@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "backend": "knowledge-ykforward==0.1.0",
+  "checks": [
+    "真实包导入中文与空格路径",
+    "真实健康与认证管理读取",
+    "工作台入口可加载",
+    "停掉 Python 后代理报告 offline",
+    "响应无运行时凭据",
+    "测试进程已退出"
+  ],
+  "platform": "linux",
+  "verifiedAt": "2026-11-30T13:28:05.001Z"
+}

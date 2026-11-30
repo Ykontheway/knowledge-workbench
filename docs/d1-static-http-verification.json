@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "scope": "HTTP读取全部静态构建文件并核对内容；不替代浏览器网络加载检查",
+  "files": [
+    {
+      "path": "assets/index-B3M_iTK_.css",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/index-CdQ-IfjQ.js",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytesMatch": true
+    },
+    {
+      "path": "replay.json",
+      "status": 200,
+      "bytesMatch": true
+    }
+  ]
+}

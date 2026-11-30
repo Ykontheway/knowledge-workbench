@@ -1,0 +1,91 @@
+# Knowledge 知识工作台
+
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d1`。
+
+D1 增加统一入口、服务连接状态和本机开发启动脚本。快照、回放、证据与版本页面复用上游发行源码，来源与修改记录见 [NOTICE](NOTICE)。
+
+## 当前可体验的能力
+
+- `#home`：工作台入口与样例快捷导航。
+- `#connection`：真实服务连接状态，可重新检查。
+- 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
+- 本机只读工作台：连接真实服务后查看管理接口提供的内容。
+
+静态预览禁用本机连接检查及真实更新入口。个人资料导入 UI、任务交接和 AI 客户端配置仍按后续工单开发；上游已有页面的复用不等于这些新能力已经完成。
+
+## 安装前端依赖
+
+需要 Node.js 22.12 或以上，以及 pnpm 12.4.2。前端依赖使用上游已提交的锁文件。
+
+```sh
+cd web
+pnpm install --frozen-lockfile
+cd ..
+```
+
+## 查看静态样例
+
+```sh
+pnpm build:preview
+pnpm preview
+```
+
+打开终端显示的地址，例如 `http://127.0.0.1:4173/#home`。构建输出为 `web/dist-preview/`，使用相对资源地址和 hash 路由，可用于后续 GitHub Pages 发布。直接双击 `index.html` 会受浏览器本地文件限制，应使用静态 HTTP 服务。
+
+## 连接真实 Python 服务
+
+需要 Python 3.11 或以上。开发阶段暂由开发者安装运行时；内置 Python 的桌面安装包按后续计划提供。
+
+macOS / Linux：
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-local.txt
+KNOWLEDGE_PYTHON="$PWD/.venv/bin/python" pnpm dev:local
+```
+
+Windows PowerShell：
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
+$env:KNOWLEDGE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+pnpm dev:local
+```
+
+打开 `http://127.0.0.1:5173/#home`。脚本默认把公开样例导入独立的 `.knowledge/workbench-demo.db`，启动只读 Python 服务，再启动工作台。访问密钥在每次启动时随机生成，只通过服务进程环境传递，不写入文件或浏览器。
+
+可以指定已有数据库与两个不同的端口；参数以独立数组传递，支持空格路径：
+
+```sh
+pnpm dev:local --database "资料库/knowledge.db" --api-port 8001 --web-port 5174
+```
+
+指定的数据库必须已存在。若只启动 `pnpm dev`，工作台仍能展示样例，但连接检查会显示未配置；连接外部已启动的服务时，需要通过进程环境提供 `KNOWLEDGE_MANAGEMENT_ORIGIN` 与匹配的 `KNOWLEDGE_API_KEY`。不要把密钥放在 `VITE_*` 变量中。
+
+## 验证
+
+```sh
+pnpm verify
+pnpm verify:preview
+```
+
+完整真实服务检查使用隔离临时数据库：
+
+```sh
+KNOWLEDGE_PYTHON="$PWD/.venv/bin/python" node scripts/verify-service.mjs
+```
+
+PowerShell 先设置上面的 `KNOWLEDGE_PYTHON`，再运行 `node scripts/verify-service.mjs`。它检查真实健康、认证管理读取、断开状态及凭据边界，并将结果写入 `docs/d1-service-verification.json`。
+
+D1 的实际验收记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。目前在 Linux 隔离环境完成验证；macOS 和 Windows 的启动与进程树清理仍需按 D2 及后续平台工单验证。
+
+## GitHub 发布状态
+
+本地 Git 仓库已初始化，工作分支为 `aime/d1-workbench-entry`。尚未配置远端仓库，也未发布 GitHub Pages。
+
+D2 准备 Pages 流水线，D7 发布首个在线样例预览；实际目标账号、组织和仓库名待指定。公开发布只上传 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+
+## 许可
+
+Apache-2.0。上游来源为 [knowledge-ykforward 0.1.0](https://pypi.org/project/knowledge-ykforward/0.1.0/) 与 [knowledge 仓库](https://github.com/Ykontheway/knowledge)。保留 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。

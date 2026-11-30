@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "signal": "SIGTERM",
+  "platform": "linux",
+  "launcherAndChildrenExited": true,
+  "portsClosed": {
+    "8137": true,
+    "5173": true
+  }
+}

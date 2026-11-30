@@ -1,0 +1,11 @@
+Knowledge Workbench，D1 开发版
+
+本项目复用 knowledge-ykforward 0.1.0 源码发行包中的 web/ 与 demo/。
+上游作者：Ykontheway
+上游仓库：https://github.com/Ykontheway/knowledge
+发行包：https://pypi.org/project/knowledge-ykforward/0.1.0/
+上游许可：Apache License 2.0，完整文本保存在 LICENSE。
+
+本次修改包括：工作台入口、只读连接状态、哈希路由接入、本机开发启动脚本、D1 验收与发布说明。
+原有快照、回放数据、校验器和业务页面来自上游，保留其原有署名和许可。
+本项目不是上游作者官方发布的桌面产品。
