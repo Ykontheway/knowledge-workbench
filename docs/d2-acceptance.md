@@ -27,13 +27,15 @@ PyInstaller 固定为 6.16.0，生成包含 Python、Knowledge 与 HTTP 依赖�
 - 本机诊断页：页面与资源加载通过，无明显溢出、遮挡或控制台错误。
 - 本地静态诊断页：视觉正常；自动浏览器网络检查仍为 `inconclusive / no_network_requests_observed`，不计为通过。独立 HTTP 入口、资源、字体、回放与 hash 刷新检查通过；部署后继续补验。
 
-远端平台/Pages 执行记录在本轮运行结束后回填；未取得实际结果的检查不计为通过。
+首轮远端验证中，三平台的系统 Python 与打包运行时实际起停均通过。产物保存阶段发现 Windows 默认编码不能写入中文清单，以及隐藏目录被上传步骤过滤；清单改为显式 UTF-8，归档改为非隐藏的 `verification/runtime-samples/`，随后重跑三平台流水线。最终记录在本轮结束后回填。
 
 ## 远端验证与 Pages
 
 `d2-runtime.yml` 在 Linux、macOS 与 Windows 上分别验证系统 Python 和打包程序。实际记录保存在对应 CI artifact，测试小样另以 tar.gz 与 SHA-256 清单保存。流水线产物不是正式安装包。
 
 `pages-trial.yml` 只发布 `web/dist-preview/` 的合成样例，检查匿名访问、仓库子路径、字体与回放资源、hash 路由刷新。试发布使用 `github-pages` 环境与同次构建的产物；环境保护规则应限制允许部署的分支。该做法依据 GitHub 官方自定义 Pages 工作流说明。::cite[109]
+
+Pages 首次试发布 [46565575285](https://github.com/Ykontheway/knowledge-workbench/actions/runs/46565575285) 已成功，部署提交为 `b753b3212f2726369c1e82cf59c38c941c624a71`。试运行地址为 [Knowledge Workbench](https://ykontheway.github.io/knowledge-workbench/)。匿名 HTTP、资源/字体、回放数据、子路径和 hash 刷新通过；公开诊断页与回放页视觉正常、无控制台错误，自动浏览器网络检查仍为 `inconclusive`，不计为通过。
 
 原核心仓库的 PR #16、`main`、PyPI 与 Release 不在本次 D2 执行范围。新前端仓库的 `main` 仍保留 D1 基线，D2 在现有工作分支开发；正式首周检索→证据流程按 D7 完成。
 

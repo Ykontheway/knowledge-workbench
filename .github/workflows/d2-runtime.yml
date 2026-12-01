@@ -64,7 +64,7 @@ jobs:
         with:
           name: d2-runtime-sample-${{ matrix.os }}
           path: |
-            .runtime/*.tar.gz
-            .runtime/*.json
+            verification/runtime-samples/*.tar.gz
+            verification/runtime-samples/*.json
           if-no-files-found: error
           retention-days: 7
