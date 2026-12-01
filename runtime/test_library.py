@@ -7,6 +7,7 @@ import os
 import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from uuid import uuid4
 
@@ -65,7 +66,7 @@ class LibraryTests(unittest.TestCase):
         self.assertNotEqual(first["items"][0]["id"], second["items"][0]["id"])
         self.assertNotEqual(first["items"][0]["checksum"], second["items"][0]["checksum"])
         self.assertEqual(before, hashlib.sha256(self.database.read_bytes()).hexdigest())
-        with self.store.connect() as connection:
+        with closing(self.store.connect()) as connection:
             with self.assertRaises(sqlite3.OperationalError):
                 connection.execute("DELETE FROM documents")
 
