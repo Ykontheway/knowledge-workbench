@@ -1,15 +1,17 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d1`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d2`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
 D1 增加统一入口、服务连接状态和本机开发启动脚本。快照、回放、证据与版本页面复用上游发行源码，来源与修改记录见 [NOTICE](NOTICE)。
 
+D2 增加运行环境诊断、实际词法上下文能力检查、Python 打包小样、三平台验证与 Pages 样例试发布流水线。实际运行结果与剩余限制见 [docs/d2-acceptance.md](docs/d2-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
-- `#connection`：真实服务连接状态，可重新检查。
+- `#connection`：真实连接与管理/词法上下文能力状态，可重新检查；展示启动时 Python、FTS5 与 MCP 依赖检测。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
@@ -67,6 +69,8 @@ pnpm dev:local --database "资料库/knowledge.db" --api-port 8001 --web-port 51
 
 ## 验证
 
+先设置 `KNOWLEDGE_PYTHON`，执行 `pnpm diagnose` 可获得不包含凭据和路径的运行时报告。FTS5 检查会在内存库创建全文表、写入样例并执行匹配；外部服务所属 Python 没有检测时显示“未验证”。MCP 依赖能导入不表示 AI 客户端已接入。
+
 ```sh
 pnpm verify
 pnpm verify:preview
@@ -80,13 +84,32 @@ KNOWLEDGE_PYTHON="$PWD/.venv/bin/python" node scripts/verify-service.mjs
 
 PowerShell 先设置上面的 `KNOWLEDGE_PYTHON`，再运行 `node scripts/verify-service.mjs`。它检查真实健康、认证管理读取、断开状态及凭据边界，并将结果写入 `docs/d1-service-verification.json`。
 
-D1 的实际验收记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。目前在 Linux 隔离环境完成验证；macOS 和 Windows 的启动与进程树清理仍需按 D2 及后续平台工单验证。
+D1 的历史记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。D2 新增 `pnpm verify:runtime`，检查真实导入、能力探测、重复启动、正常停止及原端口重启，结果保存到被 Git 忽略的 `verification/`。CI 会在 Linux、macOS 与 Windows 分别运行系统 Python 和打包小样验证，实际结果见 D2 验收记录。
+
+## Python 打包小样
+
+按当前平台安装构建依赖，再生成包含解释器和依赖的目录：
+
+```sh
+"$KNOWLEDGE_PYTHON" -m pip install -r runtime/requirements-build.txt
+pnpm build:runtime
+```
+
+PowerShell 使用 `& $env:KNOWLEDGE_PYTHON -m pip install -r runtime/requirements-build.txt`。打包输出为 `.runtime/dist/knowledge-runtime/`，Windows 的程序带 `.exe` 后缀。指定该程序后，`dev:local` 与 `verify:runtime` 使用内置解释器，不再调用系统 Python：
+
+```sh
+KNOWLEDGE_RUNTIME="$PWD/.runtime/dist/knowledge-runtime/knowledge-runtime" pnpm verify:runtime
+```
+
+PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowledge-runtime\knowledge-runtime.exe).Path` 后运行 `pnpm verify:runtime`。同样可以运行 `pnpm dev:local` 查看连接页。
+
+这是运行时可行性小样，仍需要 Node 运行前端启动器；不包含 Electron 或桌面安装流程。各平台在自身运行器构建，尚未验证最低 OS、签名、公证、安装和升级。完整桌面分发按后续工单开发。
 
 ## 源码托管与公开预览
 
 独立前端仓库目标为 `Ykontheway/knowledge-workbench`。工作分支为 `aime/d1-workbench-entry`，首次推送用同一已验证提交初始化新仓库的 `main` 和工作分支；后续开发继续使用工作分支。
 
-当前尚未发布 GitHub Pages。D2 准备 Pages 流水线，D7 发布首个在线样例预览；源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+D2 的 Pages 试发布使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。试发布结果见 D2 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
 本项目暂不发布 npm 或 PyPI 包，也没有复制上游的 PyPI 发布工作流或 Secret。未来如果需要独立的 Python distribution，再确定新的包名与发布权限。
 

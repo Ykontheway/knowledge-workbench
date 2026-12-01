@@ -1,0 +1,3 @@
+knowledge-ykforward[api]==0.1.0
+pyinstaller==6.16.0
+backports.tarfile==1.2.0

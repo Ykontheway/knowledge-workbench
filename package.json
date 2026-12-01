@@ -1,6 +1,6 @@
 {
   "name": "knowledge-workbench-project",
-  "version": "0.1.0-d1",
+  "version": "0.1.0-d2",
   "private": true,
   "description": "配合 knowledge-ykforward 的本机知识工作台与公开样例预览",
   "license": "Apache-2.0",
@@ -13,6 +13,12 @@
     "preview": "pnpm --dir web preview:replay --host 127.0.0.1",
     "test": "pnpm --dir web test",
     "verify": "pnpm --dir web verify",
-    "verify:preview": "pnpm --dir web verify:preview"
+    "verify:preview": "pnpm --dir web verify:preview",
+    "diagnose": "node scripts/diagnose.mjs",
+    "build:runtime": "node scripts/build-runtime.mjs",
+    "verify:runtime": "node scripts/verify-runtime.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

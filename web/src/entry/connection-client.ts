@@ -1,5 +1,6 @@
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { CONNECTION_STATES, type ConnectionReport } from "./connection-types";
+import { CAPABILITY_STATES, parseRuntimeDiagnostic } from "./diagnostic-types";
 
 export async function checkConnection(signal: AbortSignal): Promise<ConnectionReport> {
   const response = await fetch("/__workbench/status", {
@@ -21,5 +22,12 @@ export async function checkConnection(signal: AbortSignal): Promise<ConnectionRe
   if (value.state === "ready" && (value.backendVersion !== "0.1.0" || !value.serviceOrigin)) {
     throw new Error("invalid_connection_report");
   }
-  return value as unknown as ConnectionReport;
+  if (value.capabilities !== undefined) {
+    const capabilities = value.capabilities as Record<string, unknown> | null;
+    if (!capabilities || typeof capabilities !== "object" ||
+        !["managementRead", "lexicalContext"].every(key => CAPABILITY_STATES.includes(capabilities[key] as typeof CAPABILITY_STATES[number]))) throw new Error("invalid_capabilities");
+  }
+  if (value.runtime !== undefined && value.runtime !== null && !parseRuntimeDiagnostic(value.runtime)) throw new Error("invalid_runtime_report");
+  return { state: value.state, backendVersion: value.backendVersion, serviceOrigin: value.serviceOrigin, checkedAt: value.checkedAt,
+    capabilities: value.capabilities, runtime: parseRuntimeDiagnostic(value.runtime) } as ConnectionReport;
 }

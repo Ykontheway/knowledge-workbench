@@ -32,6 +32,8 @@ describe("服务连接页面", () => {
     expect(container.textContent).toContain("样例体验，无需连接");
     expect(transport).not.toHaveBeenCalled();
     expect(container.querySelector("button")).toBeNull();
+    expect(container.textContent).toContain("不检查访问者电脑");
+    expect(container.textContent).toContain("未验证");
   });
   it("服务连接后可以进入真实工作台，断开后重新检查会移除成功入口", async () => {
     const transport = vi.fn<typeof fetch>().mockResolvedValueOnce(json(ready)).mockRejectedValueOnce(new Error("network"));
@@ -50,5 +52,13 @@ describe("服务连接页面", () => {
     const container = await render(false);
     expect(container.textContent).toContain("服务可达，读取需要授权");
     expect(container.querySelector("a[href='#lifecycle/jobs']")).toBeNull();
+  });
+  it("服务可读但检索不可用时如实呈现，外部 Python 不被推断为可用", async () => {
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(json({ ...ready, capabilities: { managementRead: "available", lexicalContext: "unavailable" }, runtime: null })));
+    const container = await render(false);
+    const section = container.querySelector("section[aria-label='运行环境诊断']")!;
+    expect(section.textContent).toContain("不可用");
+    expect(section.textContent).toContain("外部服务的运行时未检测");
+    expect(section.textContent).toContain("未验证");
   });
 });

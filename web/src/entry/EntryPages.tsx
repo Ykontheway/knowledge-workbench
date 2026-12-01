@@ -1,7 +1,8 @@
 import { ArrowUpRight, BookOpen, CheckCircle2, Database, GitCompare, Layers, PlugZap, RefreshCw, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
-import { EXPECTED_BACKEND_VERSION, type ConnectionReport, type ConnectionState } from "./connection-types";
+import { EXPECTED_BACKEND_VERSION, WORKBENCH_VERSION, type ConnectionReport, type ConnectionState } from "./connection-types";
 import { useConnection } from "./useConnection";
+import { DiagnosticDetails } from "./DiagnosticDetails";
 
 const copy: Record<ConnectionState, { title: string; description: string }> = {
   ready: { title: "本机服务已连接", description: "健康检查与管理读取均已通过，可以进入本机只读工作台。" },
@@ -21,6 +22,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D2 流水线试运行 · 固定公开样例。真实资料导入、AI 工具接入与桌面安装按后续计划提供。</div>}
       {page === "home" ? (
         <>
           <section className="grid gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm md:grid-cols-5 md:p-10">
@@ -74,7 +76,8 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
         {!preview && report?.state === "ready" && !checking && <a href="#lifecycle/jobs" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">进入本机只读工作台 <ArrowUpRight size={16} /></a>}
         {page === "connection" && <div className="mt-6 border-t border-stone-100 pt-5"><p className="text-sm leading-6 text-stone-600">本机运行方法见项目 README。当前开发版检查服务健康与管理读取；个人资料导入界面和 AI 客户端配置将在后续开发。</p><a href="#replay/guide" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">先探索只读样例 <ArrowUpRight size={15} /></a></div>}
       </section>
-      <footer className="flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-5 text-xs text-stone-500"><span>工作台 0.1.0-d1 · knowledge-ykforward {EXPECTED_BACKEND_VERSION}</span><span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} />{preview ? "样例模式 · 个人资料保留在本机" : "只读连接 · 以检查结果为准"}</span></footer>
+      {page === "connection" && <DiagnosticDetails report={report} preview={preview} />}
+      <footer className="flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-5 text-xs text-stone-500"><span>工作台 {WORKBENCH_VERSION} · knowledge-ykforward {EXPECTED_BACKEND_VERSION}</span><span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} />{preview ? "样例模式 · 个人资料保留在本机" : "只读连接 · 以检查结果为准"}</span></footer>
     </div>
   );
 }
