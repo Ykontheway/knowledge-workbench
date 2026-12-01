@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, realpath, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
@@ -8,7 +8,8 @@ import { resolve } from "node:path";
 import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
-const temporary = await mkdtemp(resolve(tmpdir(), "knowledge-d3-"));
+// 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d3-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -72,7 +73,7 @@ try {
   const sourcesResponse = await fetch(`${libraryUrl}/sources?limit=1&offset=0`);
   assert.equal(sourcesResponse.status, 200, "library_sources_unavailable");
   const sources = await sourcesResponse.json();
-  assert.equal(sources.total, 1); assert.equal(sources.library.databasePath, database);
+  assert.equal(sources.total, 1); assert.equal(await realpath(sources.library.databasePath), await realpath(database));
   assert.equal(sources.library.mode, "live"); assert.equal(sources.items[0].versionCount, 1);
   const documents = await (await fetch(`${libraryUrl}/documents?limit=1&offset=0&source_id=${sources.items[0].id}`)).json();
   assert.equal(documents.total, 1); assert.equal(documents.items[0].sourceId, sources.items[0].id);

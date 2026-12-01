@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import sqlite3
 import tempfile
 import unittest
@@ -22,9 +23,11 @@ from workbench_server import add_library_routes
 class LibraryTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="knowledge-d3-")
-        self.root = Path(self.temporary.name) / "中文 空格 ?#%"
+        # Windows 不允许文件名含 ?；各平台保留合法的 URI 编码边界字符。
+        special = "#%" if os.name == "nt" else "?#%"
+        self.root = Path(self.temporary.name).resolve() / f"中文 空格 {special}"
         self.root.mkdir()
-        self.database = self.root / "资料库 ?#%.db"
+        self.database = self.root / f"资料库 {special}.db"
         self.engine = create_sqlite_engine(URL.create("sqlite+pysqlite", database=str(self.database)).render_as_string(hide_password=False))
         create_schema(self.engine)
         self.library = KnowledgeLibrary(create_session_factory(self.engine))
