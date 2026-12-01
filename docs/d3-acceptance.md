@@ -2,7 +2,7 @@
 
 执行日期：2026-12-01。前端版本：`0.1.0-d3`。Python 包保持 `knowledge-ykforward[api]==0.1.0`。
 
-状态：D3 开发与 Linux 本地验收完成。代码在 `aime/d1-workbench-entry` 本地提交，尚未推送；D3 的 macOS／Windows 流水线及 GitHub Pages 更新尚未执行。D2 历史记录保持原样。
+状态：D3 已推送到 `aime/d1-workbench-entry`，Linux x64、macOS arm64 与 Windows x64 的系统 Python、SQLite 专项与打包运行时验证全部通过，GitHub Pages 已更新。尚未合并 main。D2 历史记录保持原样。
 
 ## 本日范围与实现
 
@@ -47,10 +47,28 @@
 
 持久摘要见 [d3-verification.json](d3-verification.json)。原始运行记录位于被 Git 忽略的 `verification/d3-linux-x64-python.json`、`verification/d3-linux-x64-frozen.json` 与 `verification/d3-preview-http.json`，可按 README 命令重新生成。
 
+## 远端验证与公开 Pages
+
+首次推送提交为 `4e7826486a709c154ade7a0e932f901a6b6fe233`。运行时首轮发现 macOS `/var` 符号链接和 Windows 临时目录短文件名使 Node 与 Python 路径表示不同；验证改为比较真实路径。测试文件名按平台保留合法的 URI 编码字符。后续 Windows 运行在测试清理阶段发现 SQLite 连接未显式关闭，写入拒绝测试增加 `closing`，再重新执行三平台验证。
+
+最终运行时流水线 [46596981920](https://github.com/Ykontheway/knowledge-workbench/actions/runs/46596981920) 为 success，验证提交为 `7dbbd4f4795012e07f5720132a1bbc41f9545d3c`。各平台均完成真实导入、来源与文档列表、只读与身份检查、起停及隔离 PATH 下的打包运行时验证：
+
+| 实际运行器 | Node | Python | SQLite 专项 | 系统运行时 | 打包运行时 |
+| --- | --- | --- | --- | --- | --- |
+| Linux x64 | 22.23.4 | 3.11.18 | 8 项通过 | 通过 | 通过 |
+| macOS arm64 | 22.23.4 | 3.11.9 | 8 项通过 | 通过 | 通过 |
+| Windows x64 | 22.23.4 | 3.11.9 | 8 项通过 | 通过 | 通过 |
+
+六份实际运行记录已从最终 CI artifact 读取并回填 `d3-verification.json`。这些结果来自 GitHub 运行器，用户 Mac 上的开发工具链未做安装或升级；未验证 Intel Mac 或目标最低系统版本。打包产物仍是运行时小样，未验收桌面安装、签名、公证或升级。
+
+Pages 流水线 [46596202701](https://github.com/Ykontheway/knowledge-workbench/actions/runs/46596202701) 为 success，部署提交为 `4e7826486a709c154ade7a0e932f901a6b6fe233`；后续修复只涉及运行时测试与文档，公开前端产物相同。公开入口为 [D3 资料库样例](https://ykontheway.github.io/knowledge-workbench/#library?mode=sample)。
+
+部署的 17 个文件已与 D3 静态构建逐字节核对，含 JS、CSS、字体与回放资源。云端浏览器实际检查每页 2 条、下一页展示第 3—4 项、样例版本信息与原文展开；本机模式深链接显示阻断提示且无资料表格。Performance 记录只观察到同源资源，未观察到本机 API 请求；仍不把这一观察记作完整网络抓取通过。
+
 ## 交付状态与下一日
 
-D3 的 macOS／Windows CI 已加入相同列表与起停检查，尚未远端运行。D2 三平台成功记录仅属于 D2，不作为 D3 实测结论。当前 PyInstaller 输出仍为运行时小样，不包含桌面安装、签名、公证或升级验收。
+D3 使用上述独立的三平台记录；D2 三平台记录保持为历史证据。当前 PyInstaller 输出仍为运行时小样，不包含桌面安装、签名、公证或升级验收。
 
-本轮未推送、合并、更新 GitHub Pages 或发布 npm／PyPI 包。GitHub Pages 仍为 D2；临时静态站点仅用于 D3 验收。结束时已停止本轮开发服务并释放浏览器会话。
+D3 推送与自动 Pages 更新已完成，尚未合并 main，未发布 npm／PyPI 包。临时静态站点保留为早期验收记录，公开体验使用 GitHub Pages。开发服务已停止，浏览器会话已释放。
 
 D4 接续单文件导入：选择文件、展示导入状态与结果，再刷新 D3 资料库列表。写入入口、失败提示和公开样例导入演示按 D4 范围开发。

@@ -99,7 +99,7 @@ KNOWLEDGE_PYTHON="$PWD/.venv/bin/python" node scripts/verify-service.mjs
 
 PowerShell 先设置上面的 `KNOWLEDGE_PYTHON`，再运行 `node scripts/verify-service.mjs`。它检查真实健康、认证管理读取、断开状态及凭据边界，并将结果写入 `docs/d1-service-verification.json`。
 
-D1 的历史记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。`pnpm verify:runtime` 检查真实导入、能力探测、来源与文档列表、资料库身份、读取前后数据库 SHA-256、重复启动、正常停止及原端口重启，结果保存到被 Git 忽略的 `verification/`。CI 已配置 Linux、macOS 与 Windows 的系统 Python 和打包小样验证；D3 当前实际执行平台为 Linux x64，D2 的三平台结果仅作为历史证据。
+D1 的历史记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。`pnpm verify:runtime` 检查真实导入、能力探测、来源与文档列表、资料库身份、读取前后数据库 SHA-256、重复启动、正常停止及原端口重启，结果保存到被 Git 忽略的 `verification/`。D3 已在 Linux x64、macOS arm64 与 Windows x64 通过系统 Python、SQLite 专项与打包小样验证；六份实际运行记录见 [docs/d3-verification.json](docs/d3-verification.json)。
 
 D3 的 SQLite 专项测试使用临时资料库：
 
@@ -131,13 +131,13 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 在 `aime/d1-workbench-entry` 分支开发，本轮完成本地提交，尚未推送；`main` 暂保留 D1 基线。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线，尚未合并 D3。
 
-D2 的 Pages 试发布使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。试发布结果见 D2 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
-[打开 D2 固定样例试运行](https://ykontheway.github.io/knowledge-workbench/)。该站点无需登录，展示快照与只读回放；不会连接访问者的本机资料库。
+[打开 D3 资料库样例](https://ykontheway.github.io/knowledge-workbench/#library?mode=sample)。该站点无需登录，展示资料库快照与只读回放；不会连接访问者的本机资料库。
 
-D3 临时静态验收站点为 [资料库样例](https://55ee54067a0f.aime-app.bytedance.net/#library?mode=sample)，仅供本轮检查，不代表 GitHub Pages 已更新。公开构建支持样例资料库，本机模式深链接会被阻断。D3 推送、合并及 Pages 更新尚未执行。
+D3 Pages 已通过发布、17 个部署文件与构建内容核对、分页与原文展开检查。公开构建的本机模式深链接会被阻断。自动网络抓取未得到确定结果，仍保留该限制；具体证据见验收记录。
 
 本项目暂不发布 npm 或 PyPI 包，也没有复制上游的 PyPI 发布工作流或 Secret。未来如果需要独立的 Python distribution，再确定新的包名与发布权限。
 

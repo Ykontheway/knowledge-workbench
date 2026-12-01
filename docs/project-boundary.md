@@ -18,7 +18,7 @@
 
 上游发行源码对应提交为 `206491a555fc282b9bedbf434428440bcd43ebf9`。前端复用发行包的 `web/` 与 `demo/`，并保留 Apache-2.0 LICENSE 和 NOTICE；没有复制上游完整 Git 历史。
 
-D1 已完成独立前端推送，D2 已完成三平台原型验证与前端 Pages 样例试发布。D3 当前为本地开发提交，尚未推送或更新 Pages；未执行上游 PR #16 合并、GitHub Release 或 PyPI 发布。上游 README、CHANGELOG、迁移与发布说明的发布记录回填，仍是核心仓库的单独后续任务。
+D1 已完成独立前端推送，D2 已完成三平台原型验证与前端 Pages 样例试发布。D3 已推送开发分支，通过三平台验证并更新前端 Pages；尚未合并前端 main，未执行上游 PR #16 合并、GitHub Release 或 PyPI 发布。上游 README、CHANGELOG、迁移与发布说明的发布记录回填，仍是核心仓库的单独后续任务。
 
 ## 本机使用与后续升级
 
