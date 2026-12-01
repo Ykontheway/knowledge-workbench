@@ -1,0 +1,284 @@
+{
+  "passed": true,
+  "run": {
+    "conclusion": "success",
+    "headSha": "e1e67f1863111972f467c504e60c58c909241b9e",
+    "status": "completed",
+    "url": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/46566415679"
+  },
+  "records": [
+    {
+      "passed": true,
+      "platform": "darwin",
+      "architecture": "arm64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-01T03:10:03.263Z"
+    },
+    {
+      "passed": true,
+      "platform": "darwin",
+      "architecture": "arm64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-01T03:10:43.871Z"
+    },
+    {
+      "passed": true,
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.18",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-01T03:10:42.290Z"
+    },
+    {
+      "passed": true,
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.18",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-01T03:10:12.497Z"
+    },
+    {
+      "passed": true,
+      "platform": "win32",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "win32",
+        "architecture": "amd64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-01T03:10:35.958Z"
+    },
+    {
+      "passed": true,
+      "platform": "win32",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "win32",
+        "architecture": "amd64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-01T03:11:12.112Z"
+    }
+  ],
+  "samples": [
+    {
+      "manifest": {
+        "file": "knowledge-runtime-d2-darwin-arm64.tar.gz",
+        "sha256": "7eb746407ea48e8c1133a53b4143523564743085ccecadb8948c53eff9174166",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "purpose": "D2 测试小样，非安装版"
+      },
+      "downloadVerified": true,
+      "archiveEntryVerified": true
+    },
+    {
+      "manifest": {
+        "file": "knowledge-runtime-d2-linux-x86_64.tar.gz",
+        "sha256": "07c883b54635ce99b3b61aed0fd83c72bd2d82cc94649400c18e9969564814b2",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "purpose": "D2 测试小样，非安装版"
+      },
+      "downloadVerified": true,
+      "archiveEntryVerified": true
+    },
+    {
+      "manifest": {
+        "file": "knowledge-runtime-d2-win32-amd64.tar.gz",
+        "sha256": "6222aece35d3355df50c4502ad1fdfce5fd802cc9b47099efbf4ca9e43151bb1",
+        "platform": "win32",
+        "architecture": "amd64",
+        "purpose": "D2 测试小样，非安装版"
+      },
+      "downloadVerified": true,
+      "archiveEntryVerified": true
+    }
+  ],
+  "pages": {
+    "passed": true,
+    "url": "https://ykontheway.github.io/knowledge-workbench/",
+    "checks": [
+      "匿名 HTTP 访问",
+      "仓库子路径下的入口与资源",
+      "公开回放资源",
+      "hash 路由刷新"
+    ],
+    "files": [
+      {
+        "file": "index.html",
+        "status": 200
+      },
+      {
+        "file": "replay.json",
+        "status": 200
+      },
+      {
+        "file": "favicon.svg",
+        "status": 200
+      },
+      {
+        "file": "assets/index-aXrKcwfu.js",
+        "status": 200
+      },
+      {
+        "file": "assets/index-B3M_iTK_.css",
+        "status": 200
+      }
+    ],
+    "verifiedAt": "2026-12-01T03:03:18.824Z",
+    "scope": "HTTP 与资源检查；不替代浏览器渲染和交互验证"
+  }
+}

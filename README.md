@@ -107,7 +107,7 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库目标为 `Ykontheway/knowledge-workbench`。工作分支为 `aime/d1-workbench-entry`，首次推送用同一已验证提交初始化新仓库的 `main` 和工作分支；后续开发继续使用工作分支。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D2 代码与验收记录位于 `aime/d1-workbench-entry`，`main` 暂保留 D1 基线；合并另行执行。
 
 D2 的 Pages 试发布使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。试发布结果见 D2 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
