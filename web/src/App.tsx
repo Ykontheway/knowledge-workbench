@@ -6,6 +6,8 @@ import { TraceabilityPage } from "./TraceabilityPage";
 import { VersionDiffPage } from "./VersionDiffPage";
 import { PreviewRouteNotice } from "./PreviewRouteNotice";
 import { EntryPages } from "./entry/EntryPages";
+import { LibraryPage } from "./library/LibraryPage";
+import { libraryHash } from "./library/route";
 import { initialHash, isReplayPreview, previewRouteAllowed } from "./preview";
 import { EvaluationPage } from "./evaluation/EvaluationPage";
 import { GuidePage } from "./evaluation/GuidePage";
@@ -59,6 +61,7 @@ const App: React.FC = () => {
   const handleViewChange = (view: View) => {
     if (typeof window === "undefined") return;
     if (view === "home" || view === "connection") window.location.hash = `#${view}`;
+    else if (view === "library") window.location.hash = libraryHash({ mode: preview || managementMode === "replay" ? "sample" : "live" });
     else if (view === "lifecycle") window.location.hash = lifecycleEntryHash({ mode: managementMode });
     else if (view === "evaluation") window.location.hash = evaluationHash({ mode: managementMode });
     else if (view === "guide") window.location.hash = guideHash({ mode: managementMode });
@@ -77,6 +80,8 @@ const App: React.FC = () => {
     <EntryPages page={route.view} preview={preview} />
   ) : route.view === "changes" ? (
     <ChangesPage navigate={navigate} route={route} />
+  ) : route.view === "library" ? (
+    <LibraryPage route={route} preview={preview} />
   ) : isLifecycleRoute(route) ? (
     <LifecyclePage navigate={navigate} route={route} />
   ) : isEvaluationRoute(route) ? (
@@ -104,7 +109,7 @@ const App: React.FC = () => {
         {content}
       </Layout>
   );
-  return route.view === "home" || route.view === "connection"
+  return route.view === "home" || route.view === "connection" || route.view === "library"
     ? layout : <ManagementRuntimeProvider mode={runtimeMode}>{layout}</ManagementRuntimeProvider>;
 };
 

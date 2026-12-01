@@ -1,8 +1,9 @@
 import type { ManagementMode } from "./mode";
 import type { JobStatus } from "./types";
+import { parseLibraryRoute, type LibraryRoute } from "../library/route";
 
 export type DemoView = "overview" | "trace" | "diff";
-export type View = DemoView | "home" | "connection" | "lifecycle" | "evaluation" | "guide" | "changes";
+export type View = DemoView | "home" | "connection" | "library" | "lifecycle" | "evaluation" | "guide" | "changes";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INTEGER_PATTERN = /^(0|[1-9]\d*)$/;
@@ -128,7 +129,7 @@ export type EvaluationRoute = EvaluationCompareRoute | EvaluationInvalidRoute;
 export type GuideRoute = GuideCompareRoute | GuideInvalidRoute;
 export type ChangesHashRoute = ChangesRoute | ChangesInvalidRoute;
 export type EntryRoute = { readonly view: "home" | "connection" };
-export type HashRoute = EntryRoute | DemoRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
+export type HashRoute = EntryRoute | DemoRoute | LibraryRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
 
 export interface BreadcrumbMeta {
   readonly section: string;
@@ -296,6 +297,7 @@ function parseManagedSegments(segments: readonly string[], rawHash: string, sear
 }
 
 export function parseHashRoute(rawHash: string): HashRoute {
+  if (/^#?library(?:$|[?/%\\\s])/i.test(rawHash)) return parseLibraryRoute(rawHash);
   if (/^#?\/*changes(?:$|[?/%\\\s])/i.test(rawHash)) return parseChangesRoute(rawHash);
   const normalized = rawHash.replace(/^#/, "").trim();
   if (normalized === "home" || normalized === "connection") return { view: normalized };
@@ -404,6 +406,8 @@ export function getBreadcrumbMeta(route: HashRoute): BreadcrumbMeta {
       return { section: "Knowledge", title: "工作台入口", tone: "demo" };
     case "connection":
       return { section: "Knowledge", title: "连接状态", tone: "live" };
+    case "library":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例资料库", title: "资料库浏览", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
     case "overview":
       return { section: "版本快照", title: "总览", tone: "demo" };
     case "trace":

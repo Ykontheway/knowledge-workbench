@@ -4,12 +4,13 @@ import { defineConfig } from "vitest/config";
 import { managementProxy } from "./dev/management-proxy.ts";
 import { mutationProxy } from "./dev/mutation-proxy.ts";
 import { connectionProxy } from "./dev/connection-proxy.ts";
+import { libraryProxy } from "./dev/library-proxy.ts";
 
 // A relative base keeps the build portable: the same dist/ works on GitHub Pages
 // (served under /knowledge/) and on any static host, because routing uses the hash.
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss(), connectionProxy(), managementProxy(), mutationProxy()],
+  plugins: [react(), tailwindcss(), connectionProxy(), libraryProxy(), managementProxy(), mutationProxy()],
   envPrefix: "VITE_",
   server: {
     host: "127.0.0.1",

@@ -1,4 +1,4 @@
-"""D2 独立 Python 运行时小样；诊断结果不包含路径、凭据或原始异常。"""
+"""工作台 Python 运行时；诊断结果不包含路径、凭据或原始异常。"""
 
 from __future__ import annotations
 
@@ -67,8 +67,8 @@ def main() -> int:
         return 1
     try:
         if args.serve:
-            from knowledge.api.server import run_server
-            run_server(args.database, port=args.port, enable_management=True)
+            from workbench_server import run_workbench_server
+            run_workbench_server(args.database, port=args.port)
         else:
             from sqlalchemy.engine import URL
             from knowledge.application import KnowledgeLibrary

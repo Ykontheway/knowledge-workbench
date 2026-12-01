@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
-const temporary = await mkdtemp(resolve(tmpdir(), "knowledge-d2-"));
+const temporary = await mkdtemp(resolve(tmpdir(), "knowledge-d3-"));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -66,6 +67,21 @@ try {
   assert.equal(status.runtime.checks.fts5, "ready");
   assert.equal(status.runtime.frozen, !!process.env.KNOWLEDGE_RUNTIME);
   assert(!/Bearer|KNOWLEDGE_API_KEY/.test(JSON.stringify(status)), "diagnostic_credential_leak");
+  const before = createHash("sha256").update(await readFile(database)).digest("hex");
+  const libraryUrl = `http://127.0.0.1:${webPort}/v1/workbench/library`;
+  const sourcesResponse = await fetch(`${libraryUrl}/sources?limit=1&offset=0`);
+  assert.equal(sourcesResponse.status, 200, "library_sources_unavailable");
+  const sources = await sourcesResponse.json();
+  assert.equal(sources.total, 1); assert.equal(sources.library.databasePath, database);
+  assert.equal(sources.library.mode, "live"); assert.equal(sources.items[0].versionCount, 1);
+  const documents = await (await fetch(`${libraryUrl}/documents?limit=1&offset=0&source_id=${sources.items[0].id}`)).json();
+  assert.equal(documents.total, 1); assert.equal(documents.items[0].sourceId, sources.items[0].id);
+  assert.equal(documents.library.id, sources.library.id); assert(documents.items[0].unitCount > 0);
+  assert(!/Bearer|KNOWLEDGE_API_KEY/.test(JSON.stringify(sources)), "library_credential_leak");
+  assert.equal((await fetch(`${libraryUrl}/sources`, { method: "POST" })).status, 405);
+  assert.equal((await fetch(`${libraryUrl}/sources?database=other.db`)).status, 400);
+  assert.equal((await fetch(`${libraryUrl}/sources`, { headers: { origin: "https://example.com" } })).status, 403);
+  assert.equal(createHash("sha256").update(await readFile(database)).digest("hex"), before, "library_read_modified_database");
   const duplicate = spawnSync(process.execPath, args, { cwd: root, env: process.env, stdio: "ignore", timeout: 15000 });
   assert.equal(duplicate.status, 1, "duplicate_launcher_was_not_rejected");
   assert.equal((await (await fetch(url)).json()).state, "ready", "duplicate_launcher_interrupted_owned_service");
@@ -76,10 +92,10 @@ try {
   await ready(url, restarted);
   await requestStop(restarted);
   assert(await closed(apiPort) && await closed(webPort), "restart_ports_still_open");
-  const result = { passed: true, platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d3", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d2-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d3-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));
