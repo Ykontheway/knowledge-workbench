@@ -173,6 +173,8 @@ Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作�
 
 D3 Pages 已通过发布、17 个部署文件与构建内容核对、分页与原文展开检查。公开构建的本机模式深链接会被阻断。自动网络抓取未得到确定结果，仍保留该限制；具体证据见验收记录。
 
+[打开 D4 临时导入样例](https://eeb0c62914b1.aime-app.bytedance.net/#import?mode=sample)。此为固定公开快照演示，已检查选择样例、查看结果、进入来源版本列表与本机入口阻断；17 个部署文件与构建内容一致。该地址不代表 GitHub Pages 已更新，自动网络检查仍未得到确定结果。
+
 本项目暂不发布 npm 或 PyPI 包，也没有复制上游的 PyPI 发布工作流或 Secret。未来如果需要独立的 Python distribution，再确定新的包名与发布权限。
 
 ## 许可

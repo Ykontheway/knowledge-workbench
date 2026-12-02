@@ -13,7 +13,154 @@
     "passed": 95,
     "files": 17,
     "command": "pnpm verify:preview",
-    "replayDrift": false
+    "replayDrift": false,
+    "deployment": {
+      "status": "succeeded",
+      "initialNetworkVerification": "inconclusive_no_network_requests_observed",
+      "retryNetworkVerification": "inconclusive_no_network_requests_observed",
+      "visualAnalysis": "no_significant_issues",
+      "consoleErrorsObserved": false,
+      "sampleSelectResultList": "passed",
+      "liveDeepLink": "blocked",
+      "personalFileInputs": 0,
+      "sample": {
+        "filename": "deployment-guide.md",
+        "documentId": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unitCount": 9,
+        "sourceVersionCount": 3
+      },
+      "performanceObserved": [
+        "same_origin_js",
+        "same_origin_css",
+        "same_origin_fonts"
+      ],
+      "http": {
+        "passed": true,
+        "url": "https://eeb0c62914b1.aime-app.bytedance.net/",
+        "files": [
+          {
+            "path": "assets/index-BzfWznRk.js",
+            "status": 200,
+            "contentType": "text/javascript; charset=utf-8",
+            "bytes": 655553,
+            "sha256": "ec60cee82b458a8f4318925c13787259006d58a0afc4cd209db9072a490f0aaf"
+          },
+          {
+            "path": "assets/index-CakebH_1.css",
+            "status": 200,
+            "contentType": "text/css; charset=utf-8",
+            "bytes": 44720,
+            "sha256": "51fdf11f5aeb2b95015a28f5e54d02acd53db59d73359d51576112b6f280690b"
+          },
+          {
+            "path": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 25960,
+            "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+          },
+          {
+            "path": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 18748,
+            "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+          },
+          {
+            "path": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 11232,
+            "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+          },
+          {
+            "path": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 18996,
+            "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+          },
+          {
+            "path": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 85068,
+            "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+          },
+          {
+            "path": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 48256,
+            "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+          },
+          {
+            "path": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 10252,
+            "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+          },
+          {
+            "path": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 12108,
+            "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a"
+          },
+          {
+            "path": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 9004,
+            "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109"
+          },
+          {
+            "path": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 15196,
+            "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e"
+          },
+          {
+            "path": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 40404,
+            "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+          },
+          {
+            "path": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+            "status": 200,
+            "contentType": "font/woff2",
+            "bytes": 7504,
+            "sha256": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2"
+          },
+          {
+            "path": "favicon.svg",
+            "status": 200,
+            "contentType": "image/svg+xml",
+            "bytes": 272,
+            "sha256": "71afdab2d5c5061adbc37d0ece7c03e4859ce57ed101745c99f16a0abf5d8775"
+          },
+          {
+            "path": "index.html",
+            "status": 200,
+            "contentType": "text/html; charset=utf-8",
+            "bytes": 763,
+            "sha256": "3f4c37cadac0ace2ba9bc76e3cbc5308f6120c0da8bd9b57aeba165c752e5af9"
+          },
+          {
+            "path": "replay.json",
+            "status": 200,
+            "contentType": "application/json",
+            "bytes": 263215,
+            "sha256": "9cd0af3875b768b3a50326fc386452fcb88bf11af8ad58ef64f0499fc4a35d05"
+          }
+        ],
+        "count": 17
+      }
+    }
   },
   "pythonTests": {
     "passed": 18,
@@ -133,6 +280,7 @@
     "branch": "aime/d1-workbench-entry",
     "d4Pushed": false,
     "pagesVersion": "D3",
-    "temporaryPreview": "pending"
+    "temporaryPreview": "https://eeb0c62914b1.aime-app.bytedance.net/#import?mode=sample",
+    "developmentCommit": "d247401"
   }
 }
