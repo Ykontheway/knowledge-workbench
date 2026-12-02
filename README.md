@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d3`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d4`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -10,16 +10,20 @@ D2 增加运行环境诊断、实际词法上下文能力检查、Python 打包�
 
 D3 增加资料库浏览：真实来源与文档版本列表、来源筛选、分页、空态和固定样例原文。实际验收与平台限制见 [docs/d3-acceptance.md](docs/d3-acceptance.md)。
 
+D4 增加单文件导入：选择 Markdown／TXT、显示格式和大小、提交到绑定资料库、展示服务确认的文档 ID、SHA-256 与知识单元数量，再进入来源文档列表。实际验收与限制见 [docs/d4-acceptance.md](docs/d4-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
 - `#connection`：真实连接与管理/词法上下文能力状态，可重新检查；展示启动时 Python、FTS5 与 MCP 依赖检测。
 - `#library?mode=sample`：浏览公开快照的 2 个来源、4 个文档版本，可筛选、翻页并展开版本信息与原文。
 - `#library?mode=live`：读取启动时绑定的本机资料库，展示路径、资料库标识、来源与历史文档版本，可进入已有版本详情页。
+- `#import?mode=live`：导入一份本机 Markdown／TXT，服务需要以 `--enable-import` 开启。
+- `#import?mode=sample`：选择包内固定文件并查看已有快照结果，不接收个人文件。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
-静态预览禁用本机连接检查及真实更新入口。个人资料导入 UI、任务交接和 AI 客户端配置仍按后续工单开发；上游已有页面的复用不等于这些新能力已经完成。
+静态预览禁用本机连接检查及真实更新入口。持久导入状态、重复策略、失败项重试在 D5 接续；任务交接和 AI 客户端配置按后续工单开发。
 
 ## 安装前端依赖
 
@@ -69,7 +73,7 @@ pnpm dev:local
 pnpm dev:local --database "资料库/knowledge.db" --api-port 8001 --web-port 5174
 ```
 
-指定的数据库必须已存在，且已由 `knowledge-ykforward==0.1.0` 准备好 schema。D3 服务使用 SQLite 只读连接，启动时不建表、不迁移、不回填 FTS；默认开发样例的导入在服务启动前单独执行。数据库文件被替换时列表返回 409，需要重启以重新绑定。
+指定的数据库必须已存在，且已由 `knowledge-ykforward==0.1.0` 准备好 schema。服务默认使用 SQLite 只读连接，启动时不建表、不迁移、不回填 FTS；默认开发样例的导入在服务启动前单独执行。数据库文件被替换时返回 409，需要重启以重新绑定。开启 D4 导入后，写入使用独立的 SQLite 读写连接，列表继续使用只读连接。
 
 若只启动 `pnpm dev`，工作台仍能展示样例，但连接检查会显示未配置；连接外部已启动的服务时，需要通过进程环境提供 `KNOWLEDGE_MANAGEMENT_ORIGIN` 与匹配的 `KNOWLEDGE_API_KEY`。不要把密钥放在 `VITE_*` 变量中。原包 API 没有工作台列表路由，真实资料库浏览需要本项目 D3 运行时；仅连接原包会提示列表接口缺失。
 
@@ -81,6 +85,34 @@ GET /v1/workbench/library/documents?limit=20&offset=0&source_id=<UUID>
 ```
 
 `source_id` 可省略；每页 1—100 条，`offset` 为 0—100000，未知和重复参数被拒绝。浏览器不能指定数据库路径。列表只返回展示所需字段，来源 URL 去除凭据、查询参数和 fragment；本机列表不返回正文。分页与筛选保存在 hash 中，刷新或后退可恢复。历史版本是否可检索由生命周期与查询时点决定。
+
+## 导入一份本机资料
+
+完成上述 Python 安装后，macOS、Windows 和 Linux 均使用同一启动参数：
+
+```sh
+pnpm dev:local --enable-import
+# 也可以指定已有资料库
+pnpm dev:local --enable-import --database "资料库/knowledge.db"
+```
+
+打开 `http://127.0.0.1:5173/#import?mode=live`，核对目标库路径与标识，选择文件后点击“开始导入”。支持 `.md`、`.markdown`、`.txt`，大小最多 1 MiB，内容为 UTF-8（允许 BOM），中文和空格文件名可用；空白、二进制、路径和 Windows 保留文件名会被拒绝。D4 的 Linux 实际验证已完成，macOS／Windows 的本轮验证待推送后执行。
+
+原始文件保存到数据库旁的 `<数据库文件名>.workbench-imports/<文件名SHA256>/<原文件名>`。备份或迁移资料库时应一并保留这个目录。同名文件使用同一来源，版本由上游 checksum 语义管理：相同内容读取已有版本，新内容创建版本，再导入旧内容可能恢复旧版本；D5 再提供用户可选的重复策略。不同名称仍可创建不同来源。
+
+成功页显示文档 ID、SHA-256 和知识单元数量，目标库数量同步更新，“查看此来源的文档版本”进入 D3 列表并重新读取。上传期间禁止重复提交。网络断开或服务异常时可能已发生写入，页面提示先核对资料库；没有自动重试写请求，也不承诺上游多事务导入完全回滚。
+
+新增接口如下。POST 使用 raw 文件字节，不依赖 multipart；浏览器通过同源代理访问，独立写密钥在服务端注入。
+
+```text
+GET /v1/workbench/imports/capabilities
+POST /v1/workbench/imports?filename=<URL编码文件名>
+Content-Type: application/octet-stream
+X-Knowledge-Intent: single-file-import
+X-Knowledge-Library: <启动时绑定的资料库ID>
+```
+
+默认不开启导入。启动器仅在显式添加 `--enable-import` 时生成独立写凭据和固定 Origin，密钥只通过进程环境传递。POST 校验写凭据、同源 Origin、意图与库标识，拒绝额外或重复参数，上传有流式大小限制与读取超时。服务仅绑定启动时指定的资料库；浏览器不接受数据库路径。
 
 ## 验证
 
@@ -101,14 +133,16 @@ PowerShell 先设置上面的 `KNOWLEDGE_PYTHON`，再运行 `node scripts/verif
 
 D1 的历史记录见 [docs/d1-acceptance.md](docs/d1-acceptance.md)。`pnpm verify:runtime` 检查真实导入、能力探测、来源与文档列表、资料库身份、读取前后数据库 SHA-256、重复启动、正常停止及原端口重启，结果保存到被 Git 忽略的 `verification/`。D3 已在 Linux x64、macOS arm64 与 Windows x64 通过系统 Python、SQLite 专项与打包小样验证；六份实际运行记录见 [docs/d3-verification.json](docs/d3-verification.json)。
 
-D3 的 SQLite 专项测试使用临时资料库：
+D3＋D4 的 SQLite 与导入专项测试使用临时资料库：
 
 ```sh
 "$KNOWLEDGE_PYTHON" -m pip install -r runtime/requirements-test.txt
-"$KNOWLEDGE_PYTHON" -m unittest discover -s runtime -p test_library.py -v
+"$KNOWLEDGE_PYTHON" -m unittest discover -s runtime -p 'test_*.py' -v
 ```
 
 PowerShell 用 `& $env:KNOWLEDGE_PYTHON` 调用相同命令。测试依赖与实际运行时依赖分开维护。
+
+D4 本轮完整检查 605 项通过、2 项上游实机测试跳过；公开样例专项 95 项通过，静态构建 17 个文件检查通过；Python 专项 18 项通过（D3 8 项、D4 10 项）。Linux x64 系统 Python 和打包运行时均完成实际上传、结果查询、默认关闭、起停与端口关闭验证。D4 未借用 D3 的三平台记录作为本轮通过证据，详见 [docs/d4-verification.json](docs/d4-verification.json)。
 
 ## Python 打包小样
 
@@ -131,7 +165,7 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线，尚未合并 D3。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线。D4 当前为本地开发提交，尚未推送，GitHub Pages 仍展示 D3。
 
 Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 

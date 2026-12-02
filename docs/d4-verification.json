@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "workbenchVersion": "0.1.0-d4",
+  "date": "2026-12-02",
+  "sourceBase": "b0583740ba7729e1c9d18a730f7b7cb7442b4305",
+  "pythonPackage": "knowledge-ykforward[api]==0.1.0",
+  "frontend": {
+    "passed": 605,
+    "skipped": 2,
+    "command": "pnpm verify"
+  },
+  "preview": {
+    "passed": 95,
+    "files": 17,
+    "command": "pnpm verify:preview",
+    "replayDrift": false
+  },
+  "pythonTests": {
+    "passed": 18,
+    "d3Passed": 8,
+    "d4Passed": 10,
+    "command": "python -m unittest discover -s runtime -p 'test_*.py' -v"
+  },
+  "runtime": {
+    "system": {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d4",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.15",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "ready",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-02T06:44:58.201Z"
+    },
+    "frozen": {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d4",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.15",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "ready",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-02T06:42:56.230Z"
+    }
+  },
+  "browser": {
+    "environment": "cloud",
+    "localPage": "http://127.0.0.1:5184/#import?mode=live",
+    "initialVision": "passed",
+    "submitAndList": "passed_with_browser_generated_file",
+    "filename": "D4 中文 空格.md",
+    "bytes": 72,
+    "documentId": "6669fdc7-45d4-443c-8f33-b7c53cc4ac65",
+    "sourceId": "82c5b1db-5210-4da0-9aba-84b30745bffa",
+    "checksum": "328320134c2d261b2fd1b6b101b3c73a96cee6c983a7fde5c893f2154a042e20",
+    "unitCount": 1,
+    "nativeFileSelection": "unconfirmed_empty_filelist_after_upload",
+    "networkCapture": "inconclusive_no_url_records",
+    "developmentPortsClosed": [
+      5184,
+      8144
+    ]
+  },
+  "platformLimits": {
+    "linux-x64": "passed",
+    "macos-arm64": "pending_d4_run",
+    "windows-x64": "pending_d4_run",
+    "minimumOsAndInstallers": "not_verified"
+  },
+  "delivery": {
+    "branch": "aime/d1-workbench-entry",
+    "d4Pushed": false,
+    "pagesVersion": "D3",
+    "temporaryPreview": "pending"
+  }
+}

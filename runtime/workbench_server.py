@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import secrets
 from pathlib import Path
 from urllib.parse import quote
@@ -17,6 +18,8 @@ from sqlalchemy import event
 from sqlalchemy.engine import URL
 
 from library_store import LibraryError, LibraryStore
+from import_routes import add_import_routes
+from import_service import ImportService
 
 
 def add_library_routes(app, store: LibraryStore, api_key: str) -> None:
@@ -63,10 +66,25 @@ def run_workbench_server(database: Path, port: int) -> None:
     def readonly(connection, _record):
         connection.execute("PRAGMA query_only=ON")
 
+    write_engine = None
     try:
         # 只打开已准备的 0.1.0 库；不建表、不迁移、不回填 FTS。
         app = create_app(KnowledgeLibrary(create_session_factory(engine)), api_key=api_key, enable_management=True)
         add_library_routes(app, store, api_key)
+        service = None
+        write_key = os.environ.get("KNOWLEDGE_IMPORT_KEY")
+        origin = os.environ.get("KNOWLEDGE_WORKBENCH_ORIGIN")
+        if os.environ.get("KNOWLEDGE_IMPORT_ENABLED") == "1":
+            match = re.fullmatch(r"http://127\.0\.0\.1:([1-9][0-9]{0,4})", origin or "")
+            if not write_key or write_key == api_key or not re.fullmatch(r"[!-~]{1,1024}", write_key) or not match or int(match[1]) > 65535:
+                raise ValueError("import_configuration_invalid")
+            write_url = url.set(query={"mode": "rw", "uri": "true"})
+            write_engine = create_sqlite_engine(write_url.render_as_string(hide_password=False))
+            write_engine.url = write_engine.url.set(database=store.path.as_posix())
+            service = ImportService(store, write_engine)
+        add_import_routes(app, store, api_key, service, write_key, origin)
         uvicorn.run(app, host="127.0.0.1", port=port, access_log=False)
     finally:
+        if write_engine is not None:
+            write_engine.dispose()
         engine.dispose()

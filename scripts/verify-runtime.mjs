@@ -9,7 +9,7 @@ import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
 // 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
-const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d3-")));
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d4-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -58,7 +58,7 @@ try {
   assert.equal(imported.status, 0, "runtime_import_failed");
   assert.equal(JSON.parse(imported.stdout).imported, 1);
   const apiPort = await freePort(), webPort = await freePort();
-  const args = [resolve(root, "scripts/dev-local.mjs"), "--database", database, "--api-port", String(apiPort), "--web-port", String(webPort)];
+  const args = [resolve(root, "scripts/dev-local.mjs"), "--database", database, "--api-port", String(apiPort), "--web-port", String(webPort), "--enable-import"];
   const launcher = processes.spawn(process.execPath, args, { cwd: root, env: process.env, stdio: ["pipe", "ignore", "inherit"] });
   launcher.once("error", () => {});
   const url = `http://127.0.0.1:${webPort}/__workbench/status`;
@@ -83,20 +83,35 @@ try {
   assert.equal((await fetch(`${libraryUrl}/sources?database=other.db`)).status, 400);
   assert.equal((await fetch(`${libraryUrl}/sources`, { headers: { origin: "https://example.com" } })).status, 403);
   assert.equal(createHash("sha256").update(await readFile(database)).digest("hex"), before, "library_read_modified_database");
+  const importUrl = `http://127.0.0.1:${webPort}/v1/workbench/imports`, importOrigin = `http://127.0.0.1:${webPort}`;
+  const capabilities = await (await fetch(`${importUrl}/capabilities`, { headers: { origin: importOrigin } })).json();
+  assert.equal(capabilities.enabled, true); assert.equal(capabilities.library.id, sources.library.id);
+  const filename = "上传 中文 空格.md", upload = Buffer.from("# 上传资料\n\nknowledge 上传验证 D4。\n");
+  const importHeaders = { origin: importOrigin, "content-type": "application/octet-stream", "x-knowledge-intent": "single-file-import", "x-knowledge-library": sources.library.id };
+  const uploadResponse = await fetch(`${importUrl}?${new URLSearchParams({ filename })}`, { method: "POST", headers: importHeaders, body: upload });
+  assert.equal(uploadResponse.status, 200, "single_file_import_failed"); const importedFile = await uploadResponse.json();
+  assert(importedFile.document.created && importedFile.document.unitCount > 0);
+  const importedDocs = await (await fetch(`${libraryUrl}/documents?source_id=${importedFile.document.sourceId}`)).json();
+  assert.equal(importedDocs.items[0].id, importedFile.document.id); assert.equal(importedDocs.library.documentCount, 2);
+  assert.equal((await fetch(`${importUrl}?filename=x.pdf`, { method: "POST", headers: importHeaders, body: upload })).status, 400);
+  assert.equal((await fetch(`${importUrl}?filename=x.txt`, { method: "POST", headers: { ...importHeaders, origin: "https://example.com" }, body: upload })).status, 403);
   const duplicate = spawnSync(process.execPath, args, { cwd: root, env: process.env, stdio: "ignore", timeout: 15000 });
   assert.equal(duplicate.status, 1, "duplicate_launcher_was_not_rejected");
   assert.equal((await (await fetch(url)).json()).state, "ready", "duplicate_launcher_interrupted_owned_service");
   await requestStop(launcher);
   assert(await closed(apiPort) && await closed(webPort), "launcher_ports_still_open");
-  const restarted = processes.spawn(process.execPath, args, { cwd: root, env: process.env, stdio: ["pipe", "ignore", "inherit"] });
+  const restarted = processes.spawn(process.execPath, args.filter(arg => arg !== "--enable-import"), { cwd: root, env: process.env, stdio: ["pipe", "ignore", "inherit"] });
   restarted.once("error", () => {});
   await ready(url, restarted);
+  const readonlyCapability = await (await fetch(`${importUrl}/capabilities`, { headers: { origin: importOrigin } })).json();
+  assert.equal(readonlyCapability.enabled, false);
+  assert.equal((await fetch(`${importUrl}?filename=x.txt`, { method: "POST", headers: importHeaders, body: upload })).status, 403);
   await requestStop(restarted);
   assert(await closed(apiPort) && await closed(webPort), "restart_ports_still_open");
-  const result = { passed: true, workbenchVersion: "0.1.0-d3", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d4", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d3-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d4-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));

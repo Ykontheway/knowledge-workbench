@@ -12,6 +12,7 @@ export function initialHash(hash: string, _preview = isReplayPreview()): string 
 
 export function previewRouteAllowed(route: HashRoute, preview = isReplayPreview()): boolean {
   if (!preview) return true;
+  if (route.view === "import") return route.kind === "invalid" || route.mode === "sample";
   if (route.view === "library") return route.kind === "invalid" || route.mode === "sample";
   if (route.view === "changes") return false;
   if (isLifecycleRoute(route) || isEvaluationRoute(route) || isGuideRoute(route)) {

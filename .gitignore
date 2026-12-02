@@ -18,3 +18,4 @@ core
 core.*
 .runtime/
 verification/
+*.workbench-imports/

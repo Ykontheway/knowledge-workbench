@@ -9,8 +9,9 @@ import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 const args = process.argv.slice(2), options = new Map();
 for (let i = 0; i < args.length; i += 2) {
   const key = args[i], value = args[i + 1];
+  if (key === "--enable-import" && !options.has(key)) { options.set(key, "1"); i -= 1; continue; }
   if (!["--database", "--api-port", "--web-port"].includes(key) || !value || options.has(key)) {
-    console.error("用法：pnpm dev:local [--database 已有数据库] [--api-port 8000] [--web-port 5173]"); process.exit(2);
+    console.error("用法：pnpm dev:local [--enable-import] [--database 已有数据库] [--api-port 8000] [--web-port 5173]"); process.exit(2);
   }
   options.set(key, value);
 }
@@ -40,6 +41,11 @@ if (!existsSync(database)) {
 }
 const env = { ...process.env, KNOWLEDGE_API_KEY: randomBytes(32).toString("hex"), KNOWLEDGE_MANAGEMENT_ORIGIN: `http://127.0.0.1:${apiPort}`, KNOWLEDGE_RUNTIME_REPORT: JSON.stringify(diagnosis.report) };
 for (const name of Object.keys(env)) if (name.startsWith("KNOWLEDGE_MUTATION")) delete env[name];
+for (const name of Object.keys(env)) if (name.startsWith("KNOWLEDGE_IMPORT") || name === "KNOWLEDGE_WORKBENCH_ORIGIN") delete env[name];
+if (options.has("--enable-import")) Object.assign(env, {
+  KNOWLEDGE_IMPORT_ENABLED: "1", KNOWLEDGE_IMPORT_KEY: randomBytes(32).toString("hex"),
+  KNOWLEDGE_WORKBENCH_ORIGIN: `http://127.0.0.1:${webPort}`,
+});
 const processes = new OwnedProcesses();
 let closing = false;
 async function stop(code = 0) { if (closing) return; closing = true; await processes.stop(); process.exit(code); }

@@ -44,6 +44,7 @@ function LibraryBrowser({ route, preview }: { route: LibraryBrowseRoute; preview
       </div>
       <p className="max-w-3xl text-sm leading-7 text-stone-600">浏览来源与已保存的文档版本，了解资料从哪里来、导入了多少次。列表包含历史版本；是否可检索由生命周期与查询时点决定。</p>
       <div className="flex flex-wrap gap-3" aria-label="资料库模式">
+        <a href={`#import?mode=${route.mode}`} className={buttonStyle}>导入{route.mode === "sample" ? "样例演示" : "文件"}</a>
         <a aria-current={route.mode === "sample" ? "page" : undefined} href={libraryHash({ mode: "sample" })} className={buttonStyle}><FolderOpen size={16} />公开样例</a>
         {!preview && <a aria-current={route.mode === "live" ? "page" : undefined} href={libraryHash({ mode: "live" })} className={buttonStyle}><Database size={16} />本机资料库</a>}
         {!preview && <a href="#connection" className="self-center text-sm text-stone-500 underline underline-offset-4">连接诊断</a>}
