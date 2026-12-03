@@ -12,7 +12,27 @@
   "preview": {
     "passed": 95,
     "files": 17,
-    "replayDrift": false
+    "replayDrift": false,
+    "temporarySite": {
+      "url": "https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample",
+      "sourceCommit": "8dadac624a53292d1000dfd3033f3dcb94e42130",
+      "environment": "cloud_browser",
+      "retryDemo": "failed_attempt1_to_completed_attempt2",
+      "resetDemo": "restored_failed_attempt1",
+      "sampleResult": "deployment-guide.md",
+      "sourceVersionRows": 3,
+      "liveDeepLinkBlocked": true,
+      "fileInputs": 0,
+      "httpFiles": 17,
+      "httpStatus": 200,
+      "byteIdenticalToBuild": true,
+      "visualIssues": [],
+      "consoleLogs": [],
+      "networkVerification": "inconclusive",
+      "networkReason": "no_network_requests_observed",
+      "browserRequestCache": "truncated_unattributed_failures_with_empty_urls",
+      "performanceResources": "same_origin_js_css_fonts_only"
+    }
   },
   "pythonTests": {
     "passed": 31,
@@ -137,6 +157,7 @@
     "d5Macos": "pending",
     "d5Windows": "pending",
     "desktopInstallers": "not_verified",
+    "temporaryPreviewNetwork": "inconclusive",
     "interruptedWrites": "unconfirmed_and_not_retryable",
     "nativeFileSelection": "not_verified"
   },
@@ -145,6 +166,11 @@
     "d4VerifiedSource": "9d6e312384c79940f019a4cf86005bf0df6e4e52",
     "d5Pushed": false,
     "pagesVersion": "D4",
-    "temporaryPreview": "pending"
+    "temporaryPreview": "https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample",
+    "runtimeArchive": {
+      "file": "knowledge-runtime-d5-linux-x86_64.tar.gz",
+      "sha256": "b0cf230cde31d86031f2a051ab0a79195d75440c007518847999ce43235f7404",
+      "purpose": "D5 测试小样，非安装版"
+    }
   }
 }

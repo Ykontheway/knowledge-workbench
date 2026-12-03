@@ -189,7 +189,9 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线。D4 已推送，三平台系统／打包运行时验证通过，GitHub Pages 已更新为 D4。
 
-D4 远端最新文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 当前完成本地开发，尚未推送，正式 Pages 保持 D4。D5 临时样例入口在验收后回填本文。
+D4 远端最新文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 功能提交为 `8dadac6`，已完成本地开发，尚未推送，正式 Pages 保持 D4。
+
+[打开 D5 临时导入与重试样例](https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample)。云端浏览器已检查演示失败、单项重试成功、重置记录、选择样例结果及来源版本列表；本机导入深链接被阻断，页面没有个人文件选择入口。17 个部署文件与 D5 构建逐字节一致。视觉检查未发现明显布局问题，自动网络检查仍为 inconclusive，详见 D5 验收记录。此入口为临时固定样例预览。
 
 Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
