@@ -96,7 +96,7 @@ pnpm dev:local --enable-import
 pnpm dev:local --enable-import --database "资料库/knowledge.db"
 ```
 
-打开 `http://127.0.0.1:5173/#import?mode=live`，核对目标库路径与标识，选择文件后点击“开始导入”。支持 `.md`、`.markdown`、`.txt`，大小最多 1 MiB，内容为 UTF-8（允许 BOM），中文和空格文件名可用；空白、二进制、路径和 Windows 保留文件名会被拒绝。D4 的 Linux 实际验证已完成，macOS／Windows 的本轮验证待推送后执行。
+打开 `http://127.0.0.1:5173/#import?mode=live`，核对目标库路径与标识，选择文件后点击“开始导入”。支持 `.md`、`.markdown`、`.txt`，大小最多 1 MiB，内容为 UTF-8（允许 BOM），中文和空格文件名可用；空白、二进制、路径和 Windows 保留文件名会被拒绝。D4 已通过 Linux x64、macOS arm64 和 Windows x64 的实际系统／打包运行时验证；最低 OS 与安装包仍待后续验收。
 
 原始文件保存到数据库旁的 `<数据库文件名>.workbench-imports/<文件名SHA256>/<原文件名>`。备份或迁移资料库时应一并保留这个目录。同名文件使用同一来源，版本由上游 checksum 语义管理：相同内容读取已有版本，新内容创建版本，再导入旧内容可能恢复旧版本；D5 再提供用户可选的重复策略。不同名称仍可创建不同来源。
 
@@ -165,7 +165,7 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线。D4 当前为本地开发提交，尚未推送，GitHub Pages 仍展示 D3。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线。D4 已推送，三平台系统／打包运行时验证通过，GitHub Pages 已更新为 D4。
 
 Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
@@ -173,7 +173,9 @@ Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作�
 
 D3 Pages 已通过发布、17 个部署文件与构建内容核对、分页与原文展开检查。公开构建的本机模式深链接会被阻断。自动网络抓取未得到确定结果，仍保留该限制；具体证据见验收记录。
 
-[打开 D4 临时导入样例](https://eeb0c62914b1.aime-app.bytedance.net/#import?mode=sample)。此为固定公开快照演示，已检查选择样例、查看结果、进入来源版本列表与本机入口阻断；17 个部署文件与构建内容一致。该地址不代表 GitHub Pages 已更新，自动网络检查仍未得到确定结果。
+[打开 D4 临时导入样例](https://eeb0c62914b1.aime-app.bytedance.net/#import?mode=sample)。此为固定公开快照演示，已检查选择样例、查看结果、进入来源版本列表与本机入口阻断；17 个部署文件与构建内容一致。该地址保留为临时验收入口，正式 Pages 已更新为 D4；自动网络检查仍未得到确定结果。
+
+[打开 D4 导入样例](https://ykontheway.github.io/knowledge-workbench/#import?mode=sample)。D4 推送与三平台记录见验收说明。
 
 本项目暂不发布 npm 或 PyPI 包，也没有复制上游的 PyPI 发布工作流或 Secret。未来如果需要独立的 Python distribution，再确定新的包名与发布权限。
 

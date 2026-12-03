@@ -2,7 +2,7 @@
 
 执行日期：2026-12-02。前端版本：`0.1.0-d4`。Python 包固定为 `knowledge-ykforward[api]==0.1.0`。
 
-状态：D4 完成本地开发与 Linux x64 验证，尚未推送。GitHub Pages 仍为 D3，main 仍为 D1 基线。macOS／Windows 的 D4 验证待推送后执行，不把 D3 结果计为 D4 通过。
+状态：D4 已于 2026-12-03 推送，Linux x64、macOS arm64、Windows x64 的系统与打包运行时验证全部通过，GitHub Pages 已更新为 D4。main 仍为 D1 基线。D4 使用独立的实际验证记录，D3 历史记录保持原样。
 
 ## 范围与使用
 
@@ -36,7 +36,7 @@ GET `/v1/workbench/imports/capabilities` 使用读凭据；POST `/v1/workbench/i
 | 本机页面视觉 | 通过 | 中文、长路径、目标库、文件选择与操作布局，初始资源检查通过 |
 | 浏览器提交与查询 | 通过 | 浏览器内合成 File，真实 POST、确认 ID／checksum、进入来源列表 |
 | 原生文件选择 | 未确认 | 云端上传路径未进入 FileList，不能计为原生选择通过 |
-| macOS／Windows D4 | 待执行 | 已扩展三平台 CI，本轮尚未推送或触发 |
+| macOS／Windows D4 | 通过 | GitHub 运行器系统 Python、18 项 SQLite／导入专项与打包程序 |
 
 Python 专项覆盖真实导入与 lexical 可检索、重复／新版本／恢复旧版、UTF-8 BOM 与 CRLF、非法输入不写库、独立凭据、同源、身份、默认关闭、参数、忙／换库、chunked 超量和清理失败释放锁。运行时检查保留 D3 只读 hash、端口占用与起停，并增加 `--enable-import` 实际上传和不带参数重启后 POST 403。
 
@@ -53,6 +53,16 @@ Python 专项覆盖真实导入与 lexical 可检索、重复／新版本／恢�
 部署后视觉分析未发现中文、卡片、按钮或布局问题，控制台为空。初始自动网络检查以及重试仍返回 `inconclusive / no_network_requests_observed`，不计为完整通过。独立 HTTP 检查确认全部 17 个文件与构建逐字节一致，包含 JS、CSS、字体和 replay 数据；浏览器 Performance 只观察到同源 JS、CSS 和两份字体，未观察到本机 API。这些证据不替代完整网络抓取。
 
 运行证据摘要见 [d4-verification.json](d4-verification.json)，原始日志与系统／打包运行记录保留在 Git 忽略的 `verification/`，可按 README 重新生成。
+
+## D4 推送与 Pages
+
+功能与临时验收提交 `9d6e312384c79940f019a4cf86005bf0df6e4e52` 已推送到 `aime/d1-workbench-entry`。运行时流水线 [47024185522](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47024185522) 和 Pages 流水线 [47024185465](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47024185465) 均为 success。
+
+六份实际运行时记录已读取并回填 `d4-verification.json`。Linux x64 使用 Python 3.11.18，macOS arm64 和 Windows x64 使用 Python 3.11.9，Node 均为 22.23.4；各平台系统与 frozen 验证均通过，SQLite／导入专项每平台 18 项通过。运行器没有安装 MCP 可选依赖，诊断正确显示 missing；D4 验收不包含 AI 客户端或 MCP 接入。
+
+公开入口为 <https://ykontheway.github.io/knowledge-workbench/#import?mode=sample>。17 个文件与 D4 静态构建逐字节一致。云端浏览器实际选择 deployment-guide、查看结果、进入 3 个来源版本列表，并确认 live 深链接被阻断且没有个人文件选择。Performance 只观察到同源资源，自动网络抓取未得到确定结果，保留限制。原生文件选择、最低 OS 和桌面安装仍未验证。
+
+本机 GitHub 登录仅用于推送与读取流水线记录，没有安装开发工具或改变用户 Mac 上的项目。
 
 ## 交付与后续
 
