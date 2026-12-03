@@ -164,7 +164,7 @@ PowerShell 用 `& $env:KNOWLEDGE_PYTHON` 调用相同命令。测试依赖与实
 
 D4 本轮完整检查 605 项通过、2 项上游实机测试跳过；公开样例专项 95 项通过，静态构建 17 个文件检查通过；Python 专项 18 项通过（D3 8 项、D4 10 项）。Linux x64 系统 Python 和打包运行时均完成实际上传、结果查询、默认关闭、起停与端口关闭验证。D4 未借用 D3 的三平台记录作为本轮通过证据，详见 [docs/d4-verification.json](docs/d4-verification.json)。
 
-D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样例专项 95 项与 17 个静态产物检查通过，Python 专项 31 项通过。Linux 系统与打包运行时均验证任务重放、同名跳过、失败原因和重启保留。云端浏览器实际检查保存故障、修复后的单项重试、同名跳过和重启后的记录，详见 [docs/d5-verification.json](docs/d5-verification.json)。D5 macOS／Windows 与原生文件选择仍待验收。
+D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样例专项 95 项与 17 个静态产物检查通过。Linux x64、macOS arm64、Windows x64 均完成 31 项 Python 专项测试，以及系统／打包运行时的任务重放、同名跳过、失败原因和重启保留验证。Windows 首次流水线因测试连接未关闭而清理失败，修正后已重跑通过。云端浏览器实际检查保存故障、修复后的单项重试、同名跳过和重启后的记录，详见 [docs/d5-verification.json](docs/d5-verification.json)。原生文件选择、最低 OS 与桌面安装包仍待验收；CI 未安装 MCP 可选依赖，不作为 AI 客户端接入通过的证据。
 
 ## Python 打包小样
 
@@ -187,9 +187,9 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线。D4 已推送，三平台系统／打包运行时验证通过，GitHub Pages 已更新为 D4。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D5 已推送到 `aime/d1-workbench-entry` 分支，GitHub Pages 已更新为 D5；`main` 暂保留 D1 基线。
 
-D4 远端最新文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 功能提交为 `8dadac6`，已完成本地开发，尚未推送，正式 Pages 保持 D4。
+D4 远端文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 功能提交为 `8dadac6`，首次推送与 Pages 源码提交为 `7d91d64`；后续 `7033bc4` 修正中断恢复测试的连接清理。D5 推送验收见 [docs/d5-acceptance.md](docs/d5-acceptance.md)。
 
 [打开 D5 临时导入与重试样例](https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample)。云端浏览器已检查演示失败、单项重试成功、重置记录、选择样例结果及来源版本列表；本机导入深链接被阻断，页面没有个人文件选择入口。17 个部署文件与 D5 构建逐字节一致。视觉检查未发现明显布局问题，自动网络检查仍为 inconclusive，详见 D5 验收记录。此入口为临时固定样例预览。
 
@@ -199,9 +199,9 @@ Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作�
 
 D3 Pages 已通过发布、17 个部署文件与构建内容核对、分页与原文展开检查。公开构建的本机模式深链接会被阻断。自动网络抓取未得到确定结果，仍保留该限制；具体证据见验收记录。
 
-[打开 D4 临时导入样例](https://eeb0c62914b1.aime-app.bytedance.net/#import?mode=sample)。此为固定公开快照演示，已检查选择样例、查看结果、进入来源版本列表与本机入口阻断；17 个部署文件与构建内容一致。该地址保留为临时验收入口，正式 Pages 已更新为 D4；自动网络检查仍未得到确定结果。
+[打开 D4 临时导入样例](https://eeb0c62914b1.aime-app.bytedance.net/#import?mode=sample)。此为固定公开快照演示，已检查选择样例、查看结果、进入来源版本列表与本机入口阻断；17 个部署文件与构建内容一致。该地址保留为 D4 历史临时验收入口；自动网络检查仍未得到确定结果。
 
-[打开 D4 导入样例](https://ykontheway.github.io/knowledge-workbench/#import?mode=sample)。D4 推送与三平台记录见验收说明。
+[打开 D5 导入与重试样例](https://ykontheway.github.io/knowledge-workbench/#import?mode=sample)。已检查失败→重试成功→重置、样例结果→来源版本列表与本机入口阻断；17 个部署文件与 D5 构建逐字节一致。自动网络检查重试后仍为 inconclusive，视觉未发现明显缺陷。Pages 流水线记录见 D5 验收说明。
 
 本项目暂不发布 npm 或 PyPI 包，也没有复制上游的 PyPI 发布工作流或 Secret。未来如果需要独立的 Python distribution，再确定新的包名与发布权限。
 

@@ -2,7 +2,7 @@
 
 执行日期：2026-12-03。版本：`0.1.0-d5`。上游固定 `knowledge-ykforward[api]==0.1.0`。
 
-状态：D5 本地开发完成，功能提交为 `8dadac624a53292d1000dfd3033f3dcb94e42130`，尚未推送。D4 已推送到 `31fc896`，功能／Pages 验证源码为 `9d6e312`；D4 三平台与 Pages 已通过，D5 不借用这些结果。main 保持 D1 基线，正式 Pages 仍为 D4。
+状态：D5 已于 2026-12-03 推送，三平台运行时与 Pages 已验证。功能提交为 `8dadac624a53292d1000dfd3033f3dcb94e42130`；首次推送／Pages 源码为 `7d91d64a4cc20e8b3700bf5bade9de5f63024767`，测试连接清理修正／三平台验证源码为 `7033bc4423b39f2b10cbc1c9d8db02d9a05ee76d`。main 保持 D1 基线，正式 Pages 已更新为 D5。
 
 ## 计划与实现
 
@@ -36,7 +36,8 @@
 | 临时公开站点 HTTP | 17 个文件一致 | 全部 HTTP 200，与本次构建逐字节一致 |
 | 临时公开站点视觉 | 未发现明显缺陷 | 自动网络检查重试后仍 inconclusive，不代表网络完整验收通过 |
 | Linux 测试小样归档 | 通过 | D5 命名，tar.gz 保留运行时权限与符号链接，非安装版 |
-| D5 macOS／Windows | 待执行 | 平台代码与工作流已有，尚未推送 D5 |
+| D5 三平台 CI | 通过 | Linux x64、macOS arm64、Windows x64，每平台 31 项 Python 测试、系统／打包运行时验证 |
+| D5 正式 Pages | 通过交互与 HTTP 校验 | 演示重试／重置、来源版本跳转、本机入口阻断，17 文件与构建一致；自动网络完整验收仍未确认 |
 | 原生文件选择 | 未确认 | 云端上传路径限制沿用 D4 记录 |
 
 Python 覆盖处理中状态可读、同请求不同 payload 冲突、任务重启后幂等、单次重试重放只调用一次、无效内容不写核心库、写入后异常不可重试、处理中中断转待核对、只读记录不改内容、独占任务宿主锁，以及恢复旧版后同名跳过仍指向当前 head。
@@ -53,7 +54,7 @@ Python 覆盖处理中状态可读、同请求不同 payload 冲突、任务重�
 
 ## 临时公开样例验收
 
-入口：[D5 导入与重试演示](https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample)，部署内容对应功能提交 `8dadac6` 的 `web/dist-preview/`，不改变 D4 正式 Pages。
+入口：[D5 临时导入与重试演示](https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample)，部署内容对应功能提交 `8dadac6` 的 `web/dist-preview/`。此地址保留为临时验收入口，正式 Pages 已在本次推送后更新为 D5。
 
 云端浏览器确认初始记录为“演示 · 失败”、尝试 1 次；点击“演示单项重试”后变为“演示 · 成功”、尝试 2 次，固定文档结果可见；“重置演示记录”恢复初始失败记录。选择 `deployment-guide.md` 并查看样例结果后，来源链接显示 3 个已保存版本。公开 `#import?mode=live` 深链接显示“此预览仅开放静态回放”，文件 input 数量为 0。
 
@@ -63,6 +64,18 @@ HTTP 独立读取部署的全部 17 个文件，均返回 200 且与构建逐字
 
 ## 交付与下一日
 
-代码、验收记录与运行步骤一并保存在本项目，运行证据摘要见 [d5-verification.json](d5-verification.json)，原始日志位于被 Git 忽略的 `verification/`。本轮仅将 D4 推送到远端，D5 保存为本地提交，不发布 Python／npm 包、不合并 main。
+代码、验收记录与运行步骤一并保存在本项目，运行证据摘要见 [d5-verification.json](d5-verification.json)，原始日志位于被 Git 忽略的 `verification/`。D5 已推送至 `aime/d1-workbench-entry`，不发布 Python／npm 包、不合并 main。
+
+## GitHub 推送与远端验收
+
+本次使用本机现有 GitHub 登录在隔离临时克隆中推送，先核对 bundle SHA-256 与目标分支，再执行普通快进推送。远端 `main` 仍为 `683626e04d7422ad3fe4433fc28b4619ba54dc64`，没有创建或合并 PR。
+
+首次运行时流水线 [47058142945](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47058142945) 的 Linux 和 macOS 通过，Windows 在模拟处理中断测试的清理阶段报 `WinError 32`：测试代码使用 SQLite 事务上下文但未关闭连接，临时 `jobs.sqlite3` 仍被占用。生产连接已有 `closing()`；修正仅在测试中补充显式关闭，未更改运行时行为，D5 本地 13 项专项重跑通过。
+
+修正后的流水线 [47058666897](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47058666897) 为 **success**。Linux x64、macOS arm64、Windows x64 均通过真实任务创建／重放／同名跳过／失败原因／重启持久记录与起停；系统 Python 和隔离 PATH 的 frozen 程序各一份，共 6 份记录。每平台 31 项 Python 测试均通过。Node 为 22.23.4；Linux Python 3.11.18，macOS／Windows Python 3.11.9。CI 未安装 MCP 可选依赖，诊断为 missing，不代表 AI 客户端接入已验收；最低 OS 与安装包仍未确认。
+
+Pages 流水线 [47058142771](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47058142771) 为 **success**，发布源码为 `7d91d64`。后续修正仅涉及测试，不触发 Pages，也不改变已发布静态内容。公开入口：[D5 导入与重试样例](https://ykontheway.github.io/knowledge-workbench/#import?mode=sample)。云端浏览器实际确认失败→重试成功（尝试 2 次）→重置（尝试 1 次），选择样例结果后进入来源 3 个文档版本；live 深链接阻断且文件 input 数量为 0。
+
+部署的全部 17 文件返回 HTTP 200，与 D5 构建逐字节一致，原始记录为 `verification/d5-pages-http.json`。Pages 流水线另验证匿名访问、仓库子路径资源、replay 与 hash 路由刷新。两次视觉检查未发现明显缺陷，控制台为空；自动网络验证两次均为 `inconclusive / no_network_requests_observed`，浏览器请求缓存为空。Performance 仅观察到本站 JS、CSS 与字体资源，不能替代网络抓取。该限制保留在验收记录中。
 
 D6 接续本机 lexical／active 检索、在线固定样例检索回放、加载与无结果状态，区分查询失败与无结果。

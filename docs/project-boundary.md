@@ -20,9 +20,9 @@
 
 D1 已完成独立前端推送，D2 已完成三平台原型验证与前端 Pages 样例试发布。D3 已推送开发分支，通过三平台验证并更新前端 Pages；尚未合并前端 main，未执行上游 PR #16 合并、GitHub Release 或 PyPI 发布。上游 README、CHANGELOG、迁移与发布说明的发布记录回填，仍是核心仓库的单独后续任务。
 
-D4 已推送并通过 Linux x64、macOS arm64 和 Windows x64 的实际系统／打包运行时验证，公开 GitHub Pages 已更新为 D4。D3 的历史三平台记录保持原样。
+D4 已推送并通过 Linux x64、macOS arm64 和 Windows x64 的实际系统／打包运行时验证。D3、D4 的历史验收记录保持原样。
 
-D5 已完成本地导入记录、重复策略与单项重试，尚未推送。任务状态和上传字节存于工作台独立 `jobs.sqlite3`，不修改 Python distribution 或核心数据库 schema；D5 的 macOS／Windows 实际验证待后续执行。
+D5 已推送导入记录、重复策略与单项重试，三平台系统／打包运行时和每平台 31 项 Python 测试均通过，公开 GitHub Pages 已更新为 D5。任务状态和上传字节存于工作台独立 `jobs.sqlite3`，不修改 Python distribution 或核心数据库 schema。原生文件选择、最低 OS 与桌面安装包仍待验收，CI 未安装 MCP 可选依赖，不作为 AI 客户端接入验收。
 
 ## 本机使用与后续升级
 
