@@ -2,6 +2,7 @@
 import hashlib
 import threading
 import unittest
+from contextlib import closing
 from unittest.mock import patch
 from urllib.parse import urlencode
 from uuid import uuid4
@@ -114,7 +115,7 @@ class JobTests(unittest.TestCase):
 
     def test_interrupted_processing_becomes_unconfirmed_after_restart(self):
         self.post()
-        with self.jobs.connect(write=True) as db:
+        with closing(self.jobs.connect(write=True)) as db, db:
             db.execute("UPDATE jobs SET status='processing',result=NULL WHERE id=?", (self.identifier,))
         self.jobs.close(); self.jobs = ImportJobs(self.store, self.service)
         self.assertEqual(self.jobs.get(self.identifier)["status"], "unconfirmed")
