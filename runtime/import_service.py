@@ -40,14 +40,7 @@ class ImportService:
 
     def import_file(self, filename: str, body: bytes) -> dict:
         name = validate_filename(filename)
-        if len(body) > MAX_BYTES:
-            raise LibraryError("import_too_large", 413)
-        try:
-            content = body.decode("utf-8-sig")
-        except UnicodeDecodeError:
-            raise LibraryError("import_encoding_invalid", 422) from None
-        if "\x00" in content or not normalize_text(content).strip():
-            raise LibraryError("import_content_empty_or_binary", 422)
+        validate_body(body)
         if not self.lock.acquire(blocking=False):
             raise LibraryError("import_busy", 409)
         temporary = None
@@ -91,3 +84,14 @@ class ImportService:
                 pass
             finally:
                 self.lock.release()
+
+
+def validate_body(body: bytes):
+    if len(body) > MAX_BYTES:
+        raise LibraryError("import_too_large", 413)
+    try:
+        content = body.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise LibraryError("import_encoding_invalid", 422) from None
+    if "\x00" in content or not normalize_text(content).strip():
+        raise LibraryError("import_content_empty_or_binary", 422)

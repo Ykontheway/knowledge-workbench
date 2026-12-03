@@ -20,6 +20,8 @@ from sqlalchemy.engine import URL
 from library_store import LibraryError, LibraryStore
 from import_routes import add_import_routes
 from import_service import ImportService
+from import_jobs import ImportJobs
+from import_job_routes import add_import_job_routes
 
 
 def add_library_routes(app, store: LibraryStore, api_key: str) -> None:
@@ -67,6 +69,7 @@ def run_workbench_server(database: Path, port: int) -> None:
         connection.execute("PRAGMA query_only=ON")
 
     write_engine = None
+    jobs = None
     try:
         # 只打开已准备的 0.1.0 库；不建表、不迁移、不回填 FTS。
         app = create_app(KnowledgeLibrary(create_session_factory(engine)), api_key=api_key, enable_management=True)
@@ -83,8 +86,12 @@ def run_workbench_server(database: Path, port: int) -> None:
             write_engine.url = write_engine.url.set(database=store.path.as_posix())
             service = ImportService(store, write_engine)
         add_import_routes(app, store, api_key, service, write_key, origin)
+        jobs = ImportJobs(store, service)
+        add_import_job_routes(app, jobs, api_key, write_key, origin)
         uvicorn.run(app, host="127.0.0.1", port=port, access_log=False)
     finally:
+        if jobs is not None:
+            jobs.close()
         if write_engine is not None:
             write_engine.dispose()
         engine.dispose()

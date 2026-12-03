@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "workbenchVersion": "0.1.0-d5",
+  "sourceBase": "31fc8964bea60135e0fa02e7796024205c147a58",
+  "pythonPackage": "knowledge-ykforward[api]==0.1.0",
+  "frontend": {
+    "passed": 611,
+    "skipped": 2,
+    "finalSpecificPassed": 11
+  },
+  "preview": {
+    "passed": 95,
+    "files": 17,
+    "replayDrift": false
+  },
+  "pythonTests": {
+    "passed": 31,
+    "d3Passed": 8,
+    "d4Passed": 10,
+    "d5Passed": 13
+  },
+  "runtime": {
+    "system": {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d5",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.15",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "ready",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-03T03:09:31.745Z"
+    },
+    "frozen": {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d5",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.15",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "ready",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-03T03:13:00.530Z"
+    }
+  },
+  "browser": {
+    "environment": "cloud",
+    "liveUrl": "http://127.0.0.1:5185/#import?mode=live",
+    "nativeFileSelection": "unconfirmed",
+    "syntheticFileBytes": 75,
+    "saveFailure": "import_storage_unavailable",
+    "retryJobId": "f079ff0e-1583-4a45-b0e4-115ae311b8d1",
+    "attemptsAfterRetry": 2,
+    "skipJobId": "db022bce-240e-4fee-8e29-f4c7891b9fef",
+    "documentId": "5019d666-565c-4a54-973d-7f060d6da0fa",
+    "checksum": "23d00d340c109de8ba2c3c63733a8146f69f730773073d8e66b2623e0014a329",
+    "finalSourceCount": 1,
+    "finalDocumentCount": 1,
+    "originalFileUnchangedAfterSkip": true,
+    "historyPreservedAfterRestart": true,
+    "initialVision": "passed",
+    "developmentPortsClosed": [
+      5185,
+      8145
+    ]
+  },
+  "limits": {
+    "d5Macos": "pending",
+    "d5Windows": "pending",
+    "desktopInstallers": "not_verified",
+    "interruptedWrites": "unconfirmed_and_not_retryable",
+    "nativeFileSelection": "not_verified"
+  },
+  "delivery": {
+    "d4PushedCommit": "31fc8964bea60135e0fa02e7796024205c147a58",
+    "d4VerifiedSource": "9d6e312384c79940f019a4cf86005bf0df6e4e52",
+    "d5Pushed": false,
+    "pagesVersion": "D4",
+    "temporaryPreview": "pending"
+  }
+}

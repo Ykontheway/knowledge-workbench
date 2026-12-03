@@ -8,7 +8,7 @@
 | 已发布 Python distribution | `knowledge-ykforward==0.1.0` | 本机安装依赖，Python 要求为 3.11 或以上 |
 | Python 导入与命令 | `knowledge`；`knowledge`、`knowledge-mcp` | 保持上游现有命名 |
 | 独立前端仓库目标 | `Ykontheway/knowledge-workbench` | Web 工作台、公开样例体验及后续桌面宿主 |
-| 当前前端版本 | `0.1.0-d4` | 独立记录每日前端增量，不代表 Python 包的新版本 |
+| 当前前端版本 | `0.1.0-d5` | 独立记录每日前端增量，不代表 Python 包的新版本 |
 
 前端可以单独安装依赖并构建公开样例。连接真实资料库时安装 `requirements-local.txt` 指定的已发布 Python 包；D1 不要求把核心仓库的 `main` 合并到任何新分支。
 
@@ -21,6 +21,8 @@
 D1 已完成独立前端推送，D2 已完成三平台原型验证与前端 Pages 样例试发布。D3 已推送开发分支，通过三平台验证并更新前端 Pages；尚未合并前端 main，未执行上游 PR #16 合并、GitHub Release 或 PyPI 发布。上游 README、CHANGELOG、迁移与发布说明的发布记录回填，仍是核心仓库的单独后续任务。
 
 D4 已推送并通过 Linux x64、macOS arm64 和 Windows x64 的实际系统／打包运行时验证，公开 GitHub Pages 已更新为 D4。D3 的历史三平台记录保持原样。
+
+D5 已完成本地导入记录、重复策略与单项重试，尚未推送。任务状态和上传字节存于工作台独立 `jobs.sqlite3`，不修改 Python distribution 或核心数据库 schema；D5 的 macOS／Windows 实际验证待后续执行。
 
 ## 本机使用与后续升级
 

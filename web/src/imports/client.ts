@@ -52,7 +52,7 @@ export function importError(error: unknown): string {
   if (code === "import_connection_unconfigured") return "尚未配置本机服务，请按 README 启动工作台。";
   if (code === "import_disabled" || code === "import_http_403") return "此服务尚未开启文件导入，请按 README 开启后重新检查。";
   if (code === "import_connection_unauthorized" || code === "import_http_401") return "导入未获授权，请检查服务启动配置。";
-  if (code === "import_http_404") return "服务缺少文件导入接口，请使用 D4 工作台运行时。";
+  if (code === "import_http_404") return "服务缺少文件导入接口，请使用 D5 工作台运行时。";
   if (code === "import_http_400" || code === "import_http_415") return "文件名或上传格式无效，请重新选择 Markdown/TXT 文件。";
   if (code === "import_http_422") return "文件应为有效 UTF-8 文本，并包含非空文字；暂不支持二进制文件。";
   if (code === "import_http_409") return "资料库已变化或正在导入，请核对资料库并重新检查。";

@@ -13,6 +13,10 @@ it("公开导入演示可进入资料库，live 深链接阻断且无上传", as
     window.history.replaceState(null, "", "#import?mode=sample");
     await act(async () => root.render(createElement(App)));
     const buttons = () => [...container.querySelectorAll<HTMLButtonElement>("main button")];
+    await act(async () => { buttons().find(b => b.textContent === "演示单项重试")!.click(); await new Promise(r => setTimeout(r, 300)); });
+    expect(container.querySelector("[aria-label='导入记录']")?.textContent).toContain("演示 · 成功");
+    await act(async () => buttons().find(b => b.textContent === "重置演示记录")!.click());
+    expect(container.querySelector("[aria-label='导入记录']")?.textContent).toContain("演示 · 失败");
     await act(async () => buttons().find(b => b.textContent === "deployment-guide.md")!.click());
     await act(async () => buttons().find(b => b.textContent === "查看样例导入结果")!.click());
     const link = container.querySelector<HTMLAnchorElement>("[aria-label='导入结果'] a")!;

@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d4`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d5`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -11,6 +11,8 @@ D2 增加运行环境诊断、实际词法上下文能力检查、Python 打包�
 D3 增加资料库浏览：真实来源与文档版本列表、来源筛选、分页、空态和固定样例原文。实际验收与平台限制见 [docs/d3-acceptance.md](docs/d3-acceptance.md)。
 
 D4 增加单文件导入：选择 Markdown／TXT、显示格式和大小、提交到绑定资料库、展示服务确认的文档 ID、SHA-256 与知识单元数量，再进入来源文档列表。实际验收与限制见 [docs/d4-acceptance.md](docs/d4-acceptance.md)。
+
+D5 增加服务端导入记录、重复策略与单项重试。记录在服务重启后保留，相同请求和同一次重试的重放不重复调用导入；结果不确定时先核对资料库。验收与演示步骤见 [docs/d5-acceptance.md](docs/d5-acceptance.md)。
 
 ## 当前可体验的能力
 
@@ -23,7 +25,7 @@ D4 增加单文件导入：选择 Markdown／TXT、显示格式和大小、提�
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
-静态预览禁用本机连接检查及真实更新入口。持久导入状态、重复策略、失败项重试在 D5 接续；任务交接和 AI 客户端配置按后续工单开发。
+静态预览禁用本机连接检查及真实更新入口。D5 样例增加失败项重试和重置演示，演示状态只在当前浏览器内存中变化；任务交接和 AI 客户端配置按后续工单开发。
 
 ## 安装前端依赖
 
@@ -98,7 +100,7 @@ pnpm dev:local --enable-import --database "资料库/knowledge.db"
 
 打开 `http://127.0.0.1:5173/#import?mode=live`，核对目标库路径与标识，选择文件后点击“开始导入”。支持 `.md`、`.markdown`、`.txt`，大小最多 1 MiB，内容为 UTF-8（允许 BOM），中文和空格文件名可用；空白、二进制、路径和 Windows 保留文件名会被拒绝。D4 已通过 Linux x64、macOS arm64 和 Windows x64 的实际系统／打包运行时验证；最低 OS 与安装包仍待后续验收。
 
-原始文件保存到数据库旁的 `<数据库文件名>.workbench-imports/<文件名SHA256>/<原文件名>`。备份或迁移资料库时应一并保留这个目录。同名文件使用同一来源，版本由上游 checksum 语义管理：相同内容读取已有版本，新内容创建版本，再导入旧内容可能恢复旧版本；D5 再提供用户可选的重复策略。不同名称仍可创建不同来源。
+原始文件保存到数据库旁的 `<数据库文件名>.workbench-imports/<文件名SHA256>/<原文件名>`。同名文件使用同一来源，默认“保留版本”：相同内容读取已有版本，新内容创建版本，再导入旧内容可能恢复旧版本；“同名跳过”在该工作台托管名称已有来源时保留现有原文与当前生效版本。不同名称仍可创建不同来源。
 
 成功页显示文档 ID、SHA-256 和知识单元数量，目标库数量同步更新，“查看此来源的文档版本”进入 D3 列表并重新读取。上传期间禁止重复提交。网络断开或服务异常时可能已发生写入，页面提示先核对资料库；没有自动重试写请求，也不承诺上游多事务导入完全回滚。
 
@@ -113,6 +115,24 @@ X-Knowledge-Library: <启动时绑定的资料库ID>
 ```
 
 默认不开启导入。启动器仅在显式添加 `--enable-import` 时生成独立写凭据和固定 Origin，密钥只通过进程环境传递。POST 校验写凭据、同源 Origin、意图与库标识，拒绝额外或重复参数，上传有流式大小限制与读取超时。服务仅绑定启动时指定的资料库；浏览器不接受数据库路径。
+
+## 导入状态与单项重试
+
+D5 页面显示来自服务的“处理中／成功／同名已跳过／失败／结果待核对”。底部展示最近 10 条导入记录和尝试次数，可刷新；处理期间定时读取状态。启用导入时，服务在原文目录内创建独立 `jobs.sqlite3`，保存任务与上传字节，不修改 Python 核心的 schema。只读启动可读取已有记录，不创建记录库。同一资料库只允许一个启用导入的工作台宿主持有任务写锁。
+
+原文保存位置不可用或导入服务正忙等可确认未开始写库的失败，修复后点击“重试此项”，重试沿用原任务和已保存字节。请求标识防止创建请求重放，同一次重试使用原尝试次数防止重复执行。UTF-8／内容问题需修正后重新选择文件；发生中断或写入结果不确定时不提供重试。没有自动写重试、后台队列或数据库跨事务回滚保证。
+
+传输失败后可用“查询本次任务”恢复服务已记录的结果，同一所选文件再次提交保持请求标识。D5 原文与任务字节会持续占用本机磁盘；停服务后备份数据库及整个 `.workbench-imports` 目录。更换数据库文件后旧绑定的任务不可重试。D4 原有 raw 上传接口保留兼容，其历史上传没有 D5 任务记录。
+
+```text
+GET /v1/workbench/imports/jobs
+GET /v1/workbench/imports/jobs/<UUID>
+POST /v1/workbench/imports/jobs?filename=<URL编码文件名>&policy=version|skip
+X-Knowledge-Request: <UUID，同一创建请求固定>
+POST /v1/workbench/imports/jobs/<UUID>/retry?attempt=<当前尝试次数>
+```
+
+创建请求仍使用 raw 文件字节与 D4 的独立写权限。重试不再上传文件，正文为空；记录接口不返回上传正文或凭据，代理与客户端最多读取 64 KiB 的记录响应。
 
 ## 验证
 
@@ -144,6 +164,8 @@ PowerShell 用 `& $env:KNOWLEDGE_PYTHON` 调用相同命令。测试依赖与实
 
 D4 本轮完整检查 605 项通过、2 项上游实机测试跳过；公开样例专项 95 项通过，静态构建 17 个文件检查通过；Python 专项 18 项通过（D3 8 项、D4 10 项）。Linux x64 系统 Python 和打包运行时均完成实际上传、结果查询、默认关闭、起停与端口关闭验证。D4 未借用 D3 的三平台记录作为本轮通过证据，详见 [docs/d4-verification.json](docs/d4-verification.json)。
 
+D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样例专项 95 项与 17 个静态产物检查通过，Python 专项 31 项通过。Linux 系统与打包运行时均验证任务重放、同名跳过、失败原因和重启保留。云端浏览器实际检查保存故障、修复后的单项重试、同名跳过和重启后的记录，详见 [docs/d5-verification.json](docs/d5-verification.json)。D5 macOS／Windows 与原生文件选择仍待验收。
+
 ## Python 打包小样
 
 按当前平台安装构建依赖，再生成包含解释器和依赖的目录：
@@ -166,6 +188,8 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 ## 源码托管与公开预览
 
 独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D3 已推送到 `aime/d1-workbench-entry` 分支，三平台验证通过；`main` 暂保留 D1 基线。D4 已推送，三平台系统／打包运行时验证通过，GitHub Pages 已更新为 D4。
+
+D4 远端最新文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 当前完成本地开发，尚未推送，正式 Pages 保持 D4。D5 临时样例入口在验收后回填本文。
 
 Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 

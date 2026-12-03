@@ -14,10 +14,14 @@ export function importConfig(env: Record<string, string | undefined>) {
   return { ...read, writeKey: enabled ? key : undefined };
 }
 export function allowedImportPath(raw: string, method: string): boolean {
-  if (method === "GET") return raw === `${prefix}/capabilities`;
+  const id = "[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}";
+  if (method === "GET") return raw === `${prefix}/capabilities` || raw === `${prefix}/jobs` || new RegExp(`^${prefix}/jobs/${id}$`).test(raw);
   if (method !== "POST" || raw.length > 2048 || /[#\\\s]/.test(raw)) return false;
   const [path, query, extra] = raw.split("?");
   const params = [...new URLSearchParams(query)];
+  if (extra !== undefined || new Set(params.map(([key]) => key)).size !== params.length) return false;
+  if (path === `${prefix}/jobs`) return params.length === 2 && params.some(([key, value]) => key === "filename" && validImportFilename(value)) && params.some(([key, value]) => key === "policy" && ["version", "skip"].includes(value));
+  if (new RegExp(`^${prefix}/jobs/${id}/retry$`).test(path ?? "")) return params.length === 1 && params[0]?.[0] === "attempt" && /^[1-9][0-9]{0,5}$/.test(params[0][1]);
   return path === prefix && extra === undefined && params.length === 1 && params[0]?.[0] === "filename" && validImportFilename(params[0][1]);
 }
 function fail(res: ServerResponse, status: number) {
@@ -54,19 +58,24 @@ export function importMiddleware(config: ReturnType<typeof importConfig>, port: 
     const length = req.headers["content-length"];
     if (length !== undefined && (!/^\d+$/.test(length) || Number(length) > MAX_IMPORT_BYTES)) { fail(res, 413); return; }
     const post = req.method === "POST";
+    const isJob = path.startsWith(`${prefix}/jobs`), retry = path.includes("/retry?");
     if (!post && (req.headers["transfer-encoding"] || (length !== undefined && length !== "0"))) { fail(res, 400); return; }
     if (post && !config.writeKey) { fail(res, 403); return; }
+    if (post && isJob && !retry && !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(String(req.headers["x-knowledge-request"] ?? ""))) { fail(res, 400); return; }
+    if (retry && (req.headers["transfer-encoding"] || (length !== undefined && length !== "0"))) { fail(res, 400); return; }
     if (post && (req.headers["content-type"] !== "application/octet-stream" || req.headers["x-knowledge-intent"] !== "single-file-import" ||
         !/^[a-f0-9]{64}$/.test(String(req.headers["x-knowledge-library"] ?? "")))) { fail(res, 400); return; }
     void body(req, res).then(bytes => {
       if (!bytes || res.destroyed || res.writableEnded) return;
+      if (retry && bytes.length) { fail(res, 400); return; }
       const headers: Record<string, string> = { Authorization: `Bearer ${post ? config.writeKey : config.apiKey}`, Accept: "application/json" };
       if (post) Object.assign(headers, { "Content-Type": "application/octet-stream", "Content-Length": String(bytes.length),
         Origin: `http://127.0.0.1:${port()}`, "X-Knowledge-Intent": "single-file-import", "X-Knowledge-Library": req.headers["x-knowledge-library"] });
+      if (post && isJob && !retry) headers["X-Knowledge-Request"] = String(req.headers["x-knowledge-request"]);
       const upstream = request({ hostname: config.hostname, port: config.port, path, method: req.method, headers, agent: false }, response => {
         if (response.statusCode !== 200 || !response.headers["content-type"]?.startsWith("application/json")) { response.resume(); fail(res, response.statusCode && response.statusCode >= 400 ? response.statusCode : 502); return; }
         let size = 0; const chunks: Buffer[] = [];
-        response.on("data", (chunk: Buffer) => { size += chunk.length; if (size > 16 * 1024) { fail(res, 502); upstream.destroy(); } else chunks.push(chunk); });
+        response.on("data", (chunk: Buffer) => { size += chunk.length; if (size > (isJob ? 64 : 16) * 1024) { fail(res, 502); upstream.destroy(); } else chunks.push(chunk); });
         response.on("error", () => fail(res, 502)); response.on("aborted", () => fail(res, 502));
         response.on("end", () => {
           if (res.destroyed || res.writableEnded) return;

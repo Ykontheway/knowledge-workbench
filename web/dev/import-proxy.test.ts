@@ -63,4 +63,22 @@ describe("D4 有界上传代理", () => {
     expect(allowedImportPath("/v1/workbench/imports?filename=a.txt", "DELETE")).toBe(false);
     expect(importConfig({ KNOWLEDGE_MANAGEMENT_ORIGIN: "http://evil:8000", KNOWLEDGE_API_KEY: "read" })).toBeUndefined();
   });
+  it("D5 任务上传注入请求标识，读取使用读凭据，重试无正文", async () => {
+    const web = await setup(), id = "d5555555-5555-4555-8555-555555555555";
+    const path = "/v1/workbench/imports/jobs?filename=a.md&policy=version";
+    expect((await call(web, path, "POST", "knowledge", { "x-knowledge-request": id })).status).toBe(200);
+    expect(seen[0]?.headers["x-knowledge-request"]).toBe(id);
+    expect((await call(web, `/v1/workbench/imports/jobs/${id}`)).status).toBe(200);
+    expect(seen[1]?.headers.authorization).toBe("Bearer read-secret");
+    expect((await call(web, `/v1/workbench/imports/jobs/${id}/retry?attempt=1`, "POST")).status).toBe(200);
+    expect(seen[2]?.body).toBe("");
+    expect((await call(web, `/v1/workbench/imports/jobs/${id}/retry?attempt=1`, "POST", "bad")).status).toBe(400);
+  });
+  it("D5 白名单拒绝多余参数、非法策略与缺少请求标识", async () => {
+    const web = await setup();
+    expect((await call(web, "/v1/workbench/imports/jobs?filename=a.md&policy=version", "POST", "knowledge")).status).toBe(400);
+    for (const path of ["/v1/workbench/imports/jobs?database=x", "/v1/workbench/imports/jobs/bad", "/v1/workbench/imports/jobs?filename=a.md&policy=delete", "/v1/workbench/imports/jobs?filename=a.md&policy=skip&policy=version"]) {
+      expect(allowedImportPath(path, path.includes("filename") ? "POST" : "GET")).toBe(false);
+    }
+  });
 });
