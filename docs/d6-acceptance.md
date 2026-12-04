@@ -2,7 +2,7 @@
 
 执行日期：2026-12-04。版本：`0.1.0-d6`。Python 固定 `knowledge-ykforward[api]==0.1.0`。
 
-状态：开发与本地验证完成，本次将推送开发分支；D6 远端三平台与 Pages 尚待验证。main 保持 D1 基线。
+状态：D6 已于 2026-12-04 推送开发分支，功能与验证源码为 `03f19909a26429574a961a6f9146be806d87a7c1`。三平台运行时与公开 Pages 均通过本次验证，main 保持 D1 基线。
 
 ## 计划与实现
 
@@ -43,7 +43,10 @@
 | Linux 归档小样 | 通过，保留权限与符号链接，非桌面安装包 |
 | 云端浏览器真实交互 | 通过，当前版本命中、旧版无命中、来源版本跳转、加载、超时、取消 |
 | 本机页面初始视觉与资源 | 通过，无明显溢出、重叠或缺失，控制台无错误 |
-| D6 远端三平台与公开 Pages | 待本次推送验证 |
+| D6 远端三平台 | 通过，每平台 39 项 Python 测试、系统／打包运行时，共 6 份运行记录 |
+| D6 公开 Pages | 发布通过，四条查询与来源版本跳转通过，本机深链接被阻断 |
+| 公开站点 HTTP | 17 个文件均 HTTP 200，与 D6 构建逐字节一致 |
+| 公开站点视觉 | 无明显缺陷，控制台无错误；自动网络检查两次仍 inconclusive |
 
 Python 专项验证实际 lexical 命中、无匹配、旧 head 排除、只读校验、库身份替换、非法参数、认证与检索异常不能伪装空命中。前端与代理覆盖有限响应校验、资料库绑定、请求限制、预览不调用本机、取消和模式切换后的晚到结果。
 
@@ -57,6 +60,8 @@ Python 专项验证实际 lexical 命中、无匹配、旧 head 排除、只读�
 
 ## 体验与后续
 
-公开入口：`https://ykontheway.github.io/knowledge-workbench/#search?mode=sample`。本次推送后再核对发布内容与交互，不将 D5 站点状态当作 D6 通过证据。
+公开入口：[D6 知识检索样例](https://ykontheway.github.io/knowledge-workbench/#search?mode=sample)。云端浏览器实际检查四条预置查询，命中数依次为 2、2、1、0；来源链接进入 3 个版本的样例列表。`#search?mode=live` 显示预览阻断，页面无个人 input；Performance 记录只见同源 JS、CSS、字体与 favicon。自动初始网络检查两次均返回 `inconclusive / no_network_requests_observed`，不作为完整网络验收通过的依据。
+
+[三平台运行时流水线](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47261308731) 与 [Pages 发布流水线](https://github.com/Ykontheway/knowledge-workbench/actions/runs/47261308648) 均成功，源码为 `03f1990`。已读取 Linux x64、macOS arm64、Windows x64 的全部六份 D6 运行时 JSON，确认版本 `0.1.0-d6`、21 项运行检查和系统／打包模式；日志确认每平台 39 项 Python 测试通过，Linux 重生成样例通过。CI 未安装 MCP 可选依赖，不据此宣称 AI 客户端接入通过。完整记录见 [d6-verification.json](d6-verification.json)。
 
 当前为词法检索，匹配与排序继承原包，不等于语义理解。最多返回 5 个当前生效段落，段落可能截断；完整证据详情安排在 D7。三平台 CI 验证运行器上的系统与打包程序，不代替最低 OS、桌面安装、签名、公证、原生文件选择或 AI 客户端接入验收。

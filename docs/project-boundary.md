@@ -26,7 +26,7 @@ D5 已推送导入记录、重复策略与单项重试，三平台系统／打�
 
 ## 本机使用与后续升级
 
-D6 工作台新增固定 lexical / active 检索接口，使用原包 `KnowledgeLibrary.search`，不修改 Python distribution 或核心 schema。查询使用读凭据，默认只读启动可用；公开预览只回放四条预置查询。完整证据详情、AI 客户端配置和桌面分发按后续工单推进。
+D6 工作台新增固定 lexical / active 检索接口，使用原包 `KnowledgeLibrary.search`，不修改 Python distribution 或核心 schema。查询使用读凭据，默认只读启动可用；公开预览只回放四条预置查询。D6 已推送开发分支，三平台各 39 项 Python 测试、系统／打包运行时和 Pages 验收通过。完整证据详情、AI 客户端配置和桌面分发按后续工单推进。
 
 从新前端仓库运行时，先安装 `web/` 的冻结依赖，再按根目录 README 安装 Python 运行时。默认启动器使用自身的 `.knowledge/workbench-demo.db`；如连接已有库，显式指定已存在且 schema 已准备的数据库路径。服务默认只读打开数据库，启动时不建表、不迁移、不回填 FTS；D4 以 `--enable-import` 显式启用独立写连接，并保存数据库旁的原文副本。工作台扩展 API 由独立运行时提供，Python distribution 保持 0.1.0。
 

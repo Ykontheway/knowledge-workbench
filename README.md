@@ -186,6 +186,8 @@ D4 本轮完整检查 605 项通过、2 项上游实机测试跳过；公开样�
 
 D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样例专项 95 项与 17 个静态产物检查通过。Linux x64、macOS arm64、Windows x64 均完成 31 项 Python 专项测试，以及系统／打包运行时的任务重放、同名跳过、失败原因和重启保留验证。Windows 首次流水线因测试连接未关闭而清理失败，修正后已重跑通过。云端浏览器实际检查保存故障、修复后的单项重试、同名跳过和重启后的记录，详见 [docs/d5-verification.json](docs/d5-verification.json)。原生文件选择、最低 OS 与桌面安装包仍待验收；CI 未安装 MCP 可选依赖，不作为 AI 客户端接入通过的证据。
 
+D6 前端 627 项通过、2 项上游实机测试跳过，预览 98 项和 17 个静态产物检查通过。Linux x64、macOS arm64、Windows x64 各 39 项 Python 测试，以及六份系统／打包运行时记录均通过；公开预览四条检索、无匹配、来源版本跳转及本机入口阻断已验收，全部 17 个部署文件与构建一致。详见 [docs/d6-verification.json](docs/d6-verification.json)。
+
 ## Python 打包小样
 
 按当前平台安装构建依赖，再生成包含解释器和依赖的目录：
@@ -207,7 +209,9 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D6 已完成本地开发，准备推送 `aime/d1-workbench-entry` 分支；远端三平台和 Pages 状态见 [D6 验收记录](docs/d6-acceptance.md)。`main` 暂保留 D1 基线。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D6 已推送 `aime/d1-workbench-entry` 分支，功能与验证源码为 `03f1990`，三平台与 Pages 流水线通过。`main` 暂保留 D1 基线。
+
+[打开 D6 知识检索样例](https://ykontheway.github.io/knowledge-workbench/#search?mode=sample)。无需登录，四条预置查询返回 2、2、1、0 条；可查看来源的文档版本。云端浏览器交互与 17 个文件内容核对通过，视觉未发现明显缺陷；自动网络检查重试后仍未捕获请求，保留该限制。工作流与具体证据见 [D6 验收记录](docs/d6-acceptance.md)。
 
 D4 远端文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 功能提交为 `8dadac6`，首次推送与 Pages 源码提交为 `7d91d64`；后续 `7033bc4` 修正中断恢复测试的连接清理。D5 推送验收见 [docs/d5-acceptance.md](docs/d5-acceptance.md)。
 

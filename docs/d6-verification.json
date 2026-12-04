@@ -145,15 +145,533 @@
     "branch": "aime/d1-workbench-entry",
     "baseCommit": "07feaf295c59c64e9d024849ee98afd7ffb6c93b",
     "mainCommit": "683626e04d7422ad3fe4433fc28b4619ba54dc64",
-    "d6Pushed": false,
-    "remoteVerification": "pending",
-    "pagesUrl": "https://ykontheway.github.io/knowledge-workbench/#search?mode=sample"
+    "d6Pushed": true,
+    "remoteVerification": "passed",
+    "pagesUrl": "https://ykontheway.github.io/knowledge-workbench/#search?mode=sample",
+    "publishedSource": "03f19909a26429574a961a6f9146be806d87a7c1",
+    "runtimeWorkflow": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/47261308731",
+    "runtimeConclusion": "success",
+    "pagesWorkflow": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/47261308648",
+    "pagesConclusion": "success",
+    "pagesVersion": "D6",
+    "pagesHttp": {
+      "url": "https://ykontheway.github.io/knowledge-workbench/",
+      "sourceCommit": "03f19909a26429574a961a6f9146be806d87a7c1",
+      "passed": true,
+      "count": 17,
+      "files": [
+        {
+          "path": "assets/index-BKX83pq2.css",
+          "status": 200,
+          "contentType": "text/css; charset=utf-8",
+          "bytes": 44857,
+          "sha256": "9e374912e666a8dbecfc6f8c798b46490787403e671de500c62b4fce92900a33",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-HUhspaOb.js",
+          "status": 200,
+          "contentType": "application/javascript; charset=utf-8",
+          "bytes": 683560,
+          "sha256": "ee40fd10721c6fe7de77ae89738b85111d5a9194accb155853c4629d91faf970",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 25960,
+          "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 18748,
+          "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 11232,
+          "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 18996,
+          "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 85068,
+          "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 48256,
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 10252,
+          "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 12108,
+          "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 9004,
+          "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 15196,
+          "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 40404,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 7504,
+          "sha256": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2",
+          "matchesBuild": true
+        },
+        {
+          "path": "favicon.svg",
+          "status": 200,
+          "contentType": "image/svg+xml",
+          "bytes": 272,
+          "sha256": "71afdab2d5c5061adbc37d0ece7c03e4859ce57ed101745c99f16a0abf5d8775",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 763,
+          "sha256": "374cb3857a33cdef0a975280ef2f20446bd0a33050ec1b61721a226ebff1db05",
+          "matchesBuild": true
+        },
+        {
+          "path": "replay.json",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8",
+          "bytes": 263215,
+          "sha256": "9cd0af3875b768b3a50326fc386452fcb88bf11af8ad58ef64f0499fc4a35d05",
+          "matchesBuild": true
+        }
+      ],
+      "verifiedAt": "2026-12-04T03:44:23.922Z"
+    },
+    "pagesInteraction": {
+      "environment": "cloud",
+      "queries": [
+        {
+          "query": "健康检查",
+          "hits": 2
+        },
+        {
+          "query": "回滚",
+          "hits": 2
+        },
+        {
+          "query": "order-service",
+          "hits": 1
+        },
+        {
+          "query": "无匹配演示ZXQ928",
+          "hits": 0
+        }
+      ],
+      "sourceVersionRows": 3,
+      "liveDeepLinkBlocked": true,
+      "personalInputs": 0,
+      "performanceResources": "same_origin_js_css_fonts_favicon_only"
+    },
+    "pagesVisualAnalysis": "no_significant_issues",
+    "pagesConsoleLogs": [],
+    "pagesNetworkVerification": "inconclusive_no_network_requests_observed_after_two_checks",
+    "pagesCiHttp": {
+      "passed": true,
+      "url": "https://ykontheway.github.io/knowledge-workbench/",
+      "checks": [
+        "匿名 HTTP 访问",
+        "仓库子路径下的入口与资源",
+        "公开回放资源",
+        "hash 路由刷新"
+      ],
+      "files": [
+        {
+          "file": "index.html",
+          "status": 200
+        },
+        {
+          "file": "replay.json",
+          "status": 200
+        },
+        {
+          "file": "favicon.svg",
+          "status": 200
+        },
+        {
+          "file": "assets/index-HUhspaOb.js",
+          "status": 200
+        },
+        {
+          "file": "assets/index-BKX83pq2.css",
+          "status": 200
+        }
+      ],
+      "verifiedAt": "2026-12-04T03:44:24.230Z",
+      "scope": "HTTP 与资源检查；不替代浏览器渲染和交互验证"
+    }
   },
   "limits": {
     "evidenceDetails": "D7",
     "desktopInstallers": "not_verified",
     "minimumOs": "not_verified",
     "aiClients": "not_verified",
-    "remoteD6": "pending"
+    "remoteD6": "passed_ci",
+    "pagesNetwork": "inconclusive"
+  },
+  "remoteRuntimes": [
+    {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d6",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.18",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-04T03:44:31.309Z"
+    },
+    {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d6",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.18",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-04T03:45:28.569Z"
+    },
+    {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d6",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-04T03:44:42.138Z"
+    },
+    {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d6",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-04T03:45:34.589Z"
+    },
+    {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d6",
+      "platform": "win32",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "win32",
+        "architecture": "amd64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-04T03:44:42.131Z"
+    },
+    {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d6",
+      "platform": "win32",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.9",
+        "packageVersion": "0.1.0",
+        "platform": "win32",
+        "architecture": "amd64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "missing",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-04T03:46:07.221Z"
+    }
+  ],
+  "remotePythonTests": {
+    "linux": 39,
+    "macos": 39,
+    "windows": 39
+  },
+  "remoteSampleCheck": {
+    "passed": true,
+    "hitCounts": [
+      2,
+      2,
+      1,
+      0
+    ]
   }
 }
