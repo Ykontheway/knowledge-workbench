@@ -1,0 +1,159 @@
+{
+  "version": "0.1.0-d6",
+  "date": "2026-12-04",
+  "upstream": "knowledge-ykforward[api]==0.1.0",
+  "local": {
+    "frontendPassed": 627,
+    "frontendSkipped": 2,
+    "previewPassed": 98,
+    "staticFiles": 17,
+    "searchSpecificPassed": 16,
+    "pythonPassed": 39,
+    "pythonSearchPassed": 8,
+    "sampleReproducible": true,
+    "sampleHitCounts": [
+      2,
+      2,
+      1,
+      0
+    ],
+    "runtimes": [
+      {
+        "passed": true,
+        "workbenchVersion": "0.1.0-d6",
+        "platform": "linux",
+        "architecture": "x64",
+        "node": "v22.23.4",
+        "runtime": {
+          "schemaVersion": 1,
+          "status": "ready",
+          "pythonVersion": "3.11.15",
+          "packageVersion": "0.1.0",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "frozen": false,
+          "checks": {
+            "python": "ready",
+            "package": "ready",
+            "api": "ready",
+            "mcp": "ready",
+            "fts5": "ready"
+          }
+        },
+        "isolatedPath": false,
+        "checks": [
+          "FTS5 建表写入与匹配",
+          "中文和空格路径真实导入",
+          "真实健康与管理读取",
+          "零预算 lexical 上下文检索",
+          "D6 真实 lexical/active 检索与只读校验",
+          "D6 无匹配与非法控制区分",
+          "D6 资料库绑定与默认只读检索",
+          "真实来源与文档列表",
+          "来源筛选与绑定资料库身份",
+          "只读列表不修改数据库",
+          "写入、跨来源和任意数据库参数拒绝",
+          "真实单文件上传与结果可查询",
+          "默认只读启动拒绝导入",
+          "服务端导入记录与失败原因",
+          "同请求与重试幂等",
+          "同名跳过不创建版本",
+          "重启后记录保留且不重复导入",
+          "重复启动拒绝且原服务保留",
+          "启动器正常停止",
+          "原端口再次启动并停止",
+          "停止后 API 与 Web 端口关闭"
+        ],
+        "verifiedAt": "2026-12-04T03:37:21.076Z"
+      },
+      {
+        "passed": true,
+        "workbenchVersion": "0.1.0-d6",
+        "platform": "linux",
+        "architecture": "x64",
+        "node": "v22.23.4",
+        "runtime": {
+          "schemaVersion": 1,
+          "status": "ready",
+          "pythonVersion": "3.11.15",
+          "packageVersion": "0.1.0",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "frozen": true,
+          "checks": {
+            "python": "ready",
+            "package": "ready",
+            "api": "ready",
+            "mcp": "ready",
+            "fts5": "ready"
+          }
+        },
+        "isolatedPath": true,
+        "checks": [
+          "FTS5 建表写入与匹配",
+          "中文和空格路径真实导入",
+          "真实健康与管理读取",
+          "零预算 lexical 上下文检索",
+          "D6 真实 lexical/active 检索与只读校验",
+          "D6 无匹配与非法控制区分",
+          "D6 资料库绑定与默认只读检索",
+          "真实来源与文档列表",
+          "来源筛选与绑定资料库身份",
+          "只读列表不修改数据库",
+          "写入、跨来源和任意数据库参数拒绝",
+          "真实单文件上传与结果可查询",
+          "默认只读启动拒绝导入",
+          "服务端导入记录与失败原因",
+          "同请求与重试幂等",
+          "同名跳过不创建版本",
+          "重启后记录保留且不重复导入",
+          "重复启动拒绝且原服务保留",
+          "启动器正常停止",
+          "原端口再次启动并停止",
+          "停止后 API 与 Web 端口关闭"
+        ],
+        "verifiedAt": "2026-12-04T03:39:13.671Z"
+      }
+    ],
+    "runtimeArchive": {
+      "file": "knowledge-runtime-d6-linux-x86_64.tar.gz",
+      "sha256": "0a03ba52d166ab8dd8c101df3a630b5fd702f6690a39d5a3f8f5369ee7c2c271",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "purpose": "D6 测试小样，非安装版"
+    }
+  },
+  "browser": {
+    "environment": "cloud",
+    "liveUrl": "http://127.0.0.1:5186/#search?mode=live",
+    "currentQueryHits": 1,
+    "oldVersionQueryHits": 0,
+    "sourceVersionRows": 2,
+    "documentId": "ffae38d7-b59e-4239-89ef-42e0afea3d7e",
+    "checksum": "4c8fe37f98b2a077dc6327f445e48530fb031c62b61caa814fd3f725ab1020fc",
+    "loadingObserved": true,
+    "timeoutDistinctFromNoResults": true,
+    "cancellationPreventsLateResults": true,
+    "queryAbsentFromHash": true,
+    "initialVision": "passed",
+    "developmentPortsClosed": [
+      5186,
+      8146
+    ]
+  },
+  "delivery": {
+    "branch": "aime/d1-workbench-entry",
+    "baseCommit": "07feaf295c59c64e9d024849ee98afd7ffb6c93b",
+    "mainCommit": "683626e04d7422ad3fe4433fc28b4619ba54dc64",
+    "d6Pushed": false,
+    "remoteVerification": "pending",
+    "pagesUrl": "https://ykontheway.github.io/knowledge-workbench/#search?mode=sample"
+  },
+  "limits": {
+    "evidenceDetails": "D7",
+    "desktopInstallers": "not_verified",
+    "minimumOs": "not_verified",
+    "aiClients": "not_verified",
+    "remoteD6": "pending"
+  }
+}

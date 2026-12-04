@@ -22,6 +22,7 @@ from import_routes import add_import_routes
 from import_service import ImportService
 from import_jobs import ImportJobs
 from import_job_routes import add_import_job_routes
+from search_routes import add_search_routes
 
 
 def add_library_routes(app, store: LibraryStore, api_key: str) -> None:
@@ -72,8 +73,10 @@ def run_workbench_server(database: Path, port: int) -> None:
     jobs = None
     try:
         # 只打开已准备的 0.1.0 库；不建表、不迁移、不回填 FTS。
-        app = create_app(KnowledgeLibrary(create_session_factory(engine)), api_key=api_key, enable_management=True)
+        library = KnowledgeLibrary(create_session_factory(engine))
+        app = create_app(library, api_key=api_key, enable_management=True)
         add_library_routes(app, store, api_key)
+        add_search_routes(app, store, library, api_key, os.environ.get("KNOWLEDGE_WORKBENCH_ORIGIN"))
         service = None
         write_key = os.environ.get("KNOWLEDGE_IMPORT_KEY")
         origin = os.environ.get("KNOWLEDGE_WORKBENCH_ORIGIN")

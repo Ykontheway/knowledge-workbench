@@ -10,9 +10,9 @@ root = Path(__file__).resolve().parent.parent
 folder = root / ".runtime" / "dist" / "knowledge-runtime"
 samples = root / "verification" / "runtime-samples"
 samples.mkdir(parents=True, exist_ok=True)
-target = samples / f"knowledge-runtime-d5-{sys.platform}-{platform.machine().lower()}.tar.gz"
+target = samples / f"knowledge-runtime-d6-{sys.platform}-{platform.machine().lower()}.tar.gz"
 with tarfile.open(target, "w:gz") as archive:
     archive.add(folder, arcname="knowledge-runtime")
-manifest = {"file": target.name, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(), "platform": sys.platform, "architecture": platform.machine().lower(), "purpose": "D5 测试小样，非安装版"}
+manifest = {"file": target.name, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(), "platform": sys.platform, "architecture": platform.machine().lower(), "purpose": "D6 测试小样，非安装版"}
 target.with_suffix(".json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(manifest, ensure_ascii=True))

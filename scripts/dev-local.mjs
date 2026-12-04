@@ -42,6 +42,7 @@ if (!existsSync(database)) {
 const env = { ...process.env, KNOWLEDGE_API_KEY: randomBytes(32).toString("hex"), KNOWLEDGE_MANAGEMENT_ORIGIN: `http://127.0.0.1:${apiPort}`, KNOWLEDGE_RUNTIME_REPORT: JSON.stringify(diagnosis.report) };
 for (const name of Object.keys(env)) if (name.startsWith("KNOWLEDGE_MUTATION")) delete env[name];
 for (const name of Object.keys(env)) if (name.startsWith("KNOWLEDGE_IMPORT") || name === "KNOWLEDGE_WORKBENCH_ORIGIN") delete env[name];
+env.KNOWLEDGE_WORKBENCH_ORIGIN = `http://127.0.0.1:${webPort}`;
 if (options.has("--enable-import")) Object.assign(env, {
   KNOWLEDGE_IMPORT_ENABLED: "1", KNOWLEDGE_IMPORT_KEY: randomBytes(32).toString("hex"),
   KNOWLEDGE_WORKBENCH_ORIGIN: `http://127.0.0.1:${webPort}`,

@@ -8,7 +8,7 @@
 | 已发布 Python distribution | `knowledge-ykforward==0.1.0` | 本机安装依赖，Python 要求为 3.11 或以上 |
 | Python 导入与命令 | `knowledge`；`knowledge`、`knowledge-mcp` | 保持上游现有命名 |
 | 独立前端仓库目标 | `Ykontheway/knowledge-workbench` | Web 工作台、公开样例体验及后续桌面宿主 |
-| 当前前端版本 | `0.1.0-d5` | 独立记录每日前端增量，不代表 Python 包的新版本 |
+| 当前前端版本 | `0.1.0-d6` | 独立记录每日前端增量，不代表 Python 包的新版本 |
 
 前端可以单独安装依赖并构建公开样例。连接真实资料库时安装 `requirements-local.txt` 指定的已发布 Python 包；D1 不要求把核心仓库的 `main` 合并到任何新分支。
 
@@ -25,6 +25,8 @@ D4 已推送并通过 Linux x64、macOS arm64 和 Windows x64 的实际系统／
 D5 已推送导入记录、重复策略与单项重试，三平台系统／打包运行时和每平台 31 项 Python 测试均通过，公开 GitHub Pages 已更新为 D5。任务状态和上传字节存于工作台独立 `jobs.sqlite3`，不修改 Python distribution 或核心数据库 schema。原生文件选择、最低 OS 与桌面安装包仍待验收，CI 未安装 MCP 可选依赖，不作为 AI 客户端接入验收。
 
 ## 本机使用与后续升级
+
+D6 工作台新增固定 lexical / active 检索接口，使用原包 `KnowledgeLibrary.search`，不修改 Python distribution 或核心 schema。查询使用读凭据，默认只读启动可用；公开预览只回放四条预置查询。完整证据详情、AI 客户端配置和桌面分发按后续工单推进。
 
 从新前端仓库运行时，先安装 `web/` 的冻结依赖，再按根目录 README 安装 Python 运行时。默认启动器使用自身的 `.knowledge/workbench-demo.db`；如连接已有库，显式指定已存在且 schema 已准备的数据库路径。服务默认只读打开数据库，启动时不建表、不迁移、不回填 FTS；D4 以 `--enable-import` 显式启用独立写连接，并保存数据库旁的原文副本。工作台扩展 API 由独立运行时提供，Python distribution 保持 0.1.0。
 

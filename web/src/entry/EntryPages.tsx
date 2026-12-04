@@ -22,7 +22,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D3 资料库浏览 · 固定公开样例。真实资料导入、AI 工具接入与桌面安装按后续计划提供。</div>}
+      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D6 知识检索 · 固定公开样例。真实资料导入与检索需在本机体验，AI 工具接入与桌面安装按后续计划提供。</div>}
       {page === "home" ? (
         <>
           <section className="grid gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm md:grid-cols-5 md:p-10">
@@ -34,6 +34,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
               <p className="max-w-lg text-sm leading-7 text-stone-600">从一条证据开始，找回原文、核对版本。先探索样例，或连接本机资料库，继续你的工作。</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#library?mode=sample" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-700">浏览样例资料库 <ArrowUpRight size={16} /></a>
+                <a href="#search?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验样例检索 <ArrowUpRight size={16} /></a>
                 <a href="#connection" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">{preview ? "了解本机连接" : "检查本机连接"} <PlugZap size={16} /></a>
               </div>
               <p className="text-xs leading-5 text-stone-500">样例内容有明确版本，可以追溯；本机能力以实际服务状态为准。</p>
@@ -75,6 +76,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
         {!preview && report && <ConnectionDetails report={report} />}
         {!preview && report?.state === "ready" && !checking && <a href="#lifecycle/jobs" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">进入本机只读工作台 <ArrowUpRight size={16} /></a>}
         {!preview && report?.state === "ready" && !checking && <a href="#library?mode=live" className="ml-5 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">浏览本机资料库 <ArrowUpRight size={16} /></a>}
+        {!preview && report?.state === "ready" && !checking && <a href="#search?mode=live" className="ml-5 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">检索本机知识 <ArrowUpRight size={16} /></a>}
         {page === "connection" && <div className="mt-6 border-t border-stone-100 pt-5"><p className="text-sm leading-6 text-stone-600">本机运行方法见项目 README。当前开发版检查服务健康与管理读取；单文件导入可从导航进入，需在本机启动时开启；AI 客户端配置将在后续开发。</p><a href="#replay/guide" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">先探索只读样例 <ArrowUpRight size={15} /></a></div>}
       </section>
       {page === "connection" && <DiagnosticDetails report={report} preview={preview} />}

@@ -2,9 +2,10 @@ import type { ManagementMode } from "./mode";
 import type { JobStatus } from "./types";
 import { parseLibraryRoute, type LibraryRoute } from "../library/route";
 import { parseImportRoute, type ImportRoute } from "../imports/route";
+import { parseSearchRoute, type SearchRoute } from "../search/route";
 
 export type DemoView = "overview" | "trace" | "diff";
-export type View = DemoView | "home" | "connection" | "library" | "import" | "lifecycle" | "evaluation" | "guide" | "changes";
+export type View = DemoView | "home" | "connection" | "library" | "import" | "search" | "lifecycle" | "evaluation" | "guide" | "changes";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INTEGER_PATTERN = /^(0|[1-9]\d*)$/;
@@ -130,7 +131,7 @@ export type EvaluationRoute = EvaluationCompareRoute | EvaluationInvalidRoute;
 export type GuideRoute = GuideCompareRoute | GuideInvalidRoute;
 export type ChangesHashRoute = ChangesRoute | ChangesInvalidRoute;
 export type EntryRoute = { readonly view: "home" | "connection" };
-export type HashRoute = EntryRoute | DemoRoute | LibraryRoute | ImportRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
+export type HashRoute = EntryRoute | DemoRoute | LibraryRoute | ImportRoute | SearchRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
 
 export interface BreadcrumbMeta {
   readonly section: string;
@@ -298,6 +299,7 @@ function parseManagedSegments(segments: readonly string[], rawHash: string, sear
 }
 
 export function parseHashRoute(rawHash: string): HashRoute {
+  if (/^#?search(?:$|[?/%\\\s])/i.test(rawHash)) return parseSearchRoute(rawHash);
   if (/^#?import(?:$|[?/%\\\s])/i.test(rawHash)) return parseImportRoute(rawHash);
   if (/^#?library(?:$|[?/%\\\s])/i.test(rawHash)) return parseLibraryRoute(rawHash);
   if (/^#?\/*changes(?:$|[?/%\\\s])/i.test(rawHash)) return parseChangesRoute(rawHash);
@@ -410,6 +412,8 @@ export function getBreadcrumbMeta(route: HashRoute): BreadcrumbMeta {
       return { section: "Knowledge", title: "连接状态", tone: "live" };
     case "library":
       return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例资料库", title: "资料库浏览", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "search":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例检索回放", title: "知识检索", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
     case "import":
       return { section: route.kind === "browse" && route.mode === "live" ? "本机文件导入" : "公开样例演示", title: "单文件导入", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
     case "overview":

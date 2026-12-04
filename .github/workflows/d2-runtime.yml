@@ -49,6 +49,9 @@ jobs:
           python -m unittest discover -s runtime -p 'test_*.py' -v
       - name: 构建内置 Python 小样
         run: node scripts/build-runtime.mjs
+      - name: 验证 D6 预置检索回放可复现
+        if: runner.os == 'Linux'
+        run: python scripts/generate-search-sample.py --check
       - name: 验证打包运行时起停
         run: |
           export KNOWLEDGE_RUNTIME="$GITHUB_WORKSPACE/.runtime/dist/knowledge-runtime/knowledge-runtime"

@@ -9,7 +9,7 @@ import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
 // 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
-const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d5-")));
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d6-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -69,12 +69,23 @@ try {
   assert.equal(status.runtime.frozen, !!process.env.KNOWLEDGE_RUNTIME);
   assert(!/Bearer|KNOWLEDGE_API_KEY/.test(JSON.stringify(status)), "diagnostic_credential_leak");
   const before = createHash("sha256").update(await readFile(database)).digest("hex");
+  const searchUrl = `http://127.0.0.1:${webPort}/v1/workbench/search`;
   const libraryUrl = `http://127.0.0.1:${webPort}/v1/workbench/library`;
   const sourcesResponse = await fetch(`${libraryUrl}/sources?limit=1&offset=0`);
   assert.equal(sourcesResponse.status, 200, "library_sources_unavailable");
   const sources = await sourcesResponse.json();
   assert.equal(sources.total, 1); assert.equal(await realpath(sources.library.databasePath), await realpath(database));
   assert.equal(sources.library.mode, "live"); assert.equal(sources.items[0].versionCount, 1);
+  const searchHeaders = { origin: `http://127.0.0.1:${webPort}`, "content-type": "application/json", "x-knowledge-intent": "knowledge-search", "x-knowledge-library": sources.library.id };
+  const searchResponse = await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "knowledge" }) });
+  assert.equal(searchResponse.status, 200, "workbench_search_unavailable");
+  const searched = await searchResponse.json();
+  assert.equal(searched.mode, "lexical"); assert.equal(searched.scope, "active"); assert.equal(searched.library.id, sources.library.id);
+  assert(searched.hits.length > 0 && searched.hits.every(hit => hit.status === "active" && hit.sourceId === sources.items[0].id && hit.excerpt.includes("knowledge")));
+  const emptySearch = await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "d6nohitword883" }) });
+  assert.equal(emptySearch.status, 200); assert.deepEqual((await emptySearch.json()).hits, []);
+  assert.equal((await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "knowledge", include_stale: true }) })).status, 400);
+  assert.equal((await fetch(searchUrl, { method: "POST", headers: { ...searchHeaders, "x-knowledge-library": "b".repeat(64) }, body: JSON.stringify({ query: "knowledge" }) })).status, 409);
   const documents = await (await fetch(`${libraryUrl}/documents?limit=1&offset=0&source_id=${sources.items[0].id}`)).json();
   assert.equal(documents.total, 1); assert.equal(documents.items[0].sourceId, sources.items[0].id);
   assert.equal(documents.library.id, sources.library.id); assert(documents.items[0].unitCount > 0);
@@ -86,7 +97,7 @@ try {
   const importUrl = `http://127.0.0.1:${webPort}/v1/workbench/imports`, importOrigin = `http://127.0.0.1:${webPort}`;
   const capabilities = await (await fetch(`${importUrl}/capabilities`, { headers: { origin: importOrigin } })).json();
   assert.equal(capabilities.enabled, true); assert.equal(capabilities.library.id, sources.library.id);
-  const filename = "上传 中文 空格.md", upload = Buffer.from("# 上传资料\n\nknowledge 上传验证 D5。\n");
+  const filename = "上传 中文 空格.md", upload = Buffer.from("# 上传资料\n\nknowledge 上传验证 D6。\n");
   const importHeaders = { origin: importOrigin, "content-type": "application/octet-stream", "x-knowledge-intent": "single-file-import", "x-knowledge-library": sources.library.id };
   const uploadResponse = await fetch(`${importUrl}?${new URLSearchParams({ filename })}`, { method: "POST", headers: importHeaders, body: upload });
   assert.equal(uploadResponse.status, 200, "single_file_import_failed"); const importedFile = await uploadResponse.json();
@@ -120,6 +131,8 @@ try {
   await ready(url, restarted);
   const readonlyCapability = await (await fetch(`${importUrl}/capabilities`, { headers: { origin: importOrigin } })).json();
   assert.equal(readonlyCapability.enabled, false);
+  const readOnlySearch = await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "knowledge" }) });
+  assert.equal(readOnlySearch.status, 200, "readonly_search_unavailable"); assert((await readOnlySearch.json()).hits.length > 0);
   assert.equal((await fetch(`${importUrl}?filename=x.txt`, { method: "POST", headers: importHeaders, body: upload })).status, 403);
   const history = await (await fetch(`${importUrl}/jobs`, { headers: { origin: importOrigin } })).json();
   assert.equal(history.total, 3); assert(history.items.some(item => item.id === jobId && item.status === "completed"));
@@ -133,10 +146,10 @@ try {
   const finalDocuments = await (await fetch(`${libraryUrl}/documents`)).json();
   assert.equal(finalDocuments.library.documentCount, 3, "job_replay_or_skip_created_duplicate_document");
   await requestStop(resumed); assert(await closed(apiPort) && await closed(webPort), "resumed_ports_still_open");
-  const result = { passed: true, workbenchVersion: "0.1.0-d5", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d6", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d5-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d6-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));

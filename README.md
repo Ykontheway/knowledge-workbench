@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d5`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d6`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -14,6 +14,8 @@ D4 增加单文件导入：选择 Markdown／TXT、显示格式和大小、提�
 
 D5 增加服务端导入记录、重复策略与单项重试。记录在服务重启后保留，相同请求和同一次重试的重放不重复调用导入；结果不确定时先核对资料库。验收与演示步骤见 [docs/d5-acceptance.md](docs/d5-acceptance.md)。
 
+D6 增加知识检索：本机查询当前生效段落，公开预览选择四条预置查询回放。显示来源、版本与摘录，区分加载、取消、失败和无匹配。验收见 [docs/d6-acceptance.md](docs/d6-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
@@ -22,6 +24,8 @@ D5 增加服务端导入记录、重复策略与单项重试。记录在服务�
 - `#library?mode=live`：读取启动时绑定的本机资料库，展示路径、资料库标识、来源与历史文档版本，可进入已有版本详情页。
 - `#import?mode=live`：导入一份本机 Markdown／TXT，服务需要以 `--enable-import` 开启。
 - `#import?mode=sample`：选择包内固定文件并查看已有快照结果，不接收个人文件。
+- `#search?mode=live`：在绑定本机库执行 lexical / active 检索，最多显示 5 条段落摘录。
+- `#search?mode=sample`：选择“健康检查”“回滚”“order-service”或无匹配样例，查看已生成的检索结果。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
@@ -114,7 +118,7 @@ X-Knowledge-Intent: single-file-import
 X-Knowledge-Library: <启动时绑定的资料库ID>
 ```
 
-默认不开启导入。启动器仅在显式添加 `--enable-import` 时生成独立写凭据和固定 Origin，密钥只通过进程环境传递。POST 校验写凭据、同源 Origin、意图与库标识，拒绝额外或重复参数，上传有流式大小限制与读取超时。服务仅绑定启动时指定的资料库；浏览器不接受数据库路径。
+默认不开启导入。启动器仅在显式添加 `--enable-import` 时生成独立写凭据；D6 在默认只读启动时也设置固定 Origin，密钥只通过进程环境传递。POST 校验写凭据、同源 Origin、意图与库标识，拒绝额外或重复参数，上传有流式大小限制与读取超时。服务仅绑定启动时指定的资料库；浏览器不接受数据库路径。
 
 ## 导入状态与单项重试
 
@@ -133,6 +137,22 @@ POST /v1/workbench/imports/jobs/<UUID>/retry?attempt=<当前尝试次数>
 ```
 
 创建请求仍使用 raw 文件字节与 D4 的独立写权限。重试不再上传文件，正文为空；记录接口不返回上传正文或凭据，代理与客户端最多读取 64 KiB 的记录响应。
+
+## 检索当前生效知识
+
+使用 `pnpm dev:local` 启动后，打开 `#search?mode=live`，核对目标资料库，输入 1—2000 字符的单行关键词。无需开启导入权限。查询固定为 lexical、active、top_k=5；不接受 vector、历史范围或任意数据库参数。服务和页面分别校验请求与结果，查询不放入网址、浏览器存储或日志。
+
+结果展示段落前 1200 字符、来源、标题路径、当前生效标签、文档／知识单元 ID、checksum 和原段落字符范围，可跳转该来源的文档版本列表。加载中可以取消；服务超时、响应异常、库绑定变化均显示失败，只有成功的空结果显示无匹配。完整证据详情安排在 D7。
+
+```text
+POST /v1/workbench/search
+Content-Type: application/json
+X-Knowledge-Intent: knowledge-search
+X-Knowledge-Library: <启动时绑定的资料库ID>
+body: {"query":"关键词"}
+```
+
+同源代理注入读凭据，拒绝额外控制字段、限制请求为 8192 字节、响应为 64 KiB；本机默认使用固定 Origin。直接连接外部服务时还需设置与前端端口匹配的 `KNOWLEDGE_WORKBENCH_ORIGIN`。公开模式仅有四条预置查询，真实执行于上游 0.1.0 的隔离样例库，命中数为 2、2、1、0。`scripts/generate-search-sample.py --check` 校验样例可复现；公开页面无个人查询输入或本机请求。
 
 ## 验证
 
@@ -187,7 +207,7 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D5 已推送到 `aime/d1-workbench-entry` 分支，GitHub Pages 已更新为 D5；`main` 暂保留 D1 基线。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D6 已完成本地开发，准备推送 `aime/d1-workbench-entry` 分支；远端三平台和 Pages 状态见 [D6 验收记录](docs/d6-acceptance.md)。`main` 暂保留 D1 基线。
 
 D4 远端文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 功能提交为 `8dadac6`，首次推送与 Pages 源码提交为 `7d91d64`；后续 `7033bc4` 修正中断恢复测试的连接清理。D5 推送验收见 [docs/d5-acceptance.md](docs/d5-acceptance.md)。
 
