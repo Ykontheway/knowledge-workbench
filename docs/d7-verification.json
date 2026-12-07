@@ -1,0 +1,167 @@
+{
+  "version": "0.1.0-d7",
+  "date": "2026-12-07",
+  "upstream": "knowledge-ykforward[api]==0.1.0",
+  "local": {
+    "frontendPassed": 641,
+    "frontendSkipped": 2,
+    "previewPassed": 101,
+    "staticFiles": 17,
+    "evidenceSpecificPassed": 14,
+    "pythonPassed": 47,
+    "pythonEvidencePassed": 8,
+    "sampleReproducible": true,
+    "sampleEvidencePackets": 4,
+    "runtimes": [
+      {
+        "passed": true,
+        "workbenchVersion": "0.1.0-d7",
+        "platform": "linux",
+        "architecture": "x64",
+        "node": "v22.23.4",
+        "runtime": {
+          "schemaVersion": 1,
+          "status": "ready",
+          "pythonVersion": "3.11.15",
+          "packageVersion": "0.1.0",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "frozen": false,
+          "checks": {
+            "python": "ready",
+            "package": "ready",
+            "api": "ready",
+            "mcp": "ready",
+            "fts5": "ready"
+          }
+        },
+        "isolatedPath": false,
+        "checks": [
+          "D7 真实完整证据与 Unicode 字符范围",
+          "D7 内容 hash 与文档版本锚点",
+          "D7 证据库绑定与错版本拒绝",
+          "FTS5 建表写入与匹配",
+          "中文和空格路径真实导入",
+          "真实健康与管理读取",
+          "零预算 lexical 上下文检索",
+          "D6 真实 lexical/active 检索与只读校验",
+          "D6 无匹配与非法控制区分",
+          "D6 资料库绑定与默认只读检索",
+          "真实来源与文档列表",
+          "来源筛选与绑定资料库身份",
+          "只读列表不修改数据库",
+          "写入、跨来源和任意数据库参数拒绝",
+          "真实单文件上传与结果可查询",
+          "默认只读启动拒绝导入",
+          "服务端导入记录与失败原因",
+          "同请求与重试幂等",
+          "同名跳过不创建版本",
+          "重启后记录保留且不重复导入",
+          "重复启动拒绝且原服务保留",
+          "启动器正常停止",
+          "原端口再次启动并停止",
+          "停止后 API 与 Web 端口关闭"
+        ],
+        "verifiedAt": "2026-12-07T03:26:09.296Z"
+      },
+      {
+        "passed": true,
+        "workbenchVersion": "0.1.0-d7",
+        "platform": "linux",
+        "architecture": "x64",
+        "node": "v22.23.4",
+        "runtime": {
+          "schemaVersion": 1,
+          "status": "ready",
+          "pythonVersion": "3.11.15",
+          "packageVersion": "0.1.0",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "frozen": true,
+          "checks": {
+            "python": "ready",
+            "package": "ready",
+            "api": "ready",
+            "mcp": "ready",
+            "fts5": "ready"
+          }
+        },
+        "isolatedPath": true,
+        "checks": [
+          "D7 真实完整证据与 Unicode 字符范围",
+          "D7 内容 hash 与文档版本锚点",
+          "D7 证据库绑定与错版本拒绝",
+          "FTS5 建表写入与匹配",
+          "中文和空格路径真实导入",
+          "真实健康与管理读取",
+          "零预算 lexical 上下文检索",
+          "D6 真实 lexical/active 检索与只读校验",
+          "D6 无匹配与非法控制区分",
+          "D6 资料库绑定与默认只读检索",
+          "真实来源与文档列表",
+          "来源筛选与绑定资料库身份",
+          "只读列表不修改数据库",
+          "写入、跨来源和任意数据库参数拒绝",
+          "真实单文件上传与结果可查询",
+          "默认只读启动拒绝导入",
+          "服务端导入记录与失败原因",
+          "同请求与重试幂等",
+          "同名跳过不创建版本",
+          "重启后记录保留且不重复导入",
+          "重复启动拒绝且原服务保留",
+          "启动器正常停止",
+          "原端口再次启动并停止",
+          "停止后 API 与 Web 端口关闭"
+        ],
+        "verifiedAt": "2026-12-07T03:28:44.625Z"
+      }
+    ],
+    "runtimeArchive": {
+      "file": "knowledge-runtime-d7-linux-x86_64.tar.gz",
+      "sha256": "cf0f1cf7c32fb8547eaaf6d462bd3a27b9c0f539cca595e37abb82e432052b9e",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "purpose": "D7 测试小样，非安装版"
+    }
+  },
+  "browser": {
+    "environment": "cloud",
+    "liveUrl": "http://127.0.0.1:5187/#search?mode=live",
+    "excerptCodePoints": 1200,
+    "fullCodePoints": 1792,
+    "unitId": "63262137-b374-4e9e-a9c7-f1fc3b9b9361",
+    "documentId": "37a57d49-dccf-4f6e-bc1f-dddc95ea11eb",
+    "checksum": "9a72fcb5c66b1a3b41e9c66eb946f88b556311b84b6e830739d09baa6d2f4456",
+    "revisionId": "4764fed5-3f57-4c32-9939-1836afd9c9c5",
+    "originalReferenceRetainsOldTextAfterUpdate": true,
+    "statusAfterUpdate": "superseded",
+    "sourceVersionRows": 2,
+    "wrongChecksumRejected": true,
+    "wrongChecksumShowsNoEvidenceText": true,
+    "timeoutShowsNoEvidenceText": true,
+    "manualRetryAfterRecovery": true,
+    "initialVision": "passed",
+    "developmentPortsClosed": [
+      5187,
+      8147
+    ]
+  },
+  "delivery": {
+    "branch": "aime/d1-workbench-entry",
+    "baseCommit": "9e1bb764770a51d0101ccd12e9010361e06d7806",
+    "mainCommit": "683626e04d7422ad3fe4433fc28b4619ba54dc64",
+    "d7Pushed": false,
+    "temporaryPreview": "pending",
+    "pagesUrl": "https://ykontheway.github.io/knowledge-workbench/#search?mode=sample",
+    "pagesVersion": "D6",
+    "remoteD7Verification": "not_run"
+  },
+  "limits": {
+    "wholeDocumentDetails": "D8",
+    "macOsWindowsD7": "not_run",
+    "desktopInstallers": "not_verified",
+    "minimumOs": "not_verified",
+    "aiClients": "not_verified",
+    "webCrypto": "requires_secure_context"
+  }
+}

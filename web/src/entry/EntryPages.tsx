@@ -22,7 +22,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D6 知识检索 · 固定公开样例。真实资料导入与检索需在本机体验，AI 工具接入与桌面安装按后续计划提供。</div>}
+      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D7 知识检索与证据详情 · 固定公开样例。真实资料导入与检索需在本机体验，AI 工具接入与桌面安装按后续计划提供。</div>}
       {page === "home" ? (
         <>
           <section className="grid gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm md:grid-cols-5 md:p-10">

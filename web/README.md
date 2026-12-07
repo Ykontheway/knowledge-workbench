@@ -10,4 +10,7 @@
 
 D5 页面使用新增任务 API 展示服务端状态，选择保留版本／同名跳过，可单独重试可确认未写库的失败；创建与重试均有幂等标识。公开样例增加明确标记的失败、重试与重置演示，演示仅在浏览器内存中运行。
 
-D6 增加 `#search?mode=live|sample`。本机经 `dev/search-proxy.ts` 调用绑定库的只读 lexical / active 接口；默认启动即可使用。公开页面从经过真实检索生成的固定文件读取四条查询结果，没有个人查询输入。结果包括有限段落摘录与来源版本跳转，完整证据详情在 D7 开发。
+D6 增加 `#search?mode=live|sample`。本机经 `dev/search-proxy.ts` 调用绑定库的只读 lexical / active 接口；默认启动即可使用。公开页面从经过真实检索生成的固定文件读取四条查询结果，没有个人查询输入。结果包括有限段落摘录与来源版本跳转，点击命中可进入 D7 完整证据详情。
+
+
+D7 新增 `#evidence/<unit UUID>?mode=sample|live&document=<UUID>&checksum=<SHA256>&library=<库ID>`，独立页固定引用读取完整段落与真实版本锚点，再核对文本 SHA-256。`dev/evidence-proxy.ts` 只允许绑定库的 GET 请求，读凭据在代理注入，响应限 2 MiB。详情使用 React 文本节点，不渲染原文 HTML；整篇文档详情在 D8 开发。公开构建内置四个真实生成的样例证据包，禁止 live 深链接。

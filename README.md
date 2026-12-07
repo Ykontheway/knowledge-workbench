@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d6`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d7`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -16,6 +16,8 @@ D5 增加服务端导入记录、重复策略与单项重试。记录在服务�
 
 D6 增加知识检索：本机查询当前生效段落，公开预览选择四条预置查询回放。显示来源、版本与摘录，区分加载、取消、失败和无匹配。验收见 [docs/d6-acceptance.md](docs/d6-acceptance.md)。
 
+D7 增加独立证据详情：从检索命中打开完整段落，核对文档版本、内容 SHA-256 与真实版本锚点；资料更新后，原引用仍读取原版本。验收见 [docs/d7-acceptance.md](docs/d7-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
@@ -26,6 +28,7 @@ D6 增加知识检索：本机查询当前生效段落，公开预览选择四�
 - `#import?mode=sample`：选择包内固定文件并查看已有快照结果，不接收个人文件。
 - `#search?mode=live`：在绑定本机库执行 lexical / active 检索，最多显示 5 条段落摘录。
 - `#search?mode=sample`：选择“健康检查”“回滚”“order-service”或无匹配样例，查看已生成的检索结果。
+- 检索结果中的“查看完整证据”：打开固定文档／知识单元／checksum 的完整段落，展示来源、版本、字符范围、内容 hash 和版本锚点，再进入来源版本列表。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
@@ -142,7 +145,7 @@ POST /v1/workbench/imports/jobs/<UUID>/retry?attempt=<当前尝试次数>
 
 使用 `pnpm dev:local` 启动后，打开 `#search?mode=live`，核对目标资料库，输入 1—2000 字符的单行关键词。无需开启导入权限。查询固定为 lexical、active、top_k=5；不接受 vector、历史范围或任意数据库参数。服务和页面分别校验请求与结果，查询不放入网址、浏览器存储或日志。
 
-结果展示段落前 1200 字符、来源、标题路径、当前生效标签、文档／知识单元 ID、checksum 和原段落字符范围，可跳转该来源的文档版本列表。加载中可以取消；服务超时、响应异常、库绑定变化均显示失败，只有成功的空结果显示无匹配。完整证据详情安排在 D7。
+结果展示段落前 1200 字符、来源、标题路径、当前生效标签、文档／知识单元 ID、checksum 和原段落字符范围，可跳转完整证据及该来源的文档版本列表。加载中可以取消；服务超时、响应异常、库绑定变化均显示失败，只有成功的空结果显示无匹配。
 
 ```text
 POST /v1/workbench/search
@@ -153,6 +156,19 @@ body: {"query":"关键词"}
 ```
 
 同源代理注入读凭据，拒绝额外控制字段、限制请求为 8192 字节、响应为 64 KiB；本机默认使用固定 Origin。直接连接外部服务时还需设置与前端端口匹配的 `KNOWLEDGE_WORKBENCH_ORIGIN`。公开模式仅有四条预置查询，真实执行于上游 0.1.0 的隔离样例库，命中数为 2、2、1、0。`scripts/generate-search-sample.py --check` 校验样例可复现；公开页面无个人查询输入或本机请求。
+
+## 查看完整段落与版本证据
+
+从检索结果点击“查看完整证据”。详情 hash 固定资料库、知识单元、文档 ID 和 checksum，支持刷新与后退；版本变化时不会自动改读最新版本。默认只读启动可用，需本项目 D7 运行时。这里的完整原文是所选知识单元保存的完整段落，整篇文档详情按 D8 继续开发。
+
+页面显示完整文本、Unicode 字符范围、段落 SHA-256、文档 checksum、来源与跨版本线索 ID、版本导入时间和真实 revision ID。后端复用上游 `ManagementService.evidence` 核对历史锚点，前端再计算文本 hash；需 HTTPS 或 loopback 等支持 Web Crypto 的环境。段落状态来自读取时点，读取旧证据不会使其重新参与当前检索。
+
+```text
+#evidence/<知识单元UUID>?mode=sample|live&document=<文档UUID>&checksum=<SHA256>&library=<库ID>
+GET /v1/workbench/evidence/<知识单元UUID>?document_id=<文档UUID>&checksum=<SHA256>&library_id=<库ID>
+```
+
+接口经同源代理注入读凭据，只接受三个唯一参数与 GET；响应上限 2 MiB，超过上限显示失败，不展示截断正文。库绑定、版本或完整性不匹配显示错误，可手动重试；切换引用后旧响应不能覆盖新页面。公开样例提供四个真实生成的独立证据包，使用固定合成语料和真实版本锚点，禁止本机证据深链接。`scripts/generate-evidence-sample.py --check` 可复现校验。
 
 ## 验证
 
@@ -188,6 +204,8 @@ D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样�
 
 D6 前端 627 项通过、2 项上游实机测试跳过，预览 98 项和 17 个静态产物检查通过。Linux x64、macOS arm64、Windows x64 各 39 项 Python 测试，以及六份系统／打包运行时记录均通过；公开预览四条检索、无匹配、来源版本跳转及本机入口阻断已验收，全部 17 个部署文件与构建一致。详见 [docs/d6-verification.json](docs/d6-verification.json)。
 
+D7 前端 641 项通过、2 项上游实机测试跳过；预览 101 项与 17 个静态文件检查通过；Python 47 项通过。Linux x64 系统与新构建打包运行时均通过 24 项检查。云端浏览器确认 1792 字符完整段落、更新后的旧版本证据、错误 checksum 拒绝与超时重试。D7 macOS／Windows 运行及正式 Pages 更新待本轮推送后验证，详见 [docs/d7-verification.json](docs/d7-verification.json)。
+
 ## Python 打包小样
 
 按当前平台安装构建依赖，再生成包含解释器和依赖的目录：
@@ -211,13 +229,15 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D6 已推送 `aime/d1-workbench-entry` 分支，功能与验证源码为 `03f1990`，三平台与 Pages 流水线通过。`main` 暂保留 D1 基线。
 
+D7 已完成本地开发与 Linux 验收，本轮尚未推送 GitHub，正式 Pages 仍为 D6。D7 临时完整证据预览入口将在部署核对完成后回填到本段。
+
 [打开 D6 知识检索样例](https://ykontheway.github.io/knowledge-workbench/#search?mode=sample)。无需登录，四条预置查询返回 2、2、1、0 条；可查看来源的文档版本。云端浏览器交互与 17 个文件内容核对通过，视觉未发现明显缺陷；自动网络检查重试后仍未捕获请求，保留该限制。工作流与具体证据见 [D6 验收记录](docs/d6-acceptance.md)。
 
 D4 远端文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e312`。D5 功能提交为 `8dadac6`，首次推送与 Pages 源码提交为 `7d91d64`；后续 `7033bc4` 修正中断恢复测试的连接清理。D5 推送验收见 [docs/d5-acceptance.md](docs/d5-acceptance.md)。
 
 [打开 D5 临时导入与重试样例](https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample)。云端浏览器已检查演示失败、单项重试成功、重置记录、选择样例结果及来源版本列表；本机导入深链接被阻断，页面没有个人文件选择入口。17 个部署文件与 D5 构建逐字节一致。视觉检查未发现明显布局问题，自动网络检查仍为 inconclusive，详见 D5 验收记录。此入口为临时固定样例预览。
 
-Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；正式首周检索与证据体验在 D7 完成。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；D7 已补齐检索到完整证据体验，正式 Pages 更新待本轮推送后执行。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
 [打开 D3 资料库样例](https://ykontheway.github.io/knowledge-workbench/#library?mode=sample)。该站点无需登录，展示资料库快照与只读回放；不会连接访问者的本机资料库。
 

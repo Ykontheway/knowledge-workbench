@@ -1,6 +1,6 @@
 {
   "name": "knowledge-workbench-project",
-  "version": "0.1.0-d6",
+  "version": "0.1.0-d7",
   "private": true,
   "description": "配合 knowledge-ykforward 的本机知识工作台与公开样例预览",
   "license": "Apache-2.0",

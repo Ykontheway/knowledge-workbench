@@ -7,6 +7,7 @@ import { searchLibraryIdentity, searchLive, searchError } from "./client";
 import { validateQuery, type SearchData } from "./contracts";
 import { sampleQueries, sampleSearch } from "./sample";
 import { searchHash, type SearchRoute, type SearchMode } from "./route";
+import { evidenceHash } from "../evidence/route";
 
 const button = "inline-flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-primary transition hover:bg-stone-50 disabled:opacity-50";
 export function SearchPage({ route, preview }: { route: SearchRoute; preview: boolean }) {
@@ -80,9 +81,9 @@ function Searcher({ mode, preview }: { mode: SearchMode; preview: boolean }) {
       {result.hits.length === 0 ? <div className="rounded-xl bg-stone-50 p-6 text-sm leading-7 text-stone-600"><strong className="block text-primary">未找到匹配的当前生效知识</strong>{sample ? "此预置查询的实际检索结果为空，可以选择其他样例。" : "查询已成功完成。请更换关键词，或确认资料已导入且仍处于生效状态。"}</div>
         : <ol className="space-y-4">{result.hits.map((hit, index) => <li key={hit.unitId} className="space-y-4 rounded-2xl border border-stone-200 p-5"><div className="flex flex-wrap justify-between gap-3"><div className="flex min-w-0 items-start gap-3"><FileText size={18} className="mt-1 shrink-0 text-accent" /><div className="min-w-0"><strong className="break-all text-sm text-primary">{index + 1}. {hit.sectionPath.join(" / ") || hit.sourceTitle}</strong><p className="mt-2 break-all text-xs text-stone-500">{hit.sourceTitle} · {hit.locator}</p></div></div><span className="self-start rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-800">当前生效</span></div>
           <pre className="whitespace-pre-wrap break-words rounded-xl bg-stone-50 p-4 font-sans text-sm leading-7 text-stone-700">{hit.excerpt}</pre>
-          {hit.truncated && <p className="text-xs text-stone-500">当前显示段落前 1200 字符，完整证据详情在后续工单提供。</p>}
+          {hit.truncated && <p className="text-xs text-stone-500">当前显示段落前 1200 字符，可打开完整证据查看全部段落。</p>}
           <details className="text-xs text-stone-500"><summary className="cursor-pointer">版本与段落标识</summary><dl className="mt-3 space-y-2 break-all font-mono"><div><dt>文档 ID</dt><dd>{hit.documentId}</dd></div><div><dt>知识单元 ID</dt><dd>{hit.unitId}</dd></div><div><dt>SHA-256</dt><dd>{hit.checksum}</dd></div><div><dt>原段落字符范围</dt><dd>{hit.startChar}—{hit.endChar}（结束位置不含）</dd></div></dl></details>
-          <a href={libraryHash({ mode, resource: "documents", sourceId: hit.sourceId })} className={button}>查看来源文档版本 <ArrowUpRight size={15} /></a>
+          <div className="flex flex-wrap gap-3"><a href={evidenceHash(hit, result.library)} className={button}>查看完整证据 <ArrowUpRight size={15} /></a><a href={libraryHash({ mode, resource: "documents", sourceId: hit.sourceId })} className={button}>查看来源文档版本 <ArrowUpRight size={15} /></a></div>
         </li>)}</ol>}
     </section>}
   </div>;

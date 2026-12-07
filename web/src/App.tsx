@@ -10,6 +10,7 @@ import { LibraryPage } from "./library/LibraryPage";
 import { libraryHash } from "./library/route";
 import { ImportPage } from "./imports/ImportPage";
 import { SearchPage } from "./search/SearchPage";
+import { EvidencePage } from "./evidence/EvidencePage";
 import { initialHash, isReplayPreview, previewRouteAllowed } from "./preview";
 import { EvaluationPage } from "./evaluation/EvaluationPage";
 import { GuidePage } from "./evaluation/GuidePage";
@@ -65,7 +66,7 @@ const App: React.FC = () => {
     if (view === "home" || view === "connection") window.location.hash = `#${view}`;
     else if (view === "library") window.location.hash = libraryHash({ mode: preview || managementMode === "replay" ? "sample" : "live" });
     else if (view === "import") window.location.hash = `#import?mode=${preview || managementMode === "replay" ? "sample" : "live"}`;
-    else if (view === "search") window.location.hash = `#search?mode=${preview || managementMode === "replay" ? "sample" : "live"}`;
+    else if (view === "search" || view === "evidence") window.location.hash = `#search?mode=${preview || managementMode === "replay" ? "sample" : "live"}`;
     else if (view === "lifecycle") window.location.hash = lifecycleEntryHash({ mode: managementMode });
     else if (view === "evaluation") window.location.hash = evaluationHash({ mode: managementMode });
     else if (view === "guide") window.location.hash = guideHash({ mode: managementMode });
@@ -90,6 +91,8 @@ const App: React.FC = () => {
     <ImportPage route={route} preview={preview} />
   ) : route.view === "search" ? (
     <SearchPage route={route} preview={preview} />
+  ) : route.view === "evidence" ? (
+    <EvidencePage route={route} preview={preview} />
   ) : isLifecycleRoute(route) ? (
     <LifecyclePage navigate={navigate} route={route} />
   ) : isEvaluationRoute(route) ? (
@@ -117,7 +120,7 @@ const App: React.FC = () => {
         {content}
       </Layout>
   );
-  return route.view === "home" || route.view === "connection" || route.view === "library" || route.view === "import" || route.view === "search"
+  return route.view === "home" || route.view === "connection" || route.view === "library" || route.view === "import" || route.view === "search" || route.view === "evidence"
     ? layout : <ManagementRuntimeProvider mode={runtimeMode}>{layout}</ManagementRuntimeProvider>;
 };
 

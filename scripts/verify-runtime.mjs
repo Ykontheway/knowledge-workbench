@@ -9,7 +9,7 @@ import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
 // 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
-const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d6-")));
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d7-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -53,7 +53,7 @@ try {
   if (process.env.KNOWLEDGE_RUNTIME) assert.equal(diagnostic.report.frozen, true, "runtime_not_frozen");
   const source = resolve(temporary, "中文 样例"), database = resolve(temporary, "中文 资料库.db");
   await mkdir(source);
-  await writeFile(resolve(source, "任务 说明.md"), "# Knowledge\nknowledge runtime platform verification 中文内容。\n");
+  await writeFile(resolve(source, "任务 说明.md"), "# Knowledge\n\nknowledge runtime platform verification 中文🧪内容。" + " 中文🧪".repeat(400) + "\n");
   const imported = spawnSync(command.executable, [...command.prefix, "--import-source", source, "--database", database], { cwd: root, encoding: "utf8", timeout: 30000 });
   assert.equal(imported.status, 0, "runtime_import_failed");
   assert.equal(JSON.parse(imported.stdout).imported, 1);
@@ -82,6 +82,22 @@ try {
   const searched = await searchResponse.json();
   assert.equal(searched.mode, "lexical"); assert.equal(searched.scope, "active"); assert.equal(searched.library.id, sources.library.id);
   assert(searched.hits.length > 0 && searched.hits.every(hit => hit.status === "active" && hit.sourceId === sources.items[0].id && hit.excerpt.includes("knowledge")));
+  const selected = searched.hits[0];
+  const evidenceUrl = `http://127.0.0.1:${webPort}/v1/workbench/evidence/${selected.unitId}?${new URLSearchParams({ document_id: selected.documentId, checksum: selected.checksum, library_id: sources.library.id })}`;
+  const evidenceResponse = await fetch(evidenceUrl);
+  assert.equal(evidenceResponse.status, 200, "workbench_evidence_unavailable");
+  const full = await evidenceResponse.json();
+  assert.equal(full.library.id, sources.library.id); assert.equal(full.document.id, selected.documentId);
+  assert.equal(full.evidence.unit_id, selected.unitId); assert.equal(full.evidence.document_checksum, selected.checksum);
+  assert.equal(full.evidence.source_id, selected.sourceId); assert(full.evidence.revision_ids.length > 0);
+  assert(Array.from(full.evidence.text).length > 1200 && full.evidence.text.includes("中文🧪"));
+  assert.equal(Array.from(full.evidence.text).slice(0, 1200).join(""), selected.excerpt);
+  assert.equal(full.evidence.end_char - full.evidence.start_char, Array.from(full.evidence.text).length);
+  assert.equal(createHash("sha256").update(full.evidence.text).digest("hex"), full.evidence.content_hash);
+  assert.equal((await fetch(evidenceUrl.replace(selected.checksum, "0".repeat(64)))).status, 409);
+  assert.equal((await fetch(evidenceUrl.replace(sources.library.id, "b".repeat(64)))).status, 409);
+  assert.equal((await fetch(evidenceUrl + "&database=other.db")).status, 400);
+  assert.equal((await fetch(evidenceUrl, { method: "POST" })).status, 405);
   const emptySearch = await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "d6nohitword883" }) });
   assert.equal(emptySearch.status, 200); assert.deepEqual((await emptySearch.json()).hits, []);
   assert.equal((await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "knowledge", include_stale: true }) })).status, 400);
@@ -131,6 +147,7 @@ try {
   await ready(url, restarted);
   const readonlyCapability = await (await fetch(`${importUrl}/capabilities`, { headers: { origin: importOrigin } })).json();
   assert.equal(readonlyCapability.enabled, false);
+  assert.equal((await fetch(evidenceUrl)).status, 200, "readonly_evidence_unavailable");
   const readOnlySearch = await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "knowledge" }) });
   assert.equal(readOnlySearch.status, 200, "readonly_search_unavailable"); assert((await readOnlySearch.json()).hits.length > 0);
   assert.equal((await fetch(`${importUrl}?filename=x.txt`, { method: "POST", headers: importHeaders, body: upload })).status, 403);
@@ -146,10 +163,10 @@ try {
   const finalDocuments = await (await fetch(`${libraryUrl}/documents`)).json();
   assert.equal(finalDocuments.library.documentCount, 3, "job_replay_or_skip_created_duplicate_document");
   await requestStop(resumed); assert(await closed(apiPort) && await closed(webPort), "resumed_ports_still_open");
-  const result = { passed: true, workbenchVersion: "0.1.0-d6", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d7", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d6-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d7-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));
