@@ -144,17 +144,242 @@
     "developmentPortsClosed": [
       5187,
       8147
-    ]
+    ],
+    "staticPortClosed": 4187
   },
   "delivery": {
     "branch": "aime/d1-workbench-entry",
     "baseCommit": "9e1bb764770a51d0101ccd12e9010361e06d7806",
     "mainCommit": "683626e04d7422ad3fe4433fc28b4619ba54dc64",
     "d7Pushed": false,
-    "temporaryPreview": "pending",
+    "temporaryPreview": "https://3ca17a23b9a8.aime-app.bytedance.net/#search?mode=sample",
     "pagesUrl": "https://ykontheway.github.io/knowledge-workbench/#search?mode=sample",
     "pagesVersion": "D6",
-    "remoteD7Verification": "not_run"
+    "remoteD7Verification": "not_run",
+    "publishedSource": "831a7f946f8a5d0ffb81d2bc7cd589fe723cdddb",
+    "previewHttp": {
+      "url": "https://3ca17a23b9a8.aime-app.bytedance.net/",
+      "sourceCommit": "831a7f946f8a5d0ffb81d2bc7cd589fe723cdddb",
+      "passed": true,
+      "count": 17,
+      "files": [
+        {
+          "path": "assets/index-CkS23baX.css",
+          "status": 200,
+          "contentType": "text/css; charset=utf-8",
+          "bytes": 44943,
+          "sha256": "9b0f4329213cf5c6a450c9dd45c351b8ea725b6cafdb63d0850d5023464ff52c",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/index-DhdoD7XC.js",
+          "status": 200,
+          "contentType": "text/javascript; charset=utf-8",
+          "bytes": 702100,
+          "sha256": "1345de6033e8f1628ec42f04d61b1360572cd50e5f7056a03583f24e986824c2",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 25960,
+          "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 18748,
+          "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 11232,
+          "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 18996,
+          "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 85068,
+          "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 48256,
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 10252,
+          "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 12108,
+          "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 9004,
+          "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 15196,
+          "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 40404,
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+          "matchesBuild": true
+        },
+        {
+          "path": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+          "status": 200,
+          "contentType": "font/woff2",
+          "bytes": 7504,
+          "sha256": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2",
+          "matchesBuild": true
+        },
+        {
+          "path": "favicon.svg",
+          "status": 200,
+          "contentType": "image/svg+xml",
+          "bytes": 272,
+          "sha256": "71afdab2d5c5061adbc37d0ece7c03e4859ce57ed101745c99f16a0abf5d8775",
+          "matchesBuild": true
+        },
+        {
+          "path": "index.html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "bytes": 763,
+          "sha256": "a6911691d95fa87ceafbca7dd6c0610330053d3863e43c390fcfb033071dd47a",
+          "matchesBuild": true
+        },
+        {
+          "path": "replay.json",
+          "status": 200,
+          "contentType": "application/json",
+          "bytes": 263215,
+          "sha256": "9cd0af3875b768b3a50326fc386452fcb88bf11af8ad58ef64f0499fc4a35d05",
+          "matchesBuild": true
+        }
+      ],
+      "verifiedAt": "2026-12-07T03:34:00.993Z"
+    },
+    "previewInteraction": {
+      "environment": "cloud",
+      "url": "https://3ca17a23b9a8.aime-app.bytedance.net/",
+      "sourceVersionRows": 3,
+      "evidence": [
+        {
+          "unitId": "1d0cef30-2150-57ab-a034-cac8f650868d",
+          "url": "https://3ca17a23b9a8.aime-app.bytedance.net/#evidence/1d0cef30-2150-57ab-a034-cac8f650868d?mode=sample&document=f3e4fc81-945f-5349-a248-feda43839c62&checksum=6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53&library=knowledge-public-snapshot-v1",
+          "textMatches": true,
+          "hashMatches": true,
+          "versionMatches": true,
+          "anchorsMatch": true
+        },
+        {
+          "unitId": "6d86bc0b-acd0-58e2-9340-709d6632b977",
+          "url": "https://3ca17a23b9a8.aime-app.bytedance.net/#evidence/6d86bc0b-acd0-58e2-9340-709d6632b977?mode=sample&document=f3e4fc81-945f-5349-a248-feda43839c62&checksum=6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53&library=knowledge-public-snapshot-v1",
+          "textMatches": true,
+          "hashMatches": true,
+          "versionMatches": true,
+          "anchorsMatch": true
+        },
+        {
+          "unitId": "9a870eb0-e38b-55b0-be8d-aab3eea0b0b9",
+          "url": "https://3ca17a23b9a8.aime-app.bytedance.net/#evidence/9a870eb0-e38b-55b0-be8d-aab3eea0b0b9?mode=sample&document=f61d2593-5fee-589b-8274-f76a94b9ca2c&checksum=6aa53e49fedb3029de8ac2ae5bdfaceee0dd450db913d2cb5eaff54d72a187e3&library=knowledge-public-snapshot-v1",
+          "textMatches": true,
+          "hashMatches": true,
+          "versionMatches": true,
+          "anchorsMatch": true
+        },
+        {
+          "unitId": "e4f0ba15-0074-5b8d-85b1-cdb315d3b048",
+          "url": "https://3ca17a23b9a8.aime-app.bytedance.net/#evidence/e4f0ba15-0074-5b8d-85b1-cdb315d3b048?mode=sample&document=f3e4fc81-945f-5349-a248-feda43839c62&checksum=6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53&library=knowledge-public-snapshot-v1",
+          "textMatches": true,
+          "hashMatches": true,
+          "versionMatches": true,
+          "anchorsMatch": true
+        }
+      ],
+      "hashReloadPassed": true,
+      "liveDeepLinkBlocked": true,
+      "personalInputs": 0,
+      "performanceResources": [
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/index-DhdoD7XC.js",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/index-CkS23baX.css",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2"
+      ],
+      "resourceScope": "仅浏览器 Performance 记录，非完整网络抓包验收"
+    },
+    "previewReload": {
+      "url": "https://3ca17a23b9a8.aime-app.bytedance.net/#evidence/6d86bc0b-acd0-58e2-9340-709d6632b977?mode=sample&document=f3e4fc81-945f-5349-a248-feda43839c62&checksum=6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53&library=knowledge-public-snapshot-v1",
+      "text": "### 健康检查\n\n部署完成后访问 /healthz，返回 200 即表示进程已就绪。\n\n",
+      "timeOrigin": 1796614568267.2,
+      "resources": [
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/index-DhdoD7XC.js",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/index-CkS23baX.css",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+        "https://3ca17a23b9a8.aime-app.bytedance.net/favicon.svg"
+      ],
+      "reloaded": true
+    },
+    "subpathBrowser": {
+      "url": "http://127.0.0.1:4187/knowledge-workbench/#evidence/6d86bc0b-acd0-58e2-9340-709d6632b977?mode=sample&document=f3e4fc81-945f-5349-a248-feda43839c62&checksum=6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53&library=knowledge-public-snapshot-v1",
+      "text": "### 健康检查\n\n部署完成后访问 /healthz，返回 200 即表示进程已就绪。\n\n",
+      "timeOrigin": 1796614552276.8,
+      "resources": [
+        "http://127.0.0.1:4187/knowledge-workbench/assets/index-DhdoD7XC.js",
+        "http://127.0.0.1:4187/knowledge-workbench/assets/index-CkS23baX.css",
+        "http://127.0.0.1:4187/knowledge-workbench/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "http://127.0.0.1:4187/knowledge-workbench/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+        "http://127.0.0.1:4187/knowledge-workbench/favicon.svg"
+      ],
+      "reloaded": true
+    },
+    "previewVisualAnalysis": "no_significant_issues_current_viewport",
+    "previewConsoleLogs": [],
+    "previewNetworkVerification": "inconclusive_no_network_requests_observed_after_retry"
   },
   "limits": {
     "wholeDocumentDetails": "D8",
@@ -162,6 +387,8 @@
     "desktopInstallers": "not_verified",
     "minimumOs": "not_verified",
     "aiClients": "not_verified",
-    "webCrypto": "requires_secure_context"
+    "webCrypto": "requires_secure_context",
+    "narrowViewport": "not_verified",
+    "previewNetwork": "inconclusive"
   }
 }

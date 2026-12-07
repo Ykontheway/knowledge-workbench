@@ -229,7 +229,7 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D6 已推送 `aime/d1-workbench-entry` 分支，功能与验证源码为 `03f1990`，三平台与 Pages 流水线通过。`main` 暂保留 D1 基线。
 
-D7 已完成本地开发与 Linux 验收，本轮尚未推送 GitHub，正式 Pages 仍为 D6。D7 临时完整证据预览入口将在部署核对完成后回填到本段。
+D7 已完成本地开发与 Linux 验收，本轮尚未推送 GitHub，正式 Pages 仍为 D6。[打开 D7 临时检索与证据样例](https://3ca17a23b9a8.aime-app.bytedance.net/#search?mode=sample)。选择“健康检查”并点击“查看预置检索结果”，再打开“查看完整证据”。四个证据包、来源版本跳转、hash 刷新和本机入口阻断已通过浏览器核对，17 个部署文件与构建一致。本机静态服务器的 `/knowledge-workbench/` 子路径刷新也已验证。当前视图无明显视觉问题，自动网络检查重试后仍未捕获请求，详见 D7 验收记录。
 
 [打开 D6 知识检索样例](https://ykontheway.github.io/knowledge-workbench/#search?mode=sample)。无需登录，四条预置查询返回 2、2、1、0 条；可查看来源的文档版本。云端浏览器交互与 17 个文件内容核对通过，视觉未发现明显缺陷；自动网络检查重试后仍未捕获请求，保留该限制。工作流与具体证据见 [D6 验收记录](docs/d6-acceptance.md)。
 

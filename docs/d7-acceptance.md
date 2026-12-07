@@ -2,7 +2,7 @@
 
 执行日期：2026-12-07。版本：`0.1.0-d7`。Python 固定 `knowledge-ykforward[api]==0.1.0`。
 
-状态：本地开发与 Linux 验收完成，临时公开预览待部署核对；本轮尚未推送 GitHub。正式 Pages 仍为 D6，main 保持 D1 基线。
+状态：本地开发与 Linux 验收完成，临时公开预览已部署并完成核心交互和静态文件核对；本轮尚未推送 GitHub。正式 Pages 仍为 D6，main 保持 D1 基线。
 
 ## 计划与实现
 
@@ -43,6 +43,10 @@ GET /v1/workbench/evidence/<unit UUID>?document_id=<UUID>&checksum=<SHA256>&libr
 | Linux 归档小样 | 通过，保留权限与符号链接，非桌面安装包 |
 | 云端浏览器本机交互 | 完整长段落、历史版本、错 checksum、超时与重试通过 |
 | 本机页面视觉 | 无明显溢出、重叠或缺失，控制台无错误 |
+| 临时预览核心交互 | 4 个完整证据包、来源版本跳转、hash 刷新与本机入口阻断通过 |
+| 临时预览 HTTP | 17 个部署文件均 HTTP 200，与构建逐字节一致 |
+| 子路径刷新 | 本机静态服务器 `/knowledge-workbench/` 下实际刷新通过 |
+| 临时预览视觉 | 当前视图无明显缺陷，控制台无错误；自动网络检查重试后仍 inconclusive |
 | D7 macOS／Windows | 未执行本轮 CI，待推送后验证 |
 | D7 正式 Pages | 本轮未更新，仍为 D6 |
 
@@ -62,6 +66,10 @@ GET /v1/workbench/evidence/<unit UUID>?document_id=<UUID>&checksum=<SHA256>&libr
 
 ## 体验与后续
 
-临时公开入口与部署验收将在核对完成后回填。正式 D6 入口仍为 `https://ykontheway.github.io/knowledge-workbench/#search?mode=sample`。
+[打开 D7 临时检索与证据样例](https://3ca17a23b9a8.aime-app.bytedance.net/#search?mode=sample)。选择“健康检查”并点击“查看预置检索结果”，再打开“查看完整证据”和“查看来源文档版本”。云端浏览器确认此来源有三个版本，四个独立证据包的完整文本、hash、文档 ID、checksum 和 revision ID 均与生成样例一致。公开证据 hash 实际刷新后仍显示同一段落；live 证据深链接显示预览范围提示，无正文和个人输入。浏览器 Performance 只观察到同源资源，不作为完整网络抓包结论。
+
+17 个部署文件均 HTTP 200，内容与源码提交 `831a7f946f8a5d0ffb81d2bc7cd589fe723cdddb` 对应构建逐字节一致。当前视图的视觉检查未见明显溢出／重叠／缺失，控制台为空；自动网络检查与重试均返回 `inconclusive / no_network_requests_observed`，保留这一限制。未验证独立窄屏视口。
+
+额外将相同静态构建放在本机 HTTP 服务的 `/knowledge-workbench/` 子路径下，实际刷新后正文、引用与相对资源地址正常；测试静态服务器已停止，4187 端口关闭。该检查不代表 D7 正式 Pages 已更新。正式 D6 入口仍为 `https://ykontheway.github.io/knowledge-workbench/#search?mode=sample`。
 
 D7 本次只开发，不推送 GitHub、更新正式 Pages、合并 main 或发行包。完整记录见 [d7-verification.json](d7-verification.json)。后续推送时运行 D7 三平台 CI 和 Pages 验收，不借用 D6 通过记录。最低 OS、桌面安装、签名／公证、原生文件选择和 AI 客户端接入仍按后续任务推进。
