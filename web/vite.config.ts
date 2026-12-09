@@ -7,13 +7,14 @@ import { connectionProxy } from "./dev/connection-proxy.ts";
 import { libraryProxy } from "./dev/library-proxy.ts";
 import { importProxy } from "./dev/import-proxy.ts";
 import { searchProxy } from "./dev/search-proxy.ts";
+import { documentProxy } from "./dev/document-proxy.ts";
 import { evidenceProxy } from "./dev/evidence-proxy.ts";
 
 // A relative base keeps the build portable: the same dist/ works on GitHub Pages
 // (served under /knowledge/) and on any static host, because routing uses the hash.
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss(), connectionProxy(), libraryProxy(), importProxy(), searchProxy(), evidenceProxy(), managementProxy(), mutationProxy()],
+  plugins: [react(), tailwindcss(), connectionProxy(), libraryProxy(), importProxy(), searchProxy(), evidenceProxy(), documentProxy(), managementProxy(), mutationProxy()],
   envPrefix: "VITE_",
   server: {
     host: "127.0.0.1",

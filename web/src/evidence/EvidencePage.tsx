@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, FileText, RefreshCw, TextQuote } from "lucide-react";
+import { documentHash } from "../documents/route";
 import { libraryHash } from "../library/route";
 import { searchHash } from "../search/route";
 import { loadEvidence, evidenceError } from "./client";
@@ -45,6 +46,7 @@ function EvidenceReader({ reference, preview }: { reference: EvidenceReference; 
       <section aria-label="证据版本核对" className="space-y-5 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
         <h3 className="flex items-center gap-2 text-xl font-semibold text-primary"><FileText size={20} className="text-accent" />来源与版本</h3>
         <dl className="grid gap-5 text-sm sm:grid-cols-2"><Field label="文档 ID" value={evidence.document_id} /><Field label="知识单元 ID" value={evidence.unit_id} /><Field label="来源 ID" value={evidence.source_id} /><Field label="跨版本线索 ID" value={evidence.lineage_id} /><Field label="段落内容 SHA-256" value={evidence.content_hash} /><Field label="文档 checksum" value={evidence.document_checksum} /><Field label="文档格式" value={data.document.contentType} /><Field label="版本导入时间" value={new Date(data.document.ingestedAt).toLocaleString("zh-CN", { hour12: false })} /></dl>
+        <a className={button} href={documentHash(data.document, data.library)}>查看完整文档</a>
         <a className={button} href={libraryHash({ mode: reference.mode, resource: "documents", sourceId: evidence.source_id })}>查看来源文档版本 <ArrowUpRight size={15} /></a>
         <details className="text-xs text-stone-500"><summary className="cursor-pointer">证据校验锚点</summary><p className="mt-3 leading-6">核对使用内容 hash、文档 checksum 和保存的版本记录。下列 ID 来自已验证的证据响应。</p><ul className="mt-3 space-y-2 break-all font-mono">{evidence.revision_ids.map(id => <li key={id}>{id}</li>)}</ul></details>
       </section>

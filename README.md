@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d7`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d8`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -18,6 +18,8 @@ D6 增加知识检索：本机查询当前生效段落，公开预览选择四�
 
 D7 增加独立证据详情：从检索命中打开完整段落，核对文档版本、内容 SHA-256 与真实版本锚点；资料更新后，原引用仍读取原版本。验收见 [docs/d7-acceptance.md](docs/d7-acceptance.md)。
 
+D8 增加文档详情：资料列表与证据页可打开完整文档，核对来源、文档元数据与全文 checksum。验收见 [docs/d8-acceptance.md](docs/d8-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
@@ -29,6 +31,7 @@ D7 增加独立证据详情：从检索命中打开完整段落，核对文档�
 - `#search?mode=live`：在绑定本机库执行 lexical / active 检索，最多显示 5 条段落摘录。
 - `#search?mode=sample`：选择“健康检查”“回滚”“order-service”或无匹配样例，查看已生成的检索结果。
 - 检索结果中的“查看完整证据”：打开固定文档／知识单元／checksum 的完整段落，展示来源、版本、字符范围、内容 hash 和版本锚点，再进入来源版本列表。
+- 文档列表中的“打开文档详情”：查看完整内容、来源与固定版本标识；无法还原全文时明确提示。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
@@ -159,7 +162,7 @@ body: {"query":"关键词"}
 
 ## 查看完整段落与版本证据
 
-从检索结果点击“查看完整证据”。详情 hash 固定资料库、知识单元、文档 ID 和 checksum，支持刷新与后退；版本变化时不会自动改读最新版本。默认只读启动可用，需本项目 D7 运行时。这里的完整原文是所选知识单元保存的完整段落，整篇文档详情按 D8 继续开发。
+从检索结果点击“查看完整证据”。详情 hash 固定资料库、知识单元、文档 ID 和 checksum，支持刷新与后退；版本变化时不会自动改读最新版本。默认只读启动可用，需本项目 D7 运行时。这里的完整原文是所选知识单元保存的完整段落，整篇文档可在 D8 文档详情中查看。
 
 页面显示完整文本、Unicode 字符范围、段落 SHA-256、文档 checksum、来源与跨版本线索 ID、版本导入时间和真实 revision ID。后端复用上游 `ManagementService.evidence` 核对历史锚点，前端再计算文本 hash；需 HTTPS 或 loopback 等支持 Web Crypto 的环境。段落状态来自读取时点，读取旧证据不会使其重新参与当前检索。
 
@@ -169,6 +172,19 @@ GET /v1/workbench/evidence/<知识单元UUID>?document_id=<文档UUID>&checksum=
 ```
 
 接口经同源代理注入读凭据，只接受三个唯一参数与 GET；响应上限 2 MiB，超过上限显示失败，不展示截断正文。库绑定、版本或完整性不匹配显示错误，可手动重试；切换引用后旧响应不能覆盖新页面。公开样例提供四个真实生成的独立证据包，使用固定合成语料和真实版本锚点，禁止本机证据深链接。`scripts/generate-evidence-sample.py --check` 可复现校验。
+
+## 查看文档详情
+
+在资料库的“文档版本”列表点击“打开文档详情”，或从证据页点击“查看完整文档”。本机默认只读启动可用，需本项目 D8 运行时。详情固定文档 ID、checksum 和资料库，不读取当前源文件替代历史内容。
+
+```text
+#document/<文档UUID>?mode=sample|live&checksum=<SHA256>&library=<库ID>
+GET /v1/workbench/documents/<文档UUID>?checksum=<SHA256>&library_id=<库ID>
+```
+
+文档元数据映射原包 `ManagementService.document`，工作台补充来源与内容。按知识单元保存的字符范围还原全文，只有 SHA-256 与文档 checksum 一致才展示完整内容；前端再次校验 hash，正文使用文本节点。部分 TXT 的末尾空白未被原包保存时，或段落缺失／篡改，页面保留元数据并提示全文暂不可用，不猜测缺失字符或展示部分内容作为全文。
+
+GET 经同源代理注入读凭据，拒绝未知／重复参数和正文；响应上限 2 MiB、最多读取 10000 个知识单元。公开样例的四份文档来自发行快照，已在隔离资料库核对全文一致。历史版本选择与 lineage 浏览按 D9 继续开发。
 
 ## 验证
 
@@ -205,6 +221,8 @@ D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样�
 D6 前端 627 项通过、2 项上游实机测试跳过，预览 98 项和 17 个静态产物检查通过。Linux x64、macOS arm64、Windows x64 各 39 项 Python 测试，以及六份系统／打包运行时记录均通过；公开预览四条检索、无匹配、来源版本跳转及本机入口阻断已验收，全部 17 个部署文件与构建一致。详见 [docs/d6-verification.json](docs/d6-verification.json)。
 
 D7 前端 641 项通过、2 项上游实机测试跳过；预览 101 项与 17 个静态文件检查通过；Python 47 项通过。Linux x64 系统与新构建打包运行时均通过 24 项检查。云端浏览器确认 1792 字符完整段落、更新后的旧版本证据、错误 checksum 拒绝与超时重试。D7 macOS／Windows 运行及正式 Pages 更新待本轮推送后验证，详见 [docs/d7-verification.json](docs/d7-verification.json)。
+
+D8 本地前端 655 项通过、2 项上游实机测试跳过；预览 103 项与 17 个静态文件检查通过；Python 55 项通过。Linux 系统与新构建打包运行时各 26 项检查通过。D7、D8 本轮待一起推送，三平台与正式 Pages 结果将在验收后回填，详见 [docs/d8-verification.json](docs/d8-verification.json)。
 
 ## Python 打包小样
 

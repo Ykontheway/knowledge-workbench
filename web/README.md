@@ -13,4 +13,7 @@ D5 页面使用新增任务 API 展示服务端状态，选择保留版本／同
 D6 增加 `#search?mode=live|sample`。本机经 `dev/search-proxy.ts` 调用绑定库的只读 lexical / active 接口；默认启动即可使用。公开页面从经过真实检索生成的固定文件读取四条查询结果，没有个人查询输入。结果包括有限段落摘录与来源版本跳转，点击命中可进入 D7 完整证据详情。
 
 
-D7 新增 `#evidence/<unit UUID>?mode=sample|live&document=<UUID>&checksum=<SHA256>&library=<库ID>`，独立页固定引用读取完整段落与真实版本锚点，再核对文本 SHA-256。`dev/evidence-proxy.ts` 只允许绑定库的 GET 请求，读凭据在代理注入，响应限 2 MiB。详情使用 React 文本节点，不渲染原文 HTML；整篇文档详情在 D8 开发。公开构建内置四个真实生成的样例证据包，禁止 live 深链接。
+D7 新增 `#evidence/<unit UUID>?mode=sample|live&document=<UUID>&checksum=<SHA256>&library=<库ID>`，独立页固定引用读取完整段落与真实版本锚点，再核对文本 SHA-256。`dev/evidence-proxy.ts` 只允许绑定库的 GET 请求，读凭据在代理注入，响应限 2 MiB。详情使用 React 文本节点，不渲染原文 HTML；整篇文档通过 D8 文档详情查看。公开构建内置四个真实生成的样例证据包，禁止 live 深链接。
+
+
+D8 新增 `#document/<UUID>?mode=sample|live&checksum=<SHA256>&library=<库ID>`。资料列表和证据页可进入完整文档，显示来源、元数据及校验后的全文。`dev/document-proxy.ts` 仅代理本机只读 GET；公开四份快照文档不发本机请求。缺失原文时显示明确提示；历史版本选择在 D9 开发。

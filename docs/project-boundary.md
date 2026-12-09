@@ -8,7 +8,7 @@
 | 已发布 Python distribution | `knowledge-ykforward==0.1.0` | 本机安装依赖，Python 要求为 3.11 或以上 |
 | Python 导入与命令 | `knowledge`；`knowledge`、`knowledge-mcp` | 保持上游现有命名 |
 | 独立前端仓库目标 | `Ykontheway/knowledge-workbench` | Web 工作台、公开样例体验及后续桌面宿主 |
-| 当前前端版本 | `0.1.0-d7` | 独立记录每日前端增量，不代表 Python 包的新版本 |
+| 当前前端版本 | `0.1.0-d8` | 独立记录每日前端增量，不代表 Python 包的新版本 |
 
 前端可以单独安装依赖并构建公开样例。连接真实资料库时安装 `requirements-local.txt` 指定的已发布 Python 包；D1 不要求把核心仓库的 `main` 合并到任何新分支。
 
@@ -35,3 +35,6 @@ D7 新增完整段落证据，复用原包 `ManagementService.evidence` 的历�
 未来升级 Python 包时，同步检查连接状态版本契约、`requirements-local.txt`、服务启动器、真实集成验证与文档，完成隔离库验证后再接入用户资料。前端版本与 Python 包版本分别管理。
 
 当前不创建新的 PyPI 项目。若以后另行开发需要 Python 发行的新项目，必须使用独立包名、工作流和发布权限，不沿用 `knowledge-ykforward` 的发行配置。
+
+
+D8 在独立工作台中补充完整文档详情，复用原包只读元数据，依据已保存知识单元还原全文并核对文档 checksum；不修改 Python 包或核心 schema。缺失内容时不从当前文件替代旧版本。本轮 D7／D8 待一起推送，远端结果见 D8 验收记录。

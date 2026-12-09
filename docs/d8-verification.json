@@ -1,0 +1,159 @@
+{
+  "version": "0.1.0-d8",
+  "date": "2026-12-09",
+  "upstream": "knowledge-ykforward[api]==0.1.0",
+  "local": {
+    "frontendPassed": 655,
+    "frontendSkipped": 2,
+    "previewPassed": 103,
+    "staticFiles": 17,
+    "documentSpecificPassed": 14,
+    "pythonPassed": 55,
+    "pythonDocumentPassed": 8,
+    "sampleDocuments": 4,
+    "sampleFullContentMatchesSnapshot": true,
+    "runtimes": [
+      {
+        "passed": true,
+        "workbenchVersion": "0.1.0-d8",
+        "platform": "linux",
+        "architecture": "x64",
+        "node": "v22.23.4",
+        "runtime": {
+          "schemaVersion": 1,
+          "status": "ready",
+          "pythonVersion": "3.11.15",
+          "packageVersion": "0.1.0",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "frozen": false,
+          "checks": {
+            "python": "ready",
+            "package": "ready",
+            "api": "ready",
+            "mcp": "ready",
+            "fts5": "ready"
+          }
+        },
+        "isolatedPath": false,
+        "checks": [
+          "D8 文档全文、来源与 checksum 校验",
+          "D8 固定文档版本与非法控制拒绝",
+          "D7 真实完整证据与 Unicode 字符范围",
+          "D7 内容 hash 与文档版本锚点",
+          "D7 证据库绑定与错版本拒绝",
+          "FTS5 建表写入与匹配",
+          "中文和空格路径真实导入",
+          "真实健康与管理读取",
+          "零预算 lexical 上下文检索",
+          "D6 真实 lexical/active 检索与只读校验",
+          "D6 无匹配与非法控制区分",
+          "D6 资料库绑定与默认只读检索",
+          "真实来源与文档列表",
+          "来源筛选与绑定资料库身份",
+          "只读列表不修改数据库",
+          "写入、跨来源和任意数据库参数拒绝",
+          "真实单文件上传与结果可查询",
+          "默认只读启动拒绝导入",
+          "服务端导入记录与失败原因",
+          "同请求与重试幂等",
+          "同名跳过不创建版本",
+          "重启后记录保留且不重复导入",
+          "重复启动拒绝且原服务保留",
+          "启动器正常停止",
+          "原端口再次启动并停止",
+          "停止后 API 与 Web 端口关闭"
+        ],
+        "verifiedAt": "2026-12-09T03:04:08.940Z"
+      },
+      {
+        "passed": true,
+        "workbenchVersion": "0.1.0-d8",
+        "platform": "linux",
+        "architecture": "x64",
+        "node": "v22.23.4",
+        "runtime": {
+          "schemaVersion": 1,
+          "status": "ready",
+          "pythonVersion": "3.11.15",
+          "packageVersion": "0.1.0",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "frozen": true,
+          "checks": {
+            "python": "ready",
+            "package": "ready",
+            "api": "ready",
+            "mcp": "ready",
+            "fts5": "ready"
+          }
+        },
+        "isolatedPath": true,
+        "checks": [
+          "D8 文档全文、来源与 checksum 校验",
+          "D8 固定文档版本与非法控制拒绝",
+          "D7 真实完整证据与 Unicode 字符范围",
+          "D7 内容 hash 与文档版本锚点",
+          "D7 证据库绑定与错版本拒绝",
+          "FTS5 建表写入与匹配",
+          "中文和空格路径真实导入",
+          "真实健康与管理读取",
+          "零预算 lexical 上下文检索",
+          "D6 真实 lexical/active 检索与只读校验",
+          "D6 无匹配与非法控制区分",
+          "D6 资料库绑定与默认只读检索",
+          "真实来源与文档列表",
+          "来源筛选与绑定资料库身份",
+          "只读列表不修改数据库",
+          "写入、跨来源和任意数据库参数拒绝",
+          "真实单文件上传与结果可查询",
+          "默认只读启动拒绝导入",
+          "服务端导入记录与失败原因",
+          "同请求与重试幂等",
+          "同名跳过不创建版本",
+          "重启后记录保留且不重复导入",
+          "重复启动拒绝且原服务保留",
+          "启动器正常停止",
+          "原端口再次启动并停止",
+          "停止后 API 与 Web 端口关闭"
+        ],
+        "verifiedAt": "2026-12-09T03:05:01.725Z"
+      }
+    ],
+    "runtimeArchive": {
+      "file": "knowledge-runtime-d8-linux-x86_64.tar.gz",
+      "sha256": "9d336222864190f0d4bbfde5473b225be2b611050ab8da58c3ff14737c8470b4",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "purpose": "D8 测试小样，非安装版"
+    }
+  },
+  "browser": {
+    "environment": "cloud",
+    "listToDocument": true,
+    "oldDocumentRetainedAfterUpdate": true,
+    "sourceVersionRows": 2,
+    "wrongChecksumRejectsBody": true,
+    "documentId": "fdd6f9aa-a917-4b48-8f2f-8f823dbc5c34",
+    "checksum": "5df21bfa280ce27c9a94a5c15d488dab389ef71ff1e128fd85ed0e59bb79e0f7",
+    "developmentPortsClosed": [
+      8148,
+      5188
+    ]
+  },
+  "delivery": {
+    "branch": "aime/d1-workbench-entry",
+    "previousRemoteCommit": "9e1bb764770a51d0101ccd12e9010361e06d7806",
+    "includesD7": true,
+    "pushed": false,
+    "remoteVerification": "pending",
+    "pagesVersion": "D6"
+  },
+  "limits": {
+    "wholeContentReconstruction": "展示条件：保存段落连续且全文SHA256与checksum一致；缺失空白/段落时保留元数据，全文不可用",
+    "desktopInstallers": "not_verified",
+    "minimumOs": "not_verified",
+    "aiClients": "not_verified",
+    "narrowViewport": "not_verified"
+  }
+}
