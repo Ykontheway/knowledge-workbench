@@ -28,7 +28,7 @@ D5 已推送导入记录、重复策略与单项重试，三平台系统／打�
 
 D6 工作台新增固定 lexical / active 检索接口，使用原包 `KnowledgeLibrary.search`，不修改 Python distribution 或核心 schema。查询使用读凭据，默认只读启动可用；公开预览只回放四条预置查询。D6 已推送开发分支，三平台各 39 项 Python 测试、系统／打包运行时和 Pages 验收通过。AI 客户端配置和桌面分发按后续工单推进。
 
-D7 新增完整段落证据，复用原包 `ManagementService.evidence` 的历史校验，并在工作台只读扩展中返回来源与版本信息。固定引用不读取 latest；不修改 Python distribution 或核心 schema。D7 本地 Linux 系统与打包运行时通过，macOS／Windows D7 CI 待推送后执行，正式 Pages 仍为 D6。
+D7 新增完整段落证据，复用原包 `ManagementService.evidence` 的历史校验，并在工作台只读扩展中返回来源与版本信息。固定引用不读取 latest；不修改 Python distribution 或核心 schema。D7 本地 Linux 系统与打包运行时通过，D7 于 2026-12-09 随 D8 推送，macOS／Windows 能力在 D8 CI 中一并验证，正式 Pages 已更新为 D8。
 
 从新前端仓库运行时，先安装 `web/` 的冻结依赖，再按根目录 README 安装 Python 运行时。默认启动器使用自身的 `.knowledge/workbench-demo.db`；如连接已有库，显式指定已存在且 schema 已准备的数据库路径。服务默认只读打开数据库，启动时不建表、不迁移、不回填 FTS；D4 以 `--enable-import` 显式启用独立写连接，并保存数据库旁的原文副本。工作台扩展 API 由独立运行时提供，Python distribution 保持 0.1.0。
 
@@ -37,4 +37,4 @@ D7 新增完整段落证据，复用原包 `ManagementService.evidence` 的历�
 当前不创建新的 PyPI 项目。若以后另行开发需要 Python 发行的新项目，必须使用独立包名、工作流和发布权限，不沿用 `knowledge-ykforward` 的发行配置。
 
 
-D8 在独立工作台中补充完整文档详情，复用原包只读元数据，依据已保存知识单元还原全文并核对文档 checksum；不修改 Python 包或核心 schema。缺失内容时不从当前文件替代旧版本。本轮 D7／D8 待一起推送，远端结果见 D8 验收记录。
+D8 在独立工作台中补充完整文档详情，复用原包只读元数据，依据已保存知识单元还原全文并核对文档 checksum；不修改 Python 包或核心 schema。缺失内容时不从当前文件替代旧版本。本轮 D7／D8 已一起推送，三平台各 55 项 Python 测试、系统／打包运行时与正式 Pages 通过，远端结果见 D8 验收记录。

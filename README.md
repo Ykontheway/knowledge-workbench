@@ -220,9 +220,9 @@ D5 完整前端检查 611 项通过、2 项上游实机测试跳过，公开样�
 
 D6 前端 627 项通过、2 项上游实机测试跳过，预览 98 项和 17 个静态产物检查通过。Linux x64、macOS arm64、Windows x64 各 39 项 Python 测试，以及六份系统／打包运行时记录均通过；公开预览四条检索、无匹配、来源版本跳转及本机入口阻断已验收，全部 17 个部署文件与构建一致。详见 [docs/d6-verification.json](docs/d6-verification.json)。
 
-D7 前端 641 项通过、2 项上游实机测试跳过；预览 101 项与 17 个静态文件检查通过；Python 47 项通过。Linux x64 系统与新构建打包运行时均通过 24 项检查。云端浏览器确认 1792 字符完整段落、更新后的旧版本证据、错误 checksum 拒绝与超时重试。D7 macOS／Windows 运行及正式 Pages 更新待本轮推送后验证，详见 [docs/d7-verification.json](docs/d7-verification.json)。
+D7 前端 641 项通过、2 项上游实机测试跳过；预览 101 项与 17 个静态文件检查通过；Python 47 项通过。Linux x64 系统与新构建打包运行时均通过 24 项检查。云端浏览器确认 1792 字符完整段落、更新后的旧版本证据、错误 checksum 拒绝与超时重试。D7 的 macOS／Windows 与正式 Pages 能力已随 D8 一并验收，独立 D7 CI 未执行，详见 [docs/d7-verification.json](docs/d7-verification.json)。
 
-D8 本地前端 655 项通过、2 项上游实机测试跳过；预览 103 项与 17 个静态文件检查通过；Python 55 项通过。Linux 系统与新构建打包运行时各 26 项检查通过。D7、D8 本轮待一起推送，三平台与正式 Pages 结果将在验收后回填，详见 [docs/d8-verification.json](docs/d8-verification.json)。
+D8 本地前端 655 项通过、2 项上游实机测试跳过；预览 103 项与 17 个静态文件检查通过；Python 55 项通过。Linux 系统与新构建打包运行时各 26 项检查通过。D7、D8 已一起推送；三平台各 55 项 Python 测试与六份系统／打包运行时记录通过，正式 Pages 文档与证据流程已验收，详见 [docs/d8-verification.json](docs/d8-verification.json)。
 
 ## Python 打包小样
 
@@ -245,9 +245,13 @@ PowerShell 设置 `$env:KNOWLEDGE_RUNTIME = (Resolve-Path .\.runtime\dist\knowle
 
 ## 源码托管与公开预览
 
-独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。D6 已推送 `aime/d1-workbench-entry` 分支，功能与验证源码为 `03f1990`，三平台与 Pages 流水线通过。`main` 暂保留 D1 基线。
+独立前端仓库为 [Ykontheway/knowledge-workbench](https://github.com/Ykontheway/knowledge-workbench)。
 
-D7 已完成本地开发与 Linux 验收，本轮尚未推送 GitHub，正式 Pages 仍为 D6。[打开 D7 临时检索与证据样例](https://3ca17a23b9a8.aime-app.bytedance.net/#search?mode=sample)。选择“健康检查”并点击“查看预置检索结果”，再打开“查看完整证据”。四个证据包、来源版本跳转、hash 刷新和本机入口阻断已通过浏览器核对，17 个部署文件与构建一致。本机静态服务器的 `/knowledge-workbench/` 子路径刷新也已验证。当前视图无明显视觉问题，自动网络检查重试后仍未捕获请求，详见 D7 验收记录。
+[打开 D8 文档与证据体验](https://ykontheway.github.io/knowledge-workbench/#library?mode=sample&tab=documents)。点击“打开文档详情”查看全文和来源，也可从知识检索进入证据后打开完整文档。D7 与 D8 已一起推送，功能与流水线源码为 `5d78954`。三平台各 55 项 Python 测试、六份系统／打包运行时记录通过；四份公开文档、四个证据包、子路径刷新和本机入口阻断通过浏览器检查，17 个线上文件与构建一致。当前视图无明显视觉问题，自动网络检查重试后仍未捕获请求。详见 [D8 验收记录](docs/d8-acceptance.md)。
+
+D6 已推送 `aime/d1-workbench-entry` 分支，功能与验证源码为 `03f1990`，三平台与 Pages 流水线通过。`main` 暂保留 D1 基线。
+
+D7 已于 2026-12-09 随 D8 推送，正式 Pages 已更新为 D8。D7 原临时预览保留为历史入口。[打开 D7 临时检索与证据样例](https://3ca17a23b9a8.aime-app.bytedance.net/#search?mode=sample)。选择“健康检查”并点击“查看预置检索结果”，再打开“查看完整证据”。四个证据包、来源版本跳转、hash 刷新和本机入口阻断已通过浏览器核对，17 个部署文件与构建一致。本机静态服务器的 `/knowledge-workbench/` 子路径刷新也已验证。当前视图无明显视觉问题，自动网络检查重试后仍未捕获请求，详见 D7 验收记录。
 
 [打开 D6 知识检索样例](https://ykontheway.github.io/knowledge-workbench/#search?mode=sample)。无需登录，四条预置查询返回 2、2、1、0 条；可查看来源的文档版本。云端浏览器交互与 17 个文件内容核对通过，视觉未发现明显缺陷；自动网络检查重试后仍未捕获请求，保留该限制。工作流与具体证据见 [D6 验收记录](docs/d6-acceptance.md)。
 
@@ -255,7 +259,7 @@ D4 远端文档提交为 `31fc896`，功能验证与 Pages 源码提交为 `9d6e
 
 [打开 D5 临时导入与重试样例](https://5eea035aed2f.aime-app.bytedance.net/#import?mode=sample)。云端浏览器已检查演示失败、单项重试成功、重置记录、选择样例结果及来源版本列表；本机导入深链接被阻断，页面没有个人文件选择入口。17 个部署文件与 D5 构建逐字节一致。视觉检查未发现明显布局问题，自动网络检查仍为 inconclusive，详见 D5 验收记录。此入口为临时固定样例预览。
 
-Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；D7 已补齐检索到完整证据体验，正式 Pages 更新待本轮推送后执行。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
+Pages 样例预览使用 `.github/workflows/pages-trial.yml`，从当前工作分支构建并验证固定样例，随后上传同次构建的产物；D7 已补齐检索到完整证据体验，正式 Pages 已随 D8 更新并验收。D3 发布与检查结果见 D3 验收记录。源码首次推送说明见 [docs/github-first-push.md](docs/github-first-push.md)。公开预览只使用 `web/dist-preview/`，数据库、凭据、虚拟环境和日志不进入仓库或站点。
 
 [打开 D3 资料库样例](https://ykontheway.github.io/knowledge-workbench/#library?mode=sample)。该站点无需登录，展示资料库快照与只读回放；不会连接访问者的本机资料库。
 

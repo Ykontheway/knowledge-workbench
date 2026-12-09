@@ -151,11 +151,11 @@
     "branch": "aime/d1-workbench-entry",
     "baseCommit": "9e1bb764770a51d0101ccd12e9010361e06d7806",
     "mainCommit": "683626e04d7422ad3fe4433fc28b4619ba54dc64",
-    "d7Pushed": false,
+    "d7Pushed": true,
     "temporaryPreview": "https://3ca17a23b9a8.aime-app.bytedance.net/#search?mode=sample",
     "pagesUrl": "https://ykontheway.github.io/knowledge-workbench/#search?mode=sample",
-    "pagesVersion": "D6",
-    "remoteD7Verification": "not_run",
+    "pagesVersion": "D8",
+    "remoteD7Verification": "covered_by_d8_ci",
     "publishedSource": "831a7f946f8a5d0ffb81d2bc7cd589fe723cdddb",
     "previewHttp": {
       "url": "https://3ca17a23b9a8.aime-app.bytedance.net/",
@@ -379,7 +379,10 @@
     },
     "previewVisualAnalysis": "no_significant_issues_current_viewport",
     "previewConsoleLogs": [],
-    "previewNetworkVerification": "inconclusive_no_network_requests_observed_after_retry"
+    "previewNetworkVerification": "inconclusive_no_network_requests_observed_after_retry",
+    "pushedWithD8": true,
+    "pushedSource": "5d789543635a982b381bf012666009600a08e65b",
+    "d8Acceptance": "docs/d8-acceptance.md"
   },
   "limits": {
     "wholeDocumentDetails": "D8",

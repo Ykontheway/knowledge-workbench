@@ -2,7 +2,7 @@
 
 执行日期：2026-12-09。版本 `0.1.0-d8`，Python 固定 `knowledge-ykforward[api]==0.1.0`。
 
-本地实现与 Linux 验收完成。本轮将 D7 两笔本地提交与 D8 一起推送到 `aime/d1-workbench-entry`，远端三平台和 Pages 结果待回填。main 保持 D1 基线，不合并或发行包。
+D8 已完成并与 D7 两笔提交一起推送到 `aime/d1-workbench-entry`。功能与流水线源码为 `5d789543635a982b381bf012666009600a08e65b`，三平台与正式 Pages 验收通过。main 保持 D1 基线，不合并或发行包。
 
 ## 交付范围
 
@@ -31,10 +31,19 @@ D8 对应原计划“文档详情”：资料列表能进入详情，展示内�
 | 公开文档还原 | 4 份全文与快照一致 |
 | Linux 系统／新构建打包程序 | 各 26 项运行检查通过 |
 | 云端浏览器真实文档 | 列表进入详情、更新后的旧全文、来源版本列表与错 checksum 拒绝通过 |
-| 本轮 macOS／Windows 与正式 Pages | 待推送后执行 |
+| 本轮三平台 CI | 每平台 55 项 Python 测试、系统／打包运行时各 26 项检查通过，共六份记录 |
+| 正式 Pages 核心交互 | 4 份文档、4 个证据包、列表入口、来源、hash 刷新与本机入口阻断通过 |
+| 正式 Pages HTTP | 17 个文件与本地构建逐字节一致 |
+| 公开页面视觉 | 当前视图无明显问题，控制台为空；自动网络检查重试后仍 inconclusive |
 
 真实浏览器使用隔离中文 Markdown，包含 emoji 与两段正文。文档 ID `fdd6f9aa-a917-4b48-8f2f-8f823dbc5c34`，checksum `5df21bfa280ce27c9a94a5c15d488dab389ef71ff1e128fd85ed0e59bb79e0f7`。同一文件更新为新内容后，旧详情重新核对仍显示含 `d8oldmarker` 的原全文；来源列表有两个文档版本。checksum 改为全零时显示版本不匹配，正文不存在。测试服务已停止，8148／5188 端口关闭。
 
 ## 推送与后续
 
-本轮推送与 Pages 验收结果将在完成后回填。完整记录见 [d8-verification.json](d8-verification.json)。最低 OS、桌面安装、签名、公证、AI 客户端与独立窄屏视口不在本轮通过范围。
+[打开 D8 文档与证据体验](https://ykontheway.github.io/knowledge-workbench/#library?mode=sample&tab=documents)。从文档列表打开详情，或选择预置知识检索并进入完整证据，再点击“查看完整文档”。云端浏览器核对四份文档的全文、checksum 与来源，四个证据包的正文／内容 hash／版本锚点与生成样例一致。实际刷新后保留原引用；本机文档和证据深链接均被阻断，没有个人输入。
+
+[三平台流水线](https://github.com/Ykontheway/knowledge-workbench/actions/runs/48218516530) 与 [Pages 发布流水线](https://github.com/Ykontheway/knowledge-workbench/actions/runs/48218516481) 均成功。已读取 Linux x64、macOS arm64、Windows x64 的六份真实运行记录，版本均为 `0.1.0-d8`、每份 26 项检查；日志确认每平台 55 项 Python 测试通过。Linux CI 同时完成完整前端、预览和样例可复现检查。CI 未安装 MCP 可选依赖，不作为 AI 客户端接入验证。
+
+全部 17 个线上文件 HTTP 200，与本地构建逐字节一致。本机静态服务器的 `/knowledge-workbench/` 子路径和正式 Pages 的实际刷新均通过。当前视图未发现明显视觉缺陷，控制台无错误；自动网络检查和重试仍返回 `inconclusive / no_network_requests_observed`，不作为完整网络抓包验收。测试静态服务已停止，4188 端口关闭。
+
+D7 已随本轮推送和 D8 CI 一起验证，未运行独立的 D7 版本 CI。完整记录见 [d8-verification.json](d8-verification.json)。最低 OS、桌面安装、签名、公证、AI 客户端与独立窄屏视口不在本轮通过范围。

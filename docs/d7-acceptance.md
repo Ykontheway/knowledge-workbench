@@ -2,7 +2,7 @@
 
 执行日期：2026-12-07。版本：`0.1.0-d7`。Python 固定 `knowledge-ykforward[api]==0.1.0`。
 
-状态：本地开发与 Linux 验收完成，临时公开预览已部署并完成核心交互和静态文件核对；本轮尚未推送 GitHub。正式 Pages 仍为 D6，main 保持 D1 基线。
+状态：本地开发与 Linux 验收完成，临时公开预览已部署并完成核心交互和静态文件核对；D7 已于 2026-12-09 随 D8 推送，正式 Pages 已更新为 D8，main 保持 D1 基线。
 
 ## 计划与实现
 
@@ -72,4 +72,4 @@ GET /v1/workbench/evidence/<unit UUID>?document_id=<UUID>&checksum=<SHA256>&libr
 
 额外将相同静态构建放在本机 HTTP 服务的 `/knowledge-workbench/` 子路径下，实际刷新后正文、引用与相对资源地址正常；测试静态服务器已停止，4187 端口关闭。该检查不代表 D7 正式 Pages 已更新。正式 D6 入口仍为 `https://ykontheway.github.io/knowledge-workbench/#search?mode=sample`。
 
-D7 本次只开发，不推送 GitHub、更新正式 Pages、合并 main 或发行包。完整记录见 [d7-verification.json](d7-verification.json)。后续推送时运行 D7 三平台 CI 和 Pages 验收，不借用 D6 通过记录。最低 OS、桌面安装、签名／公证、原生文件选择和 AI 客户端接入仍按后续任务推进。
+D7 原开发轮只完成本地与临时预览。后续于 2026-12-09 随 D8 一起推送并更新正式 Pages，三平台在 D8 版本的 CI 中一并验证；未合并 main 或发行包。完整记录见 [d7-verification.json](d7-verification.json)。本次 D8 的六份运行时记录包含 D7 证据检查，未运行独立 D7 CI；详情见 [D8 验收记录](d8-acceptance.md)。最低 OS、桌面安装、签名／公证、原生文件选择和 AI 客户端接入仍按后续任务推进。
