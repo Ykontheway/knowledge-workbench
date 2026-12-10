@@ -9,7 +9,7 @@ import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
 // 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
-const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d9-")));
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d10-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -145,11 +145,23 @@ try {
   const changedUpload = Buffer.from("# 上传资料\n\nknowledge 更新版本 D9。\n");
   const changedVersion = await (await fetch(`${importUrl}?${new URLSearchParams({ filename })}`, { method: "POST", headers: importHeaders, body: changedUpload })).json();
   const afterUpdate = await (await fetch(uploadedHistoryUrl)).json(); assert.equal(afterUpdate.relation, "historical"); assert.equal(afterUpdate.headDocumentId, changedVersion.document.id); assert.equal(afterUpdate.total, 2);
+  const diffUrl = `http://127.0.0.1:${webPort}/v1/workbench/diff/${changedVersion.document.id}?${new URLSearchParams({ old_document_id: importedFile.document.id, old_checksum: importedFile.document.checksum, new_checksum: changedVersion.document.checksum, library_id: sources.library.id, limit: "10", offset: "0" })}`;
+  const diffResponse = await fetch(diffUrl); assert.equal(diffResponse.status, 200, "workbench_diff_unavailable");
+  const changedDiff = await diffResponse.json(); assert.equal(changedDiff.oldDocument.id, importedFile.document.id); assert.equal(changedDiff.newDocument.id, changedVersion.document.id);
+  assert.equal(changedDiff.counts.modified, 1); assert.equal(changedDiff.items[0].kind, "modified");
+  assert.equal(changedDiff.items[0].old.text, upload.toString("utf8")); assert.equal(changedDiff.items[0].new.text, changedUpload.toString("utf8"));
+  assert.equal(createHash("sha256").update(changedDiff.items[0].new.text).digest("hex"), changedDiff.items[0].new.contentHash);
+  assert.equal((await fetch(diffUrl.replace(changedVersion.document.checksum, "0".repeat(64)))).status, 409);
+  assert.equal((await fetch(diffUrl.replace(sources.library.id, "b".repeat(64)))).status, 409);
+  assert.equal((await fetch(diffUrl.replace(changedVersion.document.id, randomUUID()))).status, 404);
+  assert.equal((await fetch(diffUrl + "&database=private")).status, 400);
+  assert.equal((await fetch(diffUrl, { method: "POST" })).status, 405);
   const oldUploadedDocument = await (await fetch(`http://127.0.0.1:${webPort}/v1/workbench/documents/${importedFile.document.id}?${new URLSearchParams({ checksum: importedFile.document.checksum, library_id: sources.library.id })}`)).json();
   assert.equal(oldUploadedDocument.content.text, upload.toString("utf8"));
   const restoredVersion = await (await fetch(`${importUrl}?${new URLSearchParams({ filename })}`, { method: "POST", headers: importHeaders, body: upload })).json(); assert.equal(restoredVersion.document.reverted, true);
   const afterRevert = await (await fetch(uploadedHistoryUrl)).json(); assert.equal(afterRevert.headDocumentId, importedFile.document.id); assert.equal(afterRevert.relation, "current"); assert.equal(afterRevert.headReverted, true);
   assert.equal((await (await fetch(uploadedHistoryUrl.replace("offset=0", "offset=1"))).json()).items.length, 1);
+  assert.deepEqual((await (await fetch(diffUrl)).json()).items, changedDiff.items, "diff_changed_after_revert");
   const jobId = randomUUID(), jobFilename = "任务 上传 重试.md";
   const jobHeaders = { ...importHeaders, "x-knowledge-request": jobId };
   const jobPath = `${importUrl}/jobs?${new URLSearchParams({ filename: jobFilename, policy: "version" })}`;
@@ -180,6 +192,7 @@ try {
   assert.equal(readOnlySearch.status, 200, "readonly_search_unavailable"); assert((await readOnlySearch.json()).hits.length > 0);
   assert.equal((await fetch(`${importUrl}?filename=x.txt`, { method: "POST", headers: importHeaders, body: upload })).status, 403);
   assert.equal((await fetch(documentUrl)).status, 200, "readonly_document_unavailable");
+  assert.equal((await fetch(diffUrl)).status, 200, "readonly_diff_unavailable");
   const history = await (await fetch(`${importUrl}/jobs`, { headers: { origin: importOrigin } })).json();
   assert.equal(history.total, 3); assert(history.items.some(item => item.id === jobId && item.status === "completed"));
   assert.equal((await fetch(`${importUrl}/jobs/${failedId}/retry?attempt=1`, { method: "POST", headers: importHeaders })).status, 403);
@@ -192,10 +205,10 @@ try {
   const finalDocuments = await (await fetch(`${libraryUrl}/documents`)).json();
   assert.equal(finalDocuments.library.documentCount, 4, "job_replay_or_skip_created_duplicate_document");
   await requestStop(resumed); assert(await closed(apiPort) && await closed(webPort), "resumed_ports_still_open");
-  const result = { passed: true, workbenchVersion: "0.1.0-d9", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d10", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["D9 发布记录当前版本与分页", "D9 document/lineage 真实段落入口", "D9 历史库绑定与非法控制拒绝", "D9 更新后旧全文保留", "D9 回退选择较早导入版本", "D8 文档全文、来源与 checksum 校验", "D8 固定文档版本与非法控制拒绝", "D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d9-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["D10 compare_documents 真实修改与两侧原文", "D10 双版本 checksum 与缺失版本错误", "D10 回退后固定比较不变", "D10 默认只读运行时差异可用", "D9 发布记录当前版本与分页", "D9 document/lineage 真实段落入口", "D9 历史库绑定与非法控制拒绝", "D9 更新后旧全文保留", "D9 回退选择较早导入版本", "D8 文档全文、来源与 checksum 校验", "D8 固定文档版本与非法控制拒绝", "D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d10-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));

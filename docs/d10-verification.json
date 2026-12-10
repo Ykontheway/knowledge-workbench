@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-10",
+  "workbenchVersion": "0.1.0-d10",
+  "packageVersion": "0.1.0",
+  "frontend": {
+    "passed": 691,
+    "skipped": 2
+  },
+  "preview": {
+    "passed": 107,
+    "files": 17
+  },
+  "d10FrontendAndProxy": {
+    "passed": 18
+  },
+  "python": {
+    "passed": 71,
+    "diffTests": 8
+  },
+  "runtime": {
+    "python": {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d10",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.15",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": false,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "ready",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": false,
+      "checks": [
+        "D10 compare_documents 真实修改与两侧原文",
+        "D10 双版本 checksum 与缺失版本错误",
+        "D10 回退后固定比较不变",
+        "D10 默认只读运行时差异可用",
+        "D9 发布记录当前版本与分页",
+        "D9 document/lineage 真实段落入口",
+        "D9 历史库绑定与非法控制拒绝",
+        "D9 更新后旧全文保留",
+        "D9 回退选择较早导入版本",
+        "D8 文档全文、来源与 checksum 校验",
+        "D8 固定文档版本与非法控制拒绝",
+        "D7 真实完整证据与 Unicode 字符范围",
+        "D7 内容 hash 与文档版本锚点",
+        "D7 证据库绑定与错版本拒绝",
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-10T03:34:18.082Z"
+    },
+    "frozen": {
+      "passed": true,
+      "workbenchVersion": "0.1.0-d10",
+      "platform": "linux",
+      "architecture": "x64",
+      "node": "v22.23.4",
+      "runtime": {
+        "schemaVersion": 1,
+        "status": "ready",
+        "pythonVersion": "3.11.15",
+        "packageVersion": "0.1.0",
+        "platform": "linux",
+        "architecture": "x86_64",
+        "frozen": true,
+        "checks": {
+          "python": "ready",
+          "package": "ready",
+          "api": "ready",
+          "mcp": "ready",
+          "fts5": "ready"
+        }
+      },
+      "isolatedPath": true,
+      "checks": [
+        "D10 compare_documents 真实修改与两侧原文",
+        "D10 双版本 checksum 与缺失版本错误",
+        "D10 回退后固定比较不变",
+        "D10 默认只读运行时差异可用",
+        "D9 发布记录当前版本与分页",
+        "D9 document/lineage 真实段落入口",
+        "D9 历史库绑定与非法控制拒绝",
+        "D9 更新后旧全文保留",
+        "D9 回退选择较早导入版本",
+        "D8 文档全文、来源与 checksum 校验",
+        "D8 固定文档版本与非法控制拒绝",
+        "D7 真实完整证据与 Unicode 字符范围",
+        "D7 内容 hash 与文档版本锚点",
+        "D7 证据库绑定与错版本拒绝",
+        "FTS5 建表写入与匹配",
+        "中文和空格路径真实导入",
+        "真实健康与管理读取",
+        "零预算 lexical 上下文检索",
+        "D6 真实 lexical/active 检索与只读校验",
+        "D6 无匹配与非法控制区分",
+        "D6 资料库绑定与默认只读检索",
+        "真实来源与文档列表",
+        "来源筛选与绑定资料库身份",
+        "只读列表不修改数据库",
+        "写入、跨来源和任意数据库参数拒绝",
+        "真实单文件上传与结果可查询",
+        "默认只读启动拒绝导入",
+        "服务端导入记录与失败原因",
+        "同请求与重试幂等",
+        "同名跳过不创建版本",
+        "重启后记录保留且不重复导入",
+        "重复启动拒绝且原服务保留",
+        "启动器正常停止",
+        "原端口再次启动并停止",
+        "停止后 API 与 Web 端口关闭"
+      ],
+      "verifiedAt": "2026-12-10T03:35:35.693Z"
+    }
+  },
+  "sample": {
+    "diffPackets": 10,
+    "kinds": [
+      "added",
+      "modified",
+      "moved",
+      "removed",
+      "unchanged"
+    ],
+    "knownCounts": {
+      "added": 2,
+      "modified": 1,
+      "moved": 1,
+      "removed": 1,
+      "unchanged": 5
+    },
+    "reproducible": true
+  },
+  "browser": {
+    "environment": "cloud",
+    "liveUrl": "http://127.0.0.1:5190/",
+    "oldDocumentId": "a1a39bf8-ac5b-4f13-973b-9c05c7ff16ba",
+    "newDocumentId": "c353fbfd-b471-4ed7-a5df-b8ab3c2f7b14",
+    "checks": [
+      "历史版本实际比较入口",
+      "新增修改删除未变和原文高亮",
+      "删除段落旧证据与历史关系",
+      "实际刷新保留两个版本及方向",
+      "交换方向后原文互换",
+      "缺失版本错误且无正文"
+    ],
+    "reloadTimeOrigins": [
+      1796873706178.4,
+      1796873726057.6
+    ]
+  },
+  "github": {
+    "pushed": false,
+    "pagesVersion": "D8",
+    "macOS_D10": "pending_push",
+    "Windows_D10": "pending_push"
+  },
+  "previewDeployment": {
+    "status": "pending"
+  },
+  "limitations": [
+    "独立窄屏尚未验收",
+    "最低 OS 与桌面安装包未验收",
+    "AI 客户端接入未验收"
+  ],
+  "cleanup": {
+    "apiPort8150": "closed",
+    "webPort5190": "closed",
+    "browserSession": "in_use"
+  }
+}

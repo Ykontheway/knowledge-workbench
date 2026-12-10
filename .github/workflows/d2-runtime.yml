@@ -56,6 +56,7 @@ jobs:
           python scripts/generate-evidence-sample.py --check
           python scripts/verify-document-sample.py
           python scripts/generate-history-sample.py --check
+          python scripts/generate-diff-sample.py --check
       - name: 验证打包运行时起停
         run: |
           export KNOWLEDGE_RUNTIME="$GITHUB_WORKSPACE/.runtime/dist/knowledge-runtime/knowledge-runtime"

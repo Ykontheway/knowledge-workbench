@@ -1,3 +1,4 @@
+import { diffHash } from "../comparison/route";
 import { useEffect, useState } from "react";
 import { History, ArrowUpRight } from "lucide-react";
 import { documentHash, type DocumentReference } from "../documents/route";
@@ -44,7 +45,7 @@ function Reader({ reference, resource, lineageId, unitId, preview }: Parameters<
         return <li key={unit?.unitId ?? item.documentId} className={`space-y-3 rounded-xl border p-4 ${selected ? "border-accent bg-bg-paper" : "border-stone-200"}`}>
           <div className="flex flex-wrap justify-between gap-2"><strong className="text-sm text-primary">{unit ? `段落 ${unit.ordinal + 1} · ${unit.heading}` : `导入于 ${time(item.ingestedAt)}`}</strong><span className="text-xs text-stone-600">{relations[item.relation]}{unit && ` · ${unit.status ? statuses[unit.status] : "尚未发布"}`}{selected && " · 正在查看"}</span></div>
           <p className="break-all font-mono text-xs leading-6 text-stone-500">文档 {item.documentId}<br />checksum {item.checksum}</p>
-          <div className="flex flex-wrap gap-3"><a className={button} href={documentHash({ id: item.documentId, checksum: item.checksum },data.library)}>查看此文档 <ArrowUpRight size={14} /></a>{unit && <a className={button} href={evidenceHash({ unitId: unit.unitId, documentId: item.documentId, checksum: item.checksum },data.library)}>查看段落证据</a>}</div>
+          <div className="flex flex-wrap gap-3"><a className={button} href={documentHash({ id: item.documentId, checksum: item.checksum },data.library)}>查看此文档 <ArrowUpRight size={14} /></a>{resource === "versions" && item.documentId !== reference.documentId && <a className={button} href={diffHash({ id:item.documentId,checksum:item.checksum }, { id:reference.documentId,checksum:reference.checksum }, data.library)}>与所看版本比较</a>}{unit && <a className={button} href={evidenceHash({ unitId: unit.unitId, documentId: item.documentId, checksum: item.checksum },data.library)}>查看段落证据</a>}</div>
         </li>;
       })}</ol>
       <div className="flex flex-wrap items-center gap-3 text-sm"><button className={button} disabled={offset === 0 || loading} onClick={() => setOffset(v => Math.max(0,v-10))}>上一页</button><span className="text-stone-500">{data.total ? Math.min(offset+1,data.total) : 0}—{Math.min(offset+10,data.total)} / {data.total} 条</span><button className={button} disabled={offset+10 >= data.total || offset+10 > 100000 || loading} onClick={() => setOffset(v => v+10)}>下一页</button></div>

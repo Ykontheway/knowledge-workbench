@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d9`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d10`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -22,6 +22,8 @@ D8 增加文档详情：资料列表与证据页可打开完整文档，核对�
 
 D9 增加历史版本浏览：文档页可选择版本并打开各段落证据，证据页可沿 lineage 查看跨版本记录。当前版本按发布记录确定，支持回退后的较早版本成为当前版本。验收见 [docs/d9-acceptance.md](docs/d9-acceptance.md)。
 
+D10 增加版本差异查看：从历史版本选择基准，与当前所看版本比较，展示增删改、移动和未变记录、两侧原文与证据入口。验收见 [docs/d10-acceptance.md](docs/d10-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
@@ -36,6 +38,7 @@ D9 增加历史版本浏览：文档页可选择版本并打开各段落证据�
 - 文档列表中的“打开文档详情”：查看完整内容、来源与固定版本标识；无法还原全文时明确提示。
 - 文档详情的“历史版本”和“此版本的段落”：版本选择、分页、当前／历史标识，固定原文引用。
 - 证据详情的“跨版本追溯”：同一 lineage 的各版本与真实历史证据入口，区分当前过期、历史替代和历史删除状态。
+- 历史版本列表中的“与所看版本比较”：固定两份文档和 checksum，展示差异计数、原文行高亮、分页、方向交换和两侧证据。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
@@ -55,6 +58,22 @@ python scripts/generate-evidence-sample.py --check
 ```
 
 D9 本地开发完成；正式 GitHub Pages 当前仍为 D8。[打开 D9 临时历史版本样例](https://2be3a4a731ed.aime-app.bytedance.net/#library?mode=sample&tab=documents)。从文档列表进入详情，选择历史版本或打开段落证据。4 份文档和 29 个段落证据已逐一通过云端浏览器核对，17 个线上静态文件与构建一致。实际版本选择、hash 刷新及本机深链接阻断通过；视觉无明显问题，自动网络检查重试后仍未捕获请求。
+
+## D10 版本差异查看
+
+打开一份文档详情，在“历史版本”中点击另一份版本的“与所看版本比较”。所点击的版本作为基准，当前所看文档作为对照。页面显示新增、修改、移动、删除和未变数量，按段落展示两侧完整原文；修改行高亮，未变内容可展开，段落证据保留真实版本引用。
+
+“交换比较方向”互换基准与对照，同时互换对应 checksum。比较 hash 固定文档、checksum、资料库、方向与分页，支持刷新和后退；更新或回退不会改读另一个文档。缺失版本、不同来源、版本不匹配或超限时显示明确提示。
+
+本机需要本项目 D10 运行时，默认只读启动即可使用。`GET /v1/workbench/diff/<对照文档UUID>` 只接受 `old_document_id`、`old_checksum`、`new_checksum`、`library_id`、`limit`、`offset` 六个唯一参数。直接复用发行包的 `McpReadOnlyService.compare_documents`；该 service 无需安装可选 MCP SDK。
+
+公开样例包括 10 份真实生成的版本组合，包含反向比较和同版本比较；已知 v1→v2 的数量为新增 2、修改 1、移动 1、删除 1、未变 5，与发行快照一致。复现命令：
+
+```sh
+python scripts/generate-diff-sample.py --check
+```
+
+D10 本地开发和验收完成。正式 GitHub Pages 仍为 D8，D9／D10 尚未推送；临时 D10 预览在本轮部署验收后回填。
 
 ## 安装前端依赖
 

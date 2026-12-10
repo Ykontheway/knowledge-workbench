@@ -12,6 +12,7 @@ export function initialHash(hash: string, _preview = isReplayPreview()): string 
 
 export function previewRouteAllowed(route: HashRoute, preview = isReplayPreview()): boolean {
   if (!preview) return true;
+  if (route.view === "comparison") return route.kind === "invalid" || route.mode === "sample";
   if (route.view === "document") return route.kind === "invalid" || route.mode === "sample";
   if (route.view === "evidence") return route.kind === "invalid" || route.mode === "sample";
   if (route.view === "search") return route.kind === "invalid" || route.mode === "sample";

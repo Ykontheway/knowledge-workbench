@@ -20,7 +20,7 @@ import {
 import { REPO_URL, snapshot } from "./data";
 import { formatMoment } from "./lib/format";
 
-export type View = "home" | "connection" | "library" | "import" | "search" | "evidence" | "document" | "overview" | "trace" | "diff" | "lifecycle" | "evaluation" | "guide" | "changes";
+export type View = "home" | "connection" | "library" | "import" | "search" | "evidence" | "document" | "comparison" | "overview" | "trace" | "diff" | "lifecycle" | "evaluation" | "guide" | "changes";
 
 interface LayoutProps {
   readonly currentView: View;
@@ -60,7 +60,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <SectionLabel label="开始使用" tone="muted" />
           <NavItem active={currentView === "home"} icon={<House size={18} />} label="工作台入口" onClick={() => onViewChange("home")} />
           <NavItem active={currentView === "connection"} icon={<ServerCog size={18} />} label="连接状态" onClick={() => onViewChange("connection")} />
-          <NavItem active={currentView === "library" || currentView === "document"} icon={<FolderOpen size={18} />} label="资料库浏览" onClick={() => onViewChange("library")} />
+          <NavItem active={currentView === "library" || currentView === "document" || currentView === "comparison"} icon={<FolderOpen size={18} />} label="资料库浏览" onClick={() => onViewChange("library")} />
           <NavItem active={currentView === "import"} icon={<Upload size={18} />} label="单文件导入" onClick={() => onViewChange("import")} />
           <NavItem active={currentView === "search" || currentView === "evidence"} icon={<Search size={18} />} label="知识检索" onClick={() => onViewChange("search")} />
         </div>
@@ -142,7 +142,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <div className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${currentTone === "live" ? "border-[#d39b3b] bg-amber-50 text-amber-800" : currentTone === "replay" ? "border-blue-200 bg-blue-50 text-blue-800" : "border-slate-200 bg-slate-50 text-slate-700"}`}>
               <Zap fill="currentColor" size={14} />
-              <span>{currentView === "evidence" ? (currentTone === "live" ? "本机证据 · 只读" : "公开样例 · 证据详情") : currentView === "search" ? (currentTone === "live" ? "本机知识检索" : "公开样例 · 检索回放") : currentView === "import" ? (currentTone === "live" ? "本机文件导入" : "公开样例 · 导入演示") : currentView === "library" ? (currentTone === "live" ? "本机资料库 · 只读" : "公开样例资料库 · 固定快照") : currentView === "home" || currentView === "connection" ? (replayOnly ? "样例体验 · 只读" : "本机工作台 · D9") : currentView === "changes" && !replayOnly ? "受控更新 / 仅隔离副本 / 以服务端授权为准" : currentTone === "replay" ? "静态回放 · 非实时 / 仅合成公开语料" : currentTone === "live" ? "实时工作台 / 只读" : `Snapshot v${snapshot.schema_version} / 版本快照`}</span>
+              <span>{currentView === "comparison" ? (currentTone === "live" ? "本机版本差异 · 只读" : "公开样例 · 版本差异") : currentView === "evidence" ? (currentTone === "live" ? "本机证据 · 只读" : "公开样例 · 证据详情") : currentView === "search" ? (currentTone === "live" ? "本机知识检索" : "公开样例 · 检索回放") : currentView === "import" ? (currentTone === "live" ? "本机文件导入" : "公开样例 · 导入演示") : currentView === "library" ? (currentTone === "live" ? "本机资料库 · 只读" : "公开样例资料库 · 固定快照") : currentView === "home" || currentView === "connection" ? (replayOnly ? "样例体验 · 只读" : "本机工作台 · D10") : currentView === "changes" && !replayOnly ? "受控更新 / 仅隔离副本 / 以服务端授权为准" : currentTone === "replay" ? "静态回放 · 非实时 / 仅合成公开语料" : currentTone === "live" ? "实时工作台 / 只读" : `Snapshot v${snapshot.schema_version} / 版本快照`}</span>
             </div>
           </div>
         </div>
