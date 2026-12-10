@@ -15,7 +15,7 @@ beforeEach(() => { (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REA
 afterEach(async () => { await act(async () => root.unmount()); document.body.innerHTML = ""; vi.unstubAllGlobals(); });
 it("完整证据回放来自同一快照，并且每个段落具有真实锚点", () => {
   expect(raw.snapshotSha256).toBe(createHash("sha256").update(readFileSync(new NodeURL("../../../demo/snapshot.json", import.meta.url))).digest("hex"));
-  expect(raw.packets).toHaveLength(4);
+  expect(raw.packets).toHaveLength(29);
   for (const packet of raw.packets) {
     expect(packet.evidence.revision_ids.length).toBeGreaterThan(0);
     expect(createHash("sha256").update(packet.evidence.text).digest("hex")).toBe(packet.evidence.content_hash);

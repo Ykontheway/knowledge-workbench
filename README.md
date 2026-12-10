@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d8`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d9`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -20,6 +20,8 @@ D7 增加独立证据详情：从检索命中打开完整段落，核对文档�
 
 D8 增加文档详情：资料列表与证据页可打开完整文档，核对来源、文档元数据与全文 checksum。验收见 [docs/d8-acceptance.md](docs/d8-acceptance.md)。
 
+D9 增加历史版本浏览：文档页可选择版本并打开各段落证据，证据页可沿 lineage 查看跨版本记录。当前版本按发布记录确定，支持回退后的较早版本成为当前版本。验收见 [docs/d9-acceptance.md](docs/d9-acceptance.md)。
+
 ## 当前可体验的能力
 
 - `#home`：工作台入口与样例快捷导航。
@@ -32,10 +34,27 @@ D8 增加文档详情：资料列表与证据页可打开完整文档，核对�
 - `#search?mode=sample`：选择“健康检查”“回滚”“order-service”或无匹配样例，查看已生成的检索结果。
 - 检索结果中的“查看完整证据”：打开固定文档／知识单元／checksum 的完整段落，展示来源、版本、字符范围、内容 hash 和版本锚点，再进入来源版本列表。
 - 文档列表中的“打开文档详情”：查看完整内容、来源与固定版本标识；无法还原全文时明确提示。
+- 文档详情的“历史版本”和“此版本的段落”：版本选择、分页、当前／历史标识，固定原文引用。
+- 证据详情的“跨版本追溯”：同一 lineage 的各版本与真实历史证据入口，区分当前过期、历史替代和历史删除状态。
 - 版本快照和只读回放：沿用包内公开合成样例，不表示实时检索结果。
 - 本机只读工作台：连接真实服务后查看管理接口提供的内容。
 
 静态预览禁用本机连接检查及真实更新入口。D5 样例增加失败项重试和重置演示，演示状态只在当前浏览器内存中变化；任务交接和 AI 客户端配置按后续工单开发。
+
+## D9 历史版本浏览
+
+从公开或本机文档列表打开“文档详情”，在“选择文档版本”切换原文；“此版本的段落”可直接打开完整证据，再沿“跨版本追溯”查看旧版段落。版本选择以本页十条为范围，更多记录可翻页。详情 hash 保留固定文档／checksum／资料库；刷新后仍读同一原文，历史列表分页在刷新后回到第一页。
+
+本机需要本项目 D9 运行时，默认只读启动即可使用。接口为 `GET /v1/workbench/history/<文档UUID>?checksum=<SHA256>&library_id=<库ID>&resource=versions|units|lineage&limit=10&offset=0`，lineage 时另需 `lineage_id=<UUID>`。资料更新或回退后，可点击“核对历史”取得当前发布关系；读取不会回填日志或修改知识状态缓存。
+
+公开样例的 41 份历史响应和 29 份完整段落证据均由隔离的 `knowledge-ykforward==0.1.0` 库真实生成。复现命令：
+
+```sh
+python scripts/generate-history-sample.py --check
+python scripts/generate-evidence-sample.py --check
+```
+
+D9 本地开发完成；正式 GitHub Pages 当前仍为 D8。临时 D9 样例预览将在本轮部署验收后回填。
 
 ## 安装前端依赖
 

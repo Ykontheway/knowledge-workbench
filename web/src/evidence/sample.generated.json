@@ -72,6 +72,620 @@
         "capturedAt": "2026-10-20T11:00:00+08:00"
       },
       "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "灰度发布"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "1d61b47d-40cf-5cfe-ac89-554c1f23e64d",
+        "lineage_id": "1d61b47d-40cf-5cfe-ac89-554c1f23e64d",
+        "start_char": 222,
+        "end_char": 272,
+        "text": "## 灰度发布\n\n先发布 5% 的实例并观察 30 分钟，错误率没有上升再逐步放量到 100%。\n\n",
+        "content_hash": "d7222e32ed4039893cfcf7568608c912589c0d0906e2ea5b497413c0364c5351",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "22b22341-feb9-59b1-a864-f2e1b17aaff7"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "1d61b47d-40cf-5cfe-ac89-554c1f23e64d",
+            "href": "/v1/management/lineages/1d61b47d-40cf-5cfe-ac89-554c1f23e64d"
+          },
+          {
+            "kind": "revision",
+            "id": "22b22341-feb9-59b1-a864-f2e1b17aaff7",
+            "href": "/v1/management/revisions/22b22341-feb9-59b1-a864-f2e1b17aaff7"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "回滚脚本"
+      ],
+      "unitStatus": "deleted",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "2122e4e1-8c7f-5a15-92d9-d0eeef281231",
+        "lineage_id": "2122e4e1-8c7f-5a15-92d9-d0eeef281231",
+        "start_char": 267,
+        "end_char": 331,
+        "text": "## 回滚脚本\n\n如需回滚，登录跳板机执行 ./scripts/rollback.sh <版本号>，脚本会依次重启全部实例。\n\n",
+        "content_hash": "2dd7784c810dadf080bdf87353b6e932e921f9ed06550e8808e82a9c4735937e",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "35a89c28-73e6-580c-91d4-288929b68641",
+          "3b21ea0f-a1a5-59b3-ac1d-d4d79f0e88d3"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "2122e4e1-8c7f-5a15-92d9-d0eeef281231",
+            "href": "/v1/management/lineages/2122e4e1-8c7f-5a15-92d9-d0eeef281231"
+          },
+          {
+            "kind": "revision",
+            "id": "35a89c28-73e6-580c-91d4-288929b68641",
+            "href": "/v1/management/revisions/35a89c28-73e6-580c-91d4-288929b68641"
+          },
+          {
+            "kind": "revision",
+            "id": "3b21ea0f-a1a5-59b3-ac1d-d4d79f0e88d3",
+            "href": "/v1/management/revisions/3b21ea0f-a1a5-59b3-ac1d-d4d79f0e88d3"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "服务端口"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "2231bc13-ba8b-52da-a77b-e8950e81cfa9",
+        "lineage_id": "25c5113c-1edc-590a-b4bc-dd907016eac3",
+        "start_char": 55,
+        "end_char": 98,
+        "text": "## 服务端口\n\n服务默认监听 8080 端口，负载均衡器的健康检查也指向该端口。\n\n",
+        "content_hash": "a2aa739859300d8de23ee19a76bd48fcec350113f8a5adc06b412d86afbc19e7",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "716adc1d-db4c-5d7e-a9a7-f2cf7bc967f9",
+          "982f8465-b60d-505a-ad03-092a4308d9c5"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "25c5113c-1edc-590a-b4bc-dd907016eac3",
+            "href": "/v1/management/lineages/25c5113c-1edc-590a-b4bc-dd907016eac3"
+          },
+          {
+            "kind": "revision",
+            "id": "716adc1d-db4c-5d7e-a9a7-f2cf7bc967f9",
+            "href": "/v1/management/revisions/716adc1d-db4c-5d7e-a9a7-f2cf7bc967f9"
+          },
+          {
+            "kind": "revision",
+            "id": "982f8465-b60d-505a-ad03-092a4308d9c5",
+            "href": "/v1/management/revisions/982f8465-b60d-505a-ad03-092a4308d9c5"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "服务端口"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "25c5113c-1edc-590a-b4bc-dd907016eac3",
+        "lineage_id": "25c5113c-1edc-590a-b4bc-dd907016eac3",
+        "start_char": 55,
+        "end_char": 98,
+        "text": "## 服务端口\n\n服务默认监听 8000 端口，负载均衡器的健康检查也指向该端口。\n\n",
+        "content_hash": "2a1da7d4e5378426c663a28163023e49f734de3be075e0ab8f31639cfd312fe6",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "527d02e6-d410-5cb2-8558-fa3a0f0927a3",
+          "716adc1d-db4c-5d7e-a9a7-f2cf7bc967f9"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "25c5113c-1edc-590a-b4bc-dd907016eac3",
+            "href": "/v1/management/lineages/25c5113c-1edc-590a-b4bc-dd907016eac3"
+          },
+          {
+            "kind": "revision",
+            "id": "527d02e6-d410-5cb2-8558-fa3a0f0927a3",
+            "href": "/v1/management/revisions/527d02e6-d410-5cb2-8558-fa3a0f0927a3"
+          },
+          {
+            "kind": "revision",
+            "id": "716adc1d-db4c-5d7e-a9a7-f2cf7bc967f9",
+            "href": "/v1/management/revisions/716adc1d-db4c-5d7e-a9a7-f2cf7bc967f9"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "监控告警"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+        "lineage_id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+        "start_char": 331,
+        "end_char": 369,
+        "text": "## 监控告警\n\n接口错误率超过 5% 并持续 5 分钟时，触发电话告警。\n",
+        "content_hash": "faf67b04f192b4f139beb857ea045b6d358363ec4ffdf73f84ecd0aec31519ed",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "d6114ce5-f284-595a-b6e5-cf4bac9b616c"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+            "href": "/v1/management/lineages/4a12bd94-d189-5e1b-9c21-d0aa89439e79"
+          },
+          {
+            "kind": "revision",
+            "id": "d6114ce5-f284-595a-b6e5-cf4bac9b616c",
+            "href": "/v1/management/revisions/d6114ce5-f284-595a-b6e5-cf4bac9b616c"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备",
+        "健康检查"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "4b1b2980-3ed3-5276-8266-ad73f333ddd7",
+        "lineage_id": "4b1b2980-3ed3-5276-8266-ad73f333ddd7",
+        "start_char": 161,
+        "end_char": 206,
+        "text": "### 健康检查\n\n部署完成后访问 /healthz，返回 200 即表示进程已就绪。\n\n",
+        "content_hash": "4c1a9d79a09e10664837eb7bf941b7f057d8d2a86d94abd740df8beed8de9c93",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "1f9604cd-0239-57fe-8d03-b9a5e624a273",
+          "dfecf574-a8f8-59cd-a8e9-e50f6f30db9c"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "4b1b2980-3ed3-5276-8266-ad73f333ddd7",
+            "href": "/v1/management/lineages/4b1b2980-3ed3-5276-8266-ad73f333ddd7"
+          },
+          {
+            "kind": "revision",
+            "id": "1f9604cd-0239-57fe-8d03-b9a5e624a273",
+            "href": "/v1/management/revisions/1f9604cd-0239-57fe-8d03-b9a5e624a273"
+          },
+          {
+            "kind": "revision",
+            "id": "dfecf574-a8f8-59cd-a8e9-e50f6f30db9c",
+            "href": "/v1/management/revisions/dfecf574-a8f8-59cd-a8e9-e50f6f30db9c"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "ingestedAt": "2026-10-19T16:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unit_id": "4b5ddcbc-18fc-57aa-90f3-ec5904405612",
+        "lineage_id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+        "start_char": 114,
+        "end_char": 123,
+        "text": "## 环境准备\n\n",
+        "content_hash": "38b87dc030f03061e54b6070575369ba10ffe3bf6dff513b60c6d9a16d04f539",
+        "document_checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "revision_ids": [
+          "1397c969-7be0-5418-841a-81748560c7f5",
+          "bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+            "href": "/v1/management/documents/f3e4fc81-945f-5349-a248-feda43839c62"
+          },
+          {
+            "kind": "lineage",
+            "id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+            "href": "/v1/management/lineages/bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7"
+          },
+          {
+            "kind": "revision",
+            "id": "1397c969-7be0-5418-841a-81748560c7f5",
+            "href": "/v1/management/revisions/1397c969-7be0-5418-841a-81748560c7f5"
+          },
+          {
+            "kind": "revision",
+            "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
+            "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "ingestedAt": "2026-10-19T16:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "上线验证"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unit_id": "4d7a7fb3-3230-532d-89d2-e2e3bccaa651",
+        "lineage_id": "813bbebd-be91-50c5-ad40-7d8ece530e33",
+        "start_char": 288,
+        "end_char": 297,
+        "text": "## 上线验证\n\n",
+        "content_hash": "3ffff57d9579ba93e4424a5f34419bfa11fd48a89af3ed1b7f4201c514647cb1",
+        "document_checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "revision_ids": [
+          "f6d2fa20-200d-5b77-bfe8-52e17a5308c6",
+          "bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+            "href": "/v1/management/documents/f3e4fc81-945f-5349-a248-feda43839c62"
+          },
+          {
+            "kind": "lineage",
+            "id": "813bbebd-be91-50c5-ad40-7d8ece530e33",
+            "href": "/v1/management/lineages/813bbebd-be91-50c5-ad40-7d8ece530e33"
+          },
+          {
+            "kind": "revision",
+            "id": "f6d2fa20-200d-5b77-bfe8-52e17a5308c6",
+            "href": "/v1/management/revisions/f6d2fa20-200d-5b77-bfe8-52e17a5308c6"
+          },
+          {
+            "kind": "revision",
+            "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
+            "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "5e75dd88-49c2-584a-8dd5-3bf1834ea6ad",
+        "lineage_id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+        "start_char": 98,
+        "end_char": 107,
+        "text": "## 环境准备\n\n",
+        "content_hash": "38b87dc030f03061e54b6070575369ba10ffe3bf6dff513b60c6d9a16d04f539",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "1397c969-7be0-5418-841a-81748560c7f5",
+          "a2bd5663-3581-5255-bc61-1145f40b1b5b"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+            "href": "/v1/management/lineages/bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7"
+          },
+          {
+            "kind": "revision",
+            "id": "1397c969-7be0-5418-841a-81748560c7f5",
+            "href": "/v1/management/revisions/1397c969-7be0-5418-841a-81748560c7f5"
+          },
+          {
+            "kind": "revision",
+            "id": "a2bd5663-3581-5255-bc61-1145f40b1b5b",
+            "href": "/v1/management/revisions/a2bd5663-3581-5255-bc61-1145f40b1b5b"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备",
+        "依赖安装"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+        "lineage_id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+        "start_char": 107,
+        "end_char": 161,
+        "text": "### 依赖安装\n\n使用 Python 3.11，执行 `uv sync --locked` 安装依赖。\n\n",
+        "content_hash": "fde8733e3710d4271a3f9b27fb46822d45f315323c15307ab206b394d5ef131c",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "b2e5f282-485e-5477-a572-537aa3d94f06"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+            "href": "/v1/management/lineages/618988fd-a673-58a7-97a0-aedbb1128d04"
+          },
+          {
+            "kind": "revision",
+            "id": "b2e5f282-485e-5477-a572-537aa3d94f06",
+            "href": "/v1/management/revisions/b2e5f282-485e-5477-a572-537aa3d94f06"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
         "id": "f3e4fc81-945f-5349-a248-feda43839c62",
         "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
         "sourceTitle": "deployment-guide.md",
@@ -120,6 +734,302 @@
             "kind": "revision",
             "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
             "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "ingestedAt": "2026-10-19T16:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "发布流程"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unit_id": "6fbbab28-3f19-5b7c-b90d-17b9d63ad49b",
+        "lineage_id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+        "start_char": 177,
+        "end_char": 238,
+        "text": "## 发布流程\n\n1. 合并到 main 分支后，CI 自动构建镜像。\n2. 在发布平台选择镜像版本，发布到生产集群。\n\n",
+        "content_hash": "410a6dc257b41d2a5b8a6318804ece0bd7ed10ef59d61870d599872555803055",
+        "document_checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "revision_ids": [
+          "2ebff73d-c9eb-575c-a329-a5ed18c869c4",
+          "bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+            "href": "/v1/management/documents/f3e4fc81-945f-5349-a248-feda43839c62"
+          },
+          {
+            "kind": "lineage",
+            "id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+            "href": "/v1/management/lineages/991b6abf-cc56-50db-a5ea-2255e2080d1c"
+          },
+          {
+            "kind": "revision",
+            "id": "2ebff73d-c9eb-575c-a329-a5ed18c869c4",
+            "href": "/v1/management/revisions/2ebff73d-c9eb-575c-a329-a5ed18c869c4"
+          },
+          {
+            "kind": "revision",
+            "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
+            "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "上线验证"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "813bbebd-be91-50c5-ad40-7d8ece530e33",
+        "lineage_id": "813bbebd-be91-50c5-ad40-7d8ece530e33",
+        "start_char": 272,
+        "end_char": 281,
+        "text": "## 上线验证\n\n",
+        "content_hash": "3ffff57d9579ba93e4424a5f34419bfa11fd48a89af3ed1b7f4201c514647cb1",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "f6d2fa20-200d-5b77-bfe8-52e17a5308c6"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "813bbebd-be91-50c5-ad40-7d8ece530e33",
+            "href": "/v1/management/lineages/813bbebd-be91-50c5-ad40-7d8ece530e33"
+          },
+          {
+            "kind": "revision",
+            "id": "f6d2fa20-200d-5b77-bfe8-52e17a5308c6",
+            "href": "/v1/management/revisions/f6d2fa20-200d-5b77-bfe8-52e17a5308c6"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "ingestedAt": "2026-10-19T16:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "灰度发布"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unit_id": "81cea092-e2cb-55b3-9838-0bff8e41e0ba",
+        "lineage_id": "1d61b47d-40cf-5cfe-ac89-554c1f23e64d",
+        "start_char": 238,
+        "end_char": 288,
+        "text": "## 灰度发布\n\n先发布 5% 的实例并观察 30 分钟，错误率没有上升再逐步放量到 100%。\n\n",
+        "content_hash": "d7222e32ed4039893cfcf7568608c912589c0d0906e2ea5b497413c0364c5351",
+        "document_checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "revision_ids": [
+          "22b22341-feb9-59b1-a864-f2e1b17aaff7",
+          "bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+            "href": "/v1/management/documents/f3e4fc81-945f-5349-a248-feda43839c62"
+          },
+          {
+            "kind": "lineage",
+            "id": "1d61b47d-40cf-5cfe-ac89-554c1f23e64d",
+            "href": "/v1/management/lineages/1d61b47d-40cf-5cfe-ac89-554c1f23e64d"
+          },
+          {
+            "kind": "revision",
+            "id": "22b22341-feb9-59b1-a864-f2e1b17aaff7",
+            "href": "/v1/management/revisions/22b22341-feb9-59b1-a864-f2e1b17aaff7"
+          },
+          {
+            "kind": "revision",
+            "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
+            "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+        "sourceId": "a65ad6cd-70c5-5630-8602-d7e073f7f603",
+        "sourceTitle": "oncall-faq.md",
+        "locator": "oncall-faq.md",
+        "contentType": "markdown",
+        "checksum": "6aa53e49fedb3029de8ac2ae5bdfaceee0dd450db913d2cb5eaff54d72a187e3",
+        "ingestedAt": "2026-10-05T10:30:00+08:00"
+      },
+      "sectionPath": [
+        "值班 FAQ"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "a65ad6cd-70c5-5630-8602-d7e073f7f603",
+        "document_id": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+        "unit_id": "84f85c0f-e028-5f18-8252-eb0c800f2d0e",
+        "lineage_id": "84f85c0f-e028-5f18-8252-eb0c800f2d0e",
+        "start_char": 0,
+        "end_char": 10,
+        "text": "# 值班 FAQ\n\n",
+        "content_hash": "f328d764e5870b73a4e963a355a075057ea420038248b36670ff32cc72d0d72b",
+        "document_checksum": "6aa53e49fedb3029de8ac2ae5bdfaceee0dd450db913d2cb5eaff54d72a187e3",
+        "revision_ids": [
+          "fef241b0-efe0-517b-a5d9-98a709cabbf5"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+            "href": "/v1/management/documents/f61d2593-5fee-589b-8274-f76a94b9ca2c"
+          },
+          {
+            "kind": "lineage",
+            "id": "84f85c0f-e028-5f18-8252-eb0c800f2d0e",
+            "href": "/v1/management/lineages/84f85c0f-e028-5f18-8252-eb0c800f2d0e"
+          },
+          {
+            "kind": "revision",
+            "id": "fef241b0-efe0-517b-a5d9-98a709cabbf5",
+            "href": "/v1/management/revisions/fef241b0-efe0-517b-a5d9-98a709cabbf5"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "发布流程"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+        "lineage_id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+        "start_char": 206,
+        "end_char": 267,
+        "text": "## 发布流程\n\n1. 合并到 main 分支后，CI 自动构建镜像。\n2. 在发布平台选择镜像版本，发布到生产集群。\n\n",
+        "content_hash": "410a6dc257b41d2a5b8a6318804ece0bd7ed10ef59d61870d599872555803055",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "2ebff73d-c9eb-575c-a329-a5ed18c869c4"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+            "href": "/v1/management/lineages/991b6abf-cc56-50db-a5ea-2255e2080d1c"
+          },
+          {
+            "kind": "revision",
+            "id": "2ebff73d-c9eb-575c-a329-a5ed18c869c4",
+            "href": "/v1/management/revisions/2ebff73d-c9eb-575c-a329-a5ed18c869c4"
           }
         ]
       }
@@ -193,6 +1103,562 @@
         "capturedAt": "2026-10-20T11:00:00+08:00"
       },
       "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "上线验证",
+        "健康检查"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "a3570614-e582-56e7-8fd7-4e19538edb1f",
+        "lineage_id": "4b1b2980-3ed3-5276-8266-ad73f333ddd7",
+        "start_char": 281,
+        "end_char": 326,
+        "text": "### 健康检查\n\n部署完成后访问 /healthz，返回 200 即表示进程已就绪。\n\n",
+        "content_hash": "4c1a9d79a09e10664837eb7bf941b7f057d8d2a86d94abd740df8beed8de9c93",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "dfecf574-a8f8-59cd-a8e9-e50f6f30db9c",
+          "3b1ac74c-23c8-5977-832a-8da549b4c346",
+          "4aaa6a17-56f1-53f0-bcff-06cc9683ad17"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "4b1b2980-3ed3-5276-8266-ad73f333ddd7",
+            "href": "/v1/management/lineages/4b1b2980-3ed3-5276-8266-ad73f333ddd7"
+          },
+          {
+            "kind": "revision",
+            "id": "dfecf574-a8f8-59cd-a8e9-e50f6f30db9c",
+            "href": "/v1/management/revisions/dfecf574-a8f8-59cd-a8e9-e50f6f30db9c"
+          },
+          {
+            "kind": "revision",
+            "id": "3b1ac74c-23c8-5977-832a-8da549b4c346",
+            "href": "/v1/management/revisions/3b1ac74c-23c8-5977-832a-8da549b4c346"
+          },
+          {
+            "kind": "revision",
+            "id": "4aaa6a17-56f1-53f0-bcff-06cc9683ad17",
+            "href": "/v1/management/revisions/4aaa6a17-56f1-53f0-bcff-06cc9683ad17"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "a917f265-e210-59c2-92f8-0417e44588e6",
+        "lineage_id": "a917f265-e210-59c2-92f8-0417e44588e6",
+        "start_char": 0,
+        "end_char": 55,
+        "text": "# 服务部署手册\n\n本手册说明 order-service 的部署、验证与回滚流程，适用于预发和生产环境。\n\n",
+        "content_hash": "bc2b26981b7ec95a2da8cdef5170115737d9b5f66d8de94286307ddc18ca84df",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "e905b6d3-06d1-5755-888b-1861fad1c42b"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "a917f265-e210-59c2-92f8-0417e44588e6",
+            "href": "/v1/management/lineages/a917f265-e210-59c2-92f8-0417e44588e6"
+          },
+          {
+            "kind": "revision",
+            "id": "e905b6d3-06d1-5755-888b-1861fad1c42b",
+            "href": "/v1/management/revisions/e905b6d3-06d1-5755-888b-1861fad1c42b"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "ingestedAt": "2026-10-19T16:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备",
+        "依赖安装"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unit_id": "ac190cd4-f1a1-5850-b0a6-325c888fa8f0",
+        "lineage_id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+        "start_char": 123,
+        "end_char": 177,
+        "text": "### 依赖安装\n\n使用 Python 3.11，执行 `uv sync --locked` 安装依赖。\n\n",
+        "content_hash": "fde8733e3710d4271a3f9b27fb46822d45f315323c15307ab206b394d5ef131c",
+        "document_checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "revision_ids": [
+          "b2e5f282-485e-5477-a572-537aa3d94f06",
+          "bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+            "href": "/v1/management/documents/f3e4fc81-945f-5349-a248-feda43839c62"
+          },
+          {
+            "kind": "lineage",
+            "id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+            "href": "/v1/management/lineages/618988fd-a673-58a7-97a0-aedbb1128d04"
+          },
+          {
+            "kind": "revision",
+            "id": "b2e5f282-485e-5477-a572-537aa3d94f06",
+            "href": "/v1/management/revisions/b2e5f282-485e-5477-a572-537aa3d94f06"
+          },
+          {
+            "kind": "revision",
+            "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
+            "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "ingestedAt": "2026-10-05T10:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+        "unit_id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+        "lineage_id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+        "start_char": 98,
+        "end_char": 107,
+        "text": "## 环境准备\n\n",
+        "content_hash": "38b87dc030f03061e54b6070575369ba10ffe3bf6dff513b60c6d9a16d04f539",
+        "document_checksum": "d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c",
+        "revision_ids": [
+          "1397c969-7be0-5418-841a-81748560c7f5"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "8818a2d9-e8a6-56ee-bbb4-7546587d3f7f",
+            "href": "/v1/management/documents/8818a2d9-e8a6-56ee-bbb4-7546587d3f7f"
+          },
+          {
+            "kind": "lineage",
+            "id": "bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7",
+            "href": "/v1/management/lineages/bd7219b7-b2e7-5e1c-a9a3-ed4f60c914e7"
+          },
+          {
+            "kind": "revision",
+            "id": "1397c969-7be0-5418-841a-81748560c7f5",
+            "href": "/v1/management/revisions/1397c969-7be0-5418-841a-81748560c7f5"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "监控告警"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "bd93d748-f1a6-5580-a923-977ac706e6d3",
+        "lineage_id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+        "start_char": 326,
+        "end_char": 364,
+        "text": "## 监控告警\n\n接口错误率超过 5% 并持续 5 分钟时，触发电话告警。\n",
+        "content_hash": "faf67b04f192b4f139beb857ea045b6d358363ec4ffdf73f84ecd0aec31519ed",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "729799be-ee7e-5631-aa4e-7e4be6534771",
+          "ebe7634f-0828-5d18-95ae-06142f723b2d"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+            "href": "/v1/management/lineages/4a12bd94-d189-5e1b-9c21-d0aa89439e79"
+          },
+          {
+            "kind": "revision",
+            "id": "729799be-ee7e-5631-aa4e-7e4be6534771",
+            "href": "/v1/management/revisions/729799be-ee7e-5631-aa4e-7e4be6534771"
+          },
+          {
+            "kind": "revision",
+            "id": "ebe7634f-0828-5d18-95ae-06142f723b2d",
+            "href": "/v1/management/revisions/ebe7634f-0828-5d18-95ae-06142f723b2d"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "环境准备",
+        "依赖安装"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "c5e2fb31-7c91-539b-a8f3-9b0bbd3546d7",
+        "lineage_id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+        "start_char": 107,
+        "end_char": 161,
+        "text": "### 依赖安装\n\n使用 Python 3.11，执行 `uv sync --locked` 安装依赖。\n\n",
+        "content_hash": "fde8733e3710d4271a3f9b27fb46822d45f315323c15307ab206b394d5ef131c",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "b2e5f282-485e-5477-a572-537aa3d94f06",
+          "a2bd5663-3581-5255-bc61-1145f40b1b5b"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "618988fd-a673-58a7-97a0-aedbb1128d04",
+            "href": "/v1/management/lineages/618988fd-a673-58a7-97a0-aedbb1128d04"
+          },
+          {
+            "kind": "revision",
+            "id": "b2e5f282-485e-5477-a572-537aa3d94f06",
+            "href": "/v1/management/revisions/b2e5f282-485e-5477-a572-537aa3d94f06"
+          },
+          {
+            "kind": "revision",
+            "id": "a2bd5663-3581-5255-bc61-1145f40b1b5b",
+            "href": "/v1/management/revisions/a2bd5663-3581-5255-bc61-1145f40b1b5b"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "发布流程"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "ca35bec1-ce0d-5528-9813-e0ca616df32d",
+        "lineage_id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+        "start_char": 161,
+        "end_char": 222,
+        "text": "## 发布流程\n\n1. 合并到 main 分支后，CI 自动构建镜像。\n2. 在发布平台选择镜像版本，发布到生产集群。\n\n",
+        "content_hash": "410a6dc257b41d2a5b8a6318804ece0bd7ed10ef59d61870d599872555803055",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "2ebff73d-c9eb-575c-a329-a5ed18c869c4",
+          "a2bd5663-3581-5255-bc61-1145f40b1b5b"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "991b6abf-cc56-50db-a5ea-2255e2080d1c",
+            "href": "/v1/management/lineages/991b6abf-cc56-50db-a5ea-2255e2080d1c"
+          },
+          {
+            "kind": "revision",
+            "id": "2ebff73d-c9eb-575c-a329-a5ed18c869c4",
+            "href": "/v1/management/revisions/2ebff73d-c9eb-575c-a329-a5ed18c869c4"
+          },
+          {
+            "kind": "revision",
+            "id": "a2bd5663-3581-5255-bc61-1145f40b1b5b",
+            "href": "/v1/management/revisions/a2bd5663-3581-5255-bc61-1145f40b1b5b"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "ingestedAt": "2026-10-12T14:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册"
+      ],
+      "unitStatus": "superseded",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+        "unit_id": "d779ce97-8932-5cb9-89be-406b99ba81fc",
+        "lineage_id": "a917f265-e210-59c2-92f8-0417e44588e6",
+        "start_char": 0,
+        "end_char": 55,
+        "text": "# 服务部署手册\n\n本手册说明 order-service 的部署、验证与回滚流程，适用于预发和生产环境。\n\n",
+        "content_hash": "bc2b26981b7ec95a2da8cdef5170115737d9b5f66d8de94286307ddc18ca84df",
+        "document_checksum": "a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07",
+        "revision_ids": [
+          "e905b6d3-06d1-5755-888b-1861fad1c42b",
+          "a2bd5663-3581-5255-bc61-1145f40b1b5b"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "32d3304c-bb43-5ee6-9e7b-636646f4331d",
+            "href": "/v1/management/documents/32d3304c-bb43-5ee6-9e7b-636646f4331d"
+          },
+          {
+            "kind": "lineage",
+            "id": "a917f265-e210-59c2-92f8-0417e44588e6",
+            "href": "/v1/management/lineages/a917f265-e210-59c2-92f8-0417e44588e6"
+          },
+          {
+            "kind": "revision",
+            "id": "e905b6d3-06d1-5755-888b-1861fad1c42b",
+            "href": "/v1/management/revisions/e905b6d3-06d1-5755-888b-1861fad1c42b"
+          },
+          {
+            "kind": "revision",
+            "id": "a2bd5663-3581-5255-bc61-1145f40b1b5b",
+            "href": "/v1/management/revisions/a2bd5663-3581-5255-bc61-1145f40b1b5b"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "sourceTitle": "deployment-guide.md",
+        "locator": "deployment-guide.md",
+        "contentType": "markdown",
+        "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "ingestedAt": "2026-10-19T16:00:00+08:00"
+      },
+      "sectionPath": [
+        "服务部署手册",
+        "监控告警"
+      ],
+      "unitStatus": "active",
+      "evidence": {
+        "source_id": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+        "document_id": "f3e4fc81-945f-5349-a248-feda43839c62",
+        "unit_id": "e2a9e9a7-ae4d-5907-a65b-2f1bfbce0df1",
+        "lineage_id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+        "start_char": 342,
+        "end_char": 392,
+        "text": "## 监控告警\n\n接口错误率超过 2% 并持续 3 分钟时，触发电话告警；阈值已由 SRE 复核。\n",
+        "content_hash": "a2780963fbdf80e27cfffdad77368a7282911c04cbc98364bb6e857ae5cb0dd2",
+        "document_checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+        "revision_ids": [
+          "ebe7634f-0828-5d18-95ae-06142f723b2d"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f3e4fc81-945f-5349-a248-feda43839c62",
+            "href": "/v1/management/documents/f3e4fc81-945f-5349-a248-feda43839c62"
+          },
+          {
+            "kind": "lineage",
+            "id": "4a12bd94-d189-5e1b-9c21-d0aa89439e79",
+            "href": "/v1/management/lineages/4a12bd94-d189-5e1b-9c21-d0aa89439e79"
+          },
+          {
+            "kind": "revision",
+            "id": "ebe7634f-0828-5d18-95ae-06142f723b2d",
+            "href": "/v1/management/revisions/ebe7634f-0828-5d18-95ae-06142f723b2d"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
         "id": "f3e4fc81-945f-5349-a248-feda43839c62",
         "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
         "sourceTitle": "deployment-guide.md",
@@ -239,6 +1705,69 @@
             "kind": "revision",
             "id": "bcc9aa61-ba14-541a-a1bf-47f6e635eb97",
             "href": "/v1/management/revisions/bcc9aa61-ba14-541a-a1bf-47f6e635eb97"
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "document": {
+        "id": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+        "sourceId": "a65ad6cd-70c5-5630-8602-d7e073f7f603",
+        "sourceTitle": "oncall-faq.md",
+        "locator": "oncall-faq.md",
+        "contentType": "markdown",
+        "checksum": "6aa53e49fedb3029de8ac2ae5bdfaceee0dd450db913d2cb5eaff54d72a187e3",
+        "ingestedAt": "2026-10-05T10:30:00+08:00"
+      },
+      "sectionPath": [
+        "值班 FAQ",
+        "服务端口是多少？"
+      ],
+      "unitStatus": "stale",
+      "evidence": {
+        "source_id": "a65ad6cd-70c5-5630-8602-d7e073f7f603",
+        "document_id": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+        "unit_id": "f4ca0c2c-0e75-523b-b56a-9d3b388e693e",
+        "lineage_id": "f4ca0c2c-0e75-523b-b56a-9d3b388e693e",
+        "start_char": 10,
+        "end_char": 77,
+        "text": "## 服务端口是多少？\n\norder-service 监听 8000 端口，排查连通性时先 curl 该端口的 /healthz。\n\n",
+        "content_hash": "3cb930b053dda6a710b282b4e1da056af340eafa831cc26b2c28d2a9cba24026",
+        "document_checksum": "6aa53e49fedb3029de8ac2ae5bdfaceee0dd450db913d2cb5eaff54d72a187e3",
+        "revision_ids": [
+          "51044b08-7054-56ac-8a8a-fa5e359dee6e",
+          "c8ac89c9-7b8f-5ad1-b05a-71adb5abf048"
+        ],
+        "links": [
+          {
+            "kind": "document",
+            "id": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+            "href": "/v1/management/documents/f61d2593-5fee-589b-8274-f76a94b9ca2c"
+          },
+          {
+            "kind": "lineage",
+            "id": "f4ca0c2c-0e75-523b-b56a-9d3b388e693e",
+            "href": "/v1/management/lineages/f4ca0c2c-0e75-523b-b56a-9d3b388e693e"
+          },
+          {
+            "kind": "revision",
+            "id": "51044b08-7054-56ac-8a8a-fa5e359dee6e",
+            "href": "/v1/management/revisions/51044b08-7054-56ac-8a8a-fa5e359dee6e"
+          },
+          {
+            "kind": "revision",
+            "id": "c8ac89c9-7b8f-5ad1-b05a-71adb5abf048",
+            "href": "/v1/management/revisions/c8ac89c9-7b8f-5ad1-b05a-71adb5abf048"
           }
         ]
       }

@@ -62,7 +62,7 @@ describe("D7 完整证据", () => {
     const transport = vi.fn<typeof fetch>().mockResolvedValueOnce(json({}, 409)).mockResolvedValueOnce(json(packet())); vi.stubGlobal("fetch", transport);
     await render(); await settled(); expect(container.querySelector("[role=alert]")?.textContent).toContain("版本引用不匹配"); expect(container.querySelector("pre")).toBeNull();
     await act(async () => { [...container.querySelectorAll<HTMLButtonElement>("button")].find(b => b.textContent === "重试读取")!.click(); }); await settled();
-    expect(container.querySelector("pre")?.textContent).toBe(sample.evidence.text); expect(transport).toHaveBeenCalledTimes(2);
+    expect(container.querySelector("pre")?.textContent).toBe(sample.evidence.text); expect(transport.mock.calls.filter(([url]) => String(url).startsWith("/v1/workbench/evidence/"))).toHaveLength(2);
   });
   it("切换到样例后晚到本机响应不能覆盖", async () => {
     let finish!: (value: Response) => void;

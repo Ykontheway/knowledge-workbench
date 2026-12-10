@@ -1,3 +1,4 @@
+import { HistoryPanel } from "../history/HistoryPanel";
 import { useEffect, useState } from "react";
 import { ArrowLeft, FileText, RefreshCw } from "lucide-react";
 import { libraryHash } from "../library/route";
@@ -31,6 +32,8 @@ function DocumentReader({ reference, preview }: { reference: DocumentReference; 
     {loading && <p role="status" className="rounded-2xl border border-stone-200 bg-white p-8 text-sm">正在读取文档…</p>}
     {state.error && <div role="alert" className="space-y-4 rounded-2xl bg-amber-50 p-6 text-sm"><strong>文档读取失败</strong><p>{state.error}</p><button className={button} onClick={() => setReload(v => v + 1)}>重试读取</button></div>}
     {data && <>
+      <HistoryPanel reference={reference} resource="versions" preview={preview} />
+      <HistoryPanel reference={reference} resource="units" preview={preview} />
       <section aria-label="文档元数据" className="space-y-5 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8"><h3 className="break-words text-xl font-semibold text-primary">{data.document.sourceTitle}</h3><dl className="grid gap-5 sm:grid-cols-2"><Field label="文档 ID" value={data.document.id} /><Field label="文档 checksum · SHA-256" value={data.document.checksum} /><Field label="文档格式" value={data.document.contentType} /><Field label="导入时间" value={time(data.document.ingestedAt)} /><Field label="知识单元数量" value={String(data.document.unitCount)} /><Field label="文档位置" value={data.document.locator} /></dl></section>
       <section aria-label="文档完整内容" className="space-y-4 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8"><h3 className="text-xl font-semibold text-primary">完整内容</h3>{data.content.status === "ready" ? <><p className="text-xs text-stone-500">{data.content.charCount} 字符 · 全文 checksum 已核对 · 按原文文本展示</p><pre className="whitespace-pre-wrap break-words rounded-xl bg-stone-50 p-5 font-sans text-sm leading-8 text-stone-700">{data.content.text}</pre></> : <div role="status" className="rounded-xl bg-amber-50 p-5 text-sm leading-7 text-amber-900">已保存段落无法还原与 checksum 一致的完整文档，全文暂不可用。元数据仍可核对，可从检索打开已有段落证据。</div>}</section>
       <section aria-label="文档来源" className="space-y-5 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8"><h3 className="text-xl font-semibold text-primary">来源</h3><dl className="grid gap-5 sm:grid-cols-2"><Field label="来源名称" value={data.source.title} /><Field label="来源 ID" value={data.source.id} /><Field label="来源类型" value={data.source.kind} /><Field label="来源位置" value={data.source.uri} /><Field label="保存的文档版本" value={String(data.source.versionCount)} /></dl><a className={button} href={libraryHash({ mode: reference.mode, resource: "documents", sourceId: data.source.id })}>查看此来源的文档列表</a></section>

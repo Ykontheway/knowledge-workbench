@@ -1,4 +1,4 @@
-"""由隔离 0.1.0 demo 库生成 D6 所有命中的完整 D7 证据，不编造 revision ID。"""
+"""由隔离 0.1.0 demo 库生成所有当前和历史单元的完整证据，不编造 revision ID。"""
 import gc
 import hashlib
 import json
@@ -22,7 +22,8 @@ snapshot = json.loads(snapshot_bytes)
 queries = json.loads((root / "web/src/search/sample.generated.json").read_text())
 if queries["snapshotSha256"] != hashlib.sha256(snapshot_bytes).hexdigest():
     raise RuntimeError("sample_snapshot_drift")
-hits = {hit["unitId"]: hit for packet in queries["packets"] for hit in packet["hits"]}
+hits = {unit["id"]: {"documentId": doc["id"], "checksum": doc["checksum"], "sourceId": source["id"]}
+        for source in snapshot["sources"] for doc in source["documents"] for unit in doc["units"]}
 with tempfile.TemporaryDirectory(prefix="knowledge-d7-sample-") as temporary:
     built = build_demo(Path(temporary) / "demo")
     if export_demo(built.workspace).model_dump(mode="json") != snapshot:
