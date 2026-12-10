@@ -54,7 +54,7 @@ python scripts/generate-history-sample.py --check
 python scripts/generate-evidence-sample.py --check
 ```
 
-D9 本地开发完成；正式 GitHub Pages 当前仍为 D8。临时 D9 样例预览将在本轮部署验收后回填。
+D9 本地开发完成；正式 GitHub Pages 当前仍为 D8。[打开 D9 临时历史版本样例](https://2be3a4a731ed.aime-app.bytedance.net/#library?mode=sample&tab=documents)。从文档列表进入详情，选择历史版本或打开段落证据。4 份文档和 29 个段落证据已逐一通过云端浏览器核对，17 个线上静态文件与构建一致。实际版本选择、hash 刷新及本机深链接阻断通过；视觉无明显问题，自动网络检查重试后仍未捕获请求。
 
 ## 安装前端依赖
 
