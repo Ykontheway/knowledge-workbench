@@ -186,7 +186,52 @@
     "Windows_D10": "pending_push"
   },
   "previewDeployment": {
-    "status": "pending"
+    "status": "deployed_and_checked",
+    "url": "https://228e270602ab.aime-app.bytedance.net",
+    "http": {
+      "files": 17,
+      "status": 200,
+      "byteIdentical": true,
+      "record": "verification/d10-preview-http.json"
+    },
+    "browser": {
+      "environment": "cloud",
+      "diffPackets": 10,
+      "pages": 10,
+      "allOriginalTextAndHashesMatch": true,
+      "countsKindsAndLinksMatch": true,
+      "apiRequests": 0,
+      "personalInputs": 0,
+      "knownChange": "8000→8080",
+      "reloadTimeOrigins": [
+        1796873856334.1,
+        1796873893651.7
+      ],
+      "record": "verification/d10-public-browser.json",
+      "isolationRecord": "verification/d10-public-isolation.json",
+      "oldEvidence": {
+        "passed": true,
+        "hash": "#evidence/2122e4e1-8c7f-5a15-92d9-d0eeef281231?mode=sample&document=8818a2d9-e8a6-56ee-bbb4-7546587d3f7f&checksum=d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c&library=knowledge-public-snapshot-v1",
+        "textMatches": true,
+        "apiRequests": 0
+      },
+      "liveDeepLink": {
+        "passed": true,
+        "notice": "差异入口不可用",
+        "hash": "#compare/32d3304c-bb43-5ee6-9e7b-636646f4331d?mode=live&old=8818a2d9-e8a6-56ee-bbb4-7546587d3f7f&oldChecksum=d731a7415bbc6ddf6b10d6b86855a428619e4e042c1291cd72a94a140ed1407c&newChecksum=a68bbb16961eb89c6a0bc00179606a23267a9ea1a813852170768887171e0d07&library=knowledge-public-snapshot-v1&offset=0",
+        "cards": 0,
+        "pre": 0,
+        "inputs": 0,
+        "apiRequests": 0
+      }
+    },
+    "visual": {
+      "obviousLayoutIssues": false,
+      "consoleErrors": 0,
+      "automaticNetworkCheck": "inconclusive",
+      "reason": "no_network_requests_observed",
+      "retried": true
+    }
   },
   "limitations": [
     "独立窄屏尚未验收",
@@ -196,6 +241,7 @@
   "cleanup": {
     "apiPort8150": "closed",
     "webPort5190": "closed",
-    "browserSession": "in_use"
-  }
+    "browserSession": "released"
+  },
+  "featureCommit": "90ae216"
 }

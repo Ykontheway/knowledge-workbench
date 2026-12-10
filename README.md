@@ -73,7 +73,7 @@ D9 本地开发完成；正式 GitHub Pages 当前仍为 D8。[打开 D9 临时�
 python scripts/generate-diff-sample.py --check
 ```
 
-D10 本地开发和验收完成。正式 GitHub Pages 仍为 D8，D9／D10 尚未推送；临时 D10 预览在本轮部署验收后回填。
+D10 本地开发和验收完成。[打开 D10 临时版本差异样例](https://228e270602ab.aime-app.bytedance.net/#library?mode=sample&tab=documents)。从文档列表进入 v2，在历史版本中选择 v1 比较，可定位服务端口 `8000→8080` 的修改并打开两侧证据。10 份差异组合已逐项通过云端浏览器核对，两侧原文、段落 hash、分类、数量与证据链接一致；17 个线上静态文件与构建一致。实际刷新保留比较引用，删除项旧证据跳转和本机比较深链接阻断通过。视觉无明显问题，自动网络检查重试后仍未捕获请求。正式 GitHub Pages 仍为 D8，D9／D10 尚未推送。
 
 ## 安装前端依赖
 
