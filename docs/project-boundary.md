@@ -36,5 +36,7 @@ D7 新增完整段落证据，复用原包 `ManagementService.evidence` 的历�
 
 当前不创建新的 PyPI 项目。若以后另行开发需要 Python 发行的新项目，必须使用独立包名、工作流和发布权限，不沿用 `knowledge-ykforward` 的发行配置。
 
+D11 新增上下文预览，直接复用 `KnowledgeLibrary.build_context`，固定 lexical / active 与字符预算。公开 16 组回放在隔离库中生成，个人查询只用于本机。D9—D11 已一起推送当前开发分支，正式 Pages 为 D11；三平台各 79 项 Python 测试和六份系统／打包运行时各 38 项检查通过。复制下载、任务交接与真实 AI 客户端接入按后续工单进行。
+
 
 D8 在独立工作台中补充完整文档详情，复用原包只读元数据，依据已保存知识单元还原全文并核对文档 checksum；不修改 Python 包或核心 schema。缺失内容时不从当前文件替代旧版本。本轮 D7／D8 已一起推送，三平台各 55 项 Python 测试、系统／打包运行时与正式 Pages 通过，远端结果见 D8 验收记录。

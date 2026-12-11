@@ -518,5 +518,15 @@
     "apiPort8149": "closed",
     "webPort5189": "closed",
     "browserSession": "released"
+  },
+  "downstreamVerification": {
+    "date": "2026-12-11",
+    "pushedWith": "D11",
+    "pagesVersion": "D11",
+    "runtimeRunId": 48730509566,
+    "pagesRunId": 48730509554,
+    "pythonPerPlatform": 79,
+    "runtimeChecksPerRecord": 38,
+    "standaloneCIExecuted": false
   }
 }

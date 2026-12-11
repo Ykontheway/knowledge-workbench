@@ -172,13 +172,343 @@
     "reproducible": true
   },
   "github": {
-    "status": "pending_push",
-    "branch": "aime/d1-workbench-entry"
+    "status": "pushed",
+    "branch": "aime/d1-workbench-entry",
+    "featureCommit": "096eaf1bbd7e45f27c3ef48f7c3fa6e33512cf5e",
+    "included": "D9、D10 及 D11 功能提交",
+    "runtimeCI": {
+      "id": 48730509566,
+      "conclusion": "success",
+      "url": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/48730509566"
+    },
+    "pages": {
+      "id": 48730509554,
+      "conclusion": "success",
+      "version": "D11",
+      "url": "https://ykontheway.github.io/knowledge-workbench/",
+      "workflowUrl": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/48730509554"
+    },
+    "remoteRuntimeSummaries": [
+      {
+        "platform": "linux",
+        "kind": "python",
+        "passed": true,
+        "version": "0.1.0-d11",
+        "checks": 38
+      },
+      {
+        "platform": "linux",
+        "kind": "frozen",
+        "passed": true,
+        "version": "0.1.0-d11",
+        "checks": 38
+      },
+      {
+        "platform": "darwin",
+        "kind": "python",
+        "passed": true,
+        "version": "0.1.0-d11",
+        "checks": 38
+      },
+      {
+        "platform": "darwin",
+        "kind": "frozen",
+        "passed": true,
+        "version": "0.1.0-d11",
+        "checks": 38
+      },
+      {
+        "platform": "win32",
+        "kind": "python",
+        "passed": true,
+        "version": "0.1.0-d11",
+        "checks": 38
+      },
+      {
+        "platform": "win32",
+        "kind": "frozen",
+        "passed": true,
+        "version": "0.1.0-d11",
+        "checks": 38
+      }
+    ],
+    "pythonPerPlatform": {
+      "linux": 79,
+      "darwin": 79,
+      "win32": 79
+    }
   },
   "limitations": [
     "独立窄屏、最低 OS 和桌面安装未验收",
     "token 预算不在 D11 范围",
     "D12 继续复制与下载",
     "AI 客户端接入未验收"
-  ]
+  ],
+  "browser": {
+    "live": {
+      "passed": true,
+      "environment": "cloud",
+      "url": "http://127.0.0.1:5191/#context?mode=live",
+      "checks": [
+        "完整上下文与实际服务一致",
+        "两份原文、Unicode 字符数和 checksum",
+        "固定版本证据跳转",
+        "零预算与无匹配分开提示"
+      ],
+      "usedChars": 1436,
+      "blocks": 2
+    },
+    "public": {
+      "passed": true,
+      "url": "https://ykontheway.github.io/knowledge-workbench/#context?mode=sample",
+      "environment": "cloud",
+      "packets": [
+        {
+          "parameters": {
+            "query": "健康检查",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 2,
+          "usedChars": 1353,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "健康检查",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 1,
+          "usedChars": 749,
+          "skipped": 1,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "健康检查",
+            "maxChars": 500,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 2,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "健康检查",
+            "maxChars": 0,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 2,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "回滚",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 2,
+          "usedChars": 1326,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "回滚",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 1,
+          "usedChars": 742,
+          "skipped": 1,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "回滚",
+            "maxChars": 500,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 2,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "回滚",
+            "maxChars": 0,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 2,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "order-service",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 1,
+          "usedChars": 742,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "order-service",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 1,
+          "usedChars": 742,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "order-service",
+            "maxChars": 500,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 1,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "order-service",
+            "maxChars": 0,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 1,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "无匹配演示ZXQ928",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "无匹配演示ZXQ928",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "无匹配演示ZXQ928",
+            "maxChars": 500,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 0,
+          "passed": true
+        },
+        {
+          "parameters": {
+            "query": "无匹配演示ZXQ928",
+            "maxChars": 0,
+            "maxUnits": 5
+          },
+          "blocks": 0,
+          "usedChars": 0,
+          "skipped": 0,
+          "passed": true
+        }
+      ],
+      "evidenceLink": {
+        "passed": true,
+        "hash": "#evidence/6d86bc0b-acd0-58e2-9340-709d6632b977?mode=sample&document=f3e4fc81-945f-5349-a248-feda43839c62&checksum=6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53&library=knowledge-public-snapshot-v1"
+      },
+      "liveBlocked": true,
+      "apiRequests": 0,
+      "personalInputs": 0
+    },
+    "reload": {
+      "passed": true,
+      "timeOrigins": [
+        1796971542651,
+        1796971678015
+      ],
+      "hash": "#context?mode=sample",
+      "resubmitMatches": true,
+      "apiRequests": 0
+    }
+  },
+  "publicHttp": {
+    "files": 17,
+    "allStatus200": true,
+    "byteIdentical": true,
+    "record": "verification/d11-pages-files.json",
+    "anonymousAndSubpath": {
+      "passed": true,
+      "url": "https://ykontheway.github.io/knowledge-workbench/",
+      "checks": [
+        "匿名 HTTP 访问",
+        "仓库子路径下的入口与资源",
+        "公开回放资源",
+        "hash 路由刷新"
+      ],
+      "files": [
+        {
+          "file": "index.html",
+          "status": 200
+        },
+        {
+          "file": "replay.json",
+          "status": 200
+        },
+        {
+          "file": "favicon.svg",
+          "status": 200
+        },
+        {
+          "file": "assets/index-CheL3G5Y.js",
+          "status": 200
+        },
+        {
+          "file": "assets/index-DQreGyja.css",
+          "status": 200
+        }
+      ],
+      "verifiedAt": "2026-12-11T06:45:21.411Z",
+      "scope": "HTTP 与资源检查；不替代浏览器渲染和交互验证"
+    }
+  },
+  "visual": {
+    "obviousIssues": false,
+    "consoleErrors": 0,
+    "automaticNetworkCheck": "inconclusive",
+    "reason": "no_network_requests_observed",
+    "retried": true
+  },
+  "cleanup": {
+    "browserSession": "released",
+    "apiPort8151": "closed",
+    "webPort5191": "closed"
+  }
 }

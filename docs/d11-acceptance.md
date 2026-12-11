@@ -25,6 +25,20 @@
 | 公开样例复现 | 16 份通过 |
 | 公开预览构建 | 110 项通过，17 个静态文件检查通过 |
 | Linux 新构建打包运行时 | 38 项通过，隔离系统 Python |
-| 远端推送与 Pages | 执行后回填 |
+| 三平台 CI | Linux、macOS、Windows 各 79 项 Python 测试通过，六份系统／打包运行时记录各 38 项通过 |
+| 正式 Pages | 16 组上下文回放逐项浏览器核对、证据跳转、本机入口阻断、实际刷新通过；17 个线上文件与构建一致 |
+| 视觉与网络 | 页面无明显重叠、溢出或遮挡，控制台为空；自动网络检查重试后仍为 inconclusive |
 
 独立窄屏、最低 OS、桌面安装、token 预算、复制下载及 AI 客户端接入未计入本轮通过项。机器记录见 [d11-verification.json](d11-verification.json)。
+
+## 推送与公开体验
+
+功能提交 `096eaf1bbd7e45f27c3ef48f7c3fa6e33512cf5e` 已推送 `aime/d1-workbench-entry`，包含本地未推送的 D9、D10 提交。没有合并 main、创建 PR 或发行 Python 包。
+
+[打开正式 D11 上下文预览](https://ykontheway.github.io/knowledge-workbench/#context?mode=sample)。选择“健康检查”和默认预算，点击“查看预置上下文”，可核对 2 条原文和固定证据；单条预算选入 1 条，500 或 0 字符预算显示跳过原因，“无匹配演示ZXQ928”显示成功无匹配。公开站点支持匿名访问，无需安装 Python。
+
+[三平台验证运行](https://github.com/Ykontheway/knowledge-workbench/actions/runs/48730509566)与 [Pages 发布运行](https://github.com/Ykontheway/knowledge-workbench/actions/runs/48730509554)均成功，均对应功能提交。已下载三平台实际记录，每份记录明确标识 D11、平台、系统或打包模式和 38 项检查；远端日志确认每个平台 79 项 Python 测试通过。
+
+云端浏览器检查了本机隔离库与正式 Pages。本机两份证据的 `context_text`、原文、Unicode 字符数与实际服务一致，使用 1436 字符；固定证据跳转与零预算／无匹配区分通过。公开站点 16 组回放的 DOM 原文、上下文、hash、数量和固定链接与生成样例逐项一致。实际刷新 timeOrigin 从 `1796971542651` 变为 `1796971678015`，hash 保留，重新提交样例仍与原文一致。公开本机入口被阻断，个人输入与 `/v1/` 请求为零。
+
+17 个线上文件均 HTTP 200，与本地预览构建逐字节一致；匿名 HTTP、子路径和 hash 刷新检查通过。两次视觉检查无明显布局问题，控制台为空，但自动网络捕获仍为 `inconclusive / no_network_requests_observed`，不计为该项通过。浏览器已归还，测试 API 8151／Web 5191 端口关闭。

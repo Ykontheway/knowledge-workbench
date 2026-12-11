@@ -45,3 +45,7 @@
 本机比较深链接显示“差异入口不可用”，差异卡片、正文、个人输入均为零；浏览器资源记录中 `/v1/` 请求为零。17 个线上文件均 HTTP 200，并与本地预览构建逐字节一致。视觉检查无明显重叠、溢出或文字问题，控制台为空；初始加载与复验的自动网络检查仍为 `inconclusive / no_network_requests_observed`，不计为该自动检查已通过。
 
 功能提交为 `90ae216`。浏览器 session 已释放，测试服务停止后再次确认 8150／5190 端口关闭。完整记录见 [d10-verification.json](d10-verification.json)，逐项浏览器和 HTTP 原始记录保存在本地 `verification/d10-public-browser.json`、`verification/d10-public-isolation.json` 与 `verification/d10-preview-http.json`，不进入公开站点。独立窄屏、最低 OS、桌面安装签名／公证及 AI 客户端接入不计入本轮已通过项目。
+
+## D11 后续验收
+
+2026-12-11：D10 已随 D11 推送当前开发分支，正式 Pages 更新为 D11；三平台各 79 项 Python 测试和六份系统／打包运行时各 38 项检查通过，包含 D10 能力回归。该结果由 D11 流水线验证，独立 D10 流水线未执行，详见 [D11 验收](d11-acceptance.md)。
