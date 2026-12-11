@@ -9,7 +9,7 @@ import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
 // 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
-const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d10-")));
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d11-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -82,6 +82,20 @@ try {
   const searched = await searchResponse.json();
   assert.equal(searched.mode, "lexical"); assert.equal(searched.scope, "active"); assert.equal(searched.library.id, sources.library.id);
   assert(searched.hits.length > 0 && searched.hits.every(hit => hit.status === "active" && hit.sourceId === sources.items[0].id && hit.excerpt.includes("knowledge")));
+  const contextUrl = `http://127.0.0.1:${webPort}/v1/workbench/context`;
+  const contextHeaders = { ...searchHeaders, "x-knowledge-intent": "knowledge-context" };
+  const contextBody = { query: "knowledge", maxChars: 16000, maxUnits: 5 };
+  const contextResponse = await fetch(contextUrl, { method: "POST", headers: contextHeaders, body: JSON.stringify(contextBody) });
+  assert.equal(contextResponse.status, 200, "D11_context_unavailable");
+  const context = await contextResponse.json();
+  assert.equal(context.library.id, sources.library.id); assert.equal(context.scope, "active");
+  assert(context.packet.blocks.length > 0 && context.packet.blocks[0].citation.quote.includes("中文🧪"));
+  assert.equal(context.packet.used_chars, Array.from(context.packet.context_text).length);
+  assert.equal(context.anchors[0].contentHash, createHash("sha256").update(context.packet.blocks[0].citation.quote).digest("hex"));
+  const zeroContext = await (await fetch(contextUrl, { method: "POST", headers: contextHeaders, body: JSON.stringify({ ...contextBody, maxChars: 0 }) })).json();
+  assert.equal(zeroContext.packet.context_text, ""); assert(zeroContext.packet.skipped.some(s => s.reason === "budget"));
+  assert.equal((await fetch(contextUrl, { method: "POST", headers: contextHeaders, body: JSON.stringify({ ...contextBody, max_tokens: 1 }) })).status, 400);
+  assert.equal((await fetch(contextUrl, { method: "POST", headers: { ...contextHeaders, "x-knowledge-library": "b".repeat(64) }, body: JSON.stringify(contextBody) })).status, 409);
   const selected = searched.hits[0];
   const evidenceUrl = `http://127.0.0.1:${webPort}/v1/workbench/evidence/${selected.unitId}?${new URLSearchParams({ document_id: selected.documentId, checksum: selected.checksum, library_id: sources.library.id })}`;
   const evidenceResponse = await fetch(evidenceUrl);
@@ -193,6 +207,7 @@ try {
   assert.equal((await fetch(`${importUrl}?filename=x.txt`, { method: "POST", headers: importHeaders, body: upload })).status, 403);
   assert.equal((await fetch(documentUrl)).status, 200, "readonly_document_unavailable");
   assert.equal((await fetch(diffUrl)).status, 200, "readonly_diff_unavailable");
+  assert.equal((await fetch(contextUrl, { method: "POST", headers: contextHeaders, body: JSON.stringify(contextBody) })).status, 200, "readonly_context_unavailable");
   const history = await (await fetch(`${importUrl}/jobs`, { headers: { origin: importOrigin } })).json();
   assert.equal(history.total, 3); assert(history.items.some(item => item.id === jobId && item.status === "completed"));
   assert.equal((await fetch(`${importUrl}/jobs/${failedId}/retry?attempt=1`, { method: "POST", headers: importHeaders })).status, 403);
@@ -205,10 +220,10 @@ try {
   const finalDocuments = await (await fetch(`${libraryUrl}/documents`)).json();
   assert.equal(finalDocuments.library.documentCount, 4, "job_replay_or_skip_created_duplicate_document");
   await requestStop(resumed); assert(await closed(apiPort) && await closed(webPort), "resumed_ports_still_open");
-  const result = { passed: true, workbenchVersion: "0.1.0-d10", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d11", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["D10 compare_documents 真实修改与两侧原文", "D10 双版本 checksum 与缺失版本错误", "D10 回退后固定比较不变", "D10 默认只读运行时差异可用", "D9 发布记录当前版本与分页", "D9 document/lineage 真实段落入口", "D9 历史库绑定与非法控制拒绝", "D9 更新后旧全文保留", "D9 回退选择较早导入版本", "D8 文档全文、来源与 checksum 校验", "D8 固定文档版本与非法控制拒绝", "D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d10-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["D11 真实上下文原文、Unicode、引用与预算", "D11 超预算、非法控制与库绑定拒绝", "D11 默认只读上下文可用", "D10 compare_documents 真实修改与两侧原文", "D10 双版本 checksum 与缺失版本错误", "D10 回退后固定比较不变", "D10 默认只读运行时差异可用", "D9 发布记录当前版本与分页", "D9 document/lineage 真实段落入口", "D9 历史库绑定与非法控制拒绝", "D9 更新后旧全文保留", "D9 回退选择较早导入版本", "D8 文档全文、来源与 checksum 校验", "D8 固定文档版本与非法控制拒绝", "D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d11-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));

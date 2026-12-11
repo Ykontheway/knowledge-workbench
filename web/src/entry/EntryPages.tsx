@@ -34,6 +34,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
               <p className="max-w-lg text-sm leading-7 text-stone-600">从一条证据开始，找回原文、核对版本。先探索样例，或连接本机资料库，继续你的工作。</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#library?mode=sample" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-700">浏览样例资料库 <ArrowUpRight size={16} /></a>
+                <a href="#context?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验上下文预览 <ArrowUpRight size={16} /></a>
                 <a href="#search?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验样例检索 <ArrowUpRight size={16} /></a>
                 <a href="#connection" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">{preview ? "了解本机连接" : "检查本机连接"} <PlugZap size={16} /></a>
               </div>

@@ -23,6 +23,7 @@ from import_service import ImportService
 from import_jobs import ImportJobs
 from import_job_routes import add_import_job_routes
 from search_routes import add_search_routes
+from context_routes import add_context_routes
 from evidence_routes import add_evidence_routes
 from document_routes import add_document_routes
 from history_routes import add_history_routes
@@ -81,6 +82,7 @@ def run_workbench_server(database: Path, port: int) -> None:
         app = create_app(library, api_key=api_key, enable_management=True)
         add_library_routes(app, store, api_key)
         add_search_routes(app, store, library, api_key, os.environ.get("KNOWLEDGE_WORKBENCH_ORIGIN"))
+        add_context_routes(app, store, library, api_key, os.environ.get("KNOWLEDGE_WORKBENCH_ORIGIN"))
         add_evidence_routes(app, store, library, api_key)
         add_document_routes(app, store, library, api_key)
         add_history_routes(app, store, library, api_key)

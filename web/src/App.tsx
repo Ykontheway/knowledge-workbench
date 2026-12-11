@@ -9,6 +9,8 @@ import { EntryPages } from "./entry/EntryPages";
 import { LibraryPage } from "./library/LibraryPage";
 import { libraryHash } from "./library/route";
 import { ImportPage } from "./imports/ImportPage";
+import { ContextPage } from "./context/ContextPage";
+import { contextHash } from "./context/route";
 import { SearchPage } from "./search/SearchPage";
 import { DiffPage } from "./comparison/DiffPage";
 import { DocumentPage } from "./documents/DocumentPage";
@@ -68,6 +70,7 @@ const App: React.FC = () => {
     if (view === "home" || view === "connection") window.location.hash = `#${view}`;
     else if (view === "library" || view === "document" || view === "comparison") window.location.hash = libraryHash({ mode: preview || managementMode === "replay" ? "sample" : "live" });
     else if (view === "import") window.location.hash = `#import?mode=${preview || managementMode === "replay" ? "sample" : "live"}`;
+    else if (view === "context") window.location.hash = contextHash(preview || managementMode === "replay" ? "sample" : "live");
     else if (view === "search" || view === "evidence") window.location.hash = `#search?mode=${preview || managementMode === "replay" ? "sample" : "live"}`;
     else if (view === "lifecycle") window.location.hash = lifecycleEntryHash({ mode: managementMode });
     else if (view === "evaluation") window.location.hash = evaluationHash({ mode: managementMode });
@@ -91,6 +94,8 @@ const App: React.FC = () => {
     <LibraryPage route={route} preview={preview} />
   ) : route.view === "import" ? (
     <ImportPage route={route} preview={preview} />
+  ) : route.view === "context" ? (
+    <ContextPage route={route} preview={preview} />
   ) : route.view === "search" ? (
     <SearchPage route={route} preview={preview} />
   ) : route.view === "comparison" ? (
@@ -126,7 +131,7 @@ const App: React.FC = () => {
         {content}
       </Layout>
   );
-  return route.view === "home" || route.view === "connection" || route.view === "library" || route.view === "import" || route.view === "search" || route.view === "evidence" || route.view === "document" || route.view === "comparison"
+  return route.view === "home" || route.view === "connection" || route.view === "library" || route.view === "import" || route.view === "search" || route.view === "evidence" || route.view === "document" || route.view === "comparison" || route.view === "context"
     ? layout : <ManagementRuntimeProvider mode={runtimeMode}>{layout}</ManagementRuntimeProvider>;
 };
 

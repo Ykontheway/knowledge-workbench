@@ -8,7 +8,7 @@
 | 已发布 Python distribution | `knowledge-ykforward==0.1.0` | 本机安装依赖，Python 要求为 3.11 或以上 |
 | Python 导入与命令 | `knowledge`；`knowledge`、`knowledge-mcp` | 保持上游现有命名 |
 | 独立前端仓库目标 | `Ykontheway/knowledge-workbench` | Web 工作台、公开样例体验及后续桌面宿主 |
-| 当前前端版本 | `0.1.0-d8` | 独立记录每日前端增量，不代表 Python 包的新版本 |
+| 当前前端版本 | `0.1.0-d11` | 独立记录每日前端增量，不代表 Python 包的新版本 |
 
 前端可以单独安装依赖并构建公开样例。连接真实资料库时安装 `requirements-local.txt` 指定的已发布 Python 包；D1 不要求把核心仓库的 `main` 合并到任何新分支。
 

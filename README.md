@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d10`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d11`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -24,8 +24,12 @@ D9 增加历史版本浏览：文档页可选择版本并打开各段落证据�
 
 D10 增加版本差异查看：从历史版本选择基准，与当前所看版本比较，展示增删改、移动和未变记录、两侧原文与证据入口。验收见 [docs/d10-acceptance.md](docs/d10-acceptance.md)。
 
+D11 增加上下文预览：本机复用 `KnowledgeLibrary.build_context`，展示完整上下文、选入证据与跳过原因，公开提供 16 组真实预置回放。验收见 [docs/d11-acceptance.md](docs/d11-acceptance.md)。
+
 ## 当前可体验的能力
 
+- `#context?mode=sample`：预置查询和四组预算，核对完整上下文与固定版本证据。
+- `#context?mode=live`：本机关键词、字符预算和证据条数设置，真实生成上下文。
 - `#home`：工作台入口与样例快捷导航。
 - `#connection`：真实连接与管理/词法上下文能力状态，可重新检查；展示启动时 Python、FTS5 与 MCP 依赖检测。
 - `#library?mode=sample`：浏览公开快照的 2 个来源、4 个文档版本，可筛选、翻页并展开版本信息与原文。
@@ -74,6 +78,14 @@ python scripts/generate-diff-sample.py --check
 ```
 
 D10 本地开发和验收完成。[打开 D10 临时版本差异样例](https://228e270602ab.aime-app.bytedance.net/#library?mode=sample&tab=documents)。从文档列表进入 v2，在历史版本中选择 v1 比较，可定位服务端口 `8000→8080` 的修改并打开两侧证据。10 份差异组合已逐项通过云端浏览器核对，两侧原文、段落 hash、分类、数量与证据链接一致；17 个线上静态文件与构建一致。实际刷新保留比较引用，删除项旧证据跳转和本机比较深链接阻断通过。视觉无明显问题，自动网络检查重试后仍未捕获请求。正式 GitHub Pages 仍为 D8，D9／D10 尚未推送。
+
+## D11 上下文预览
+
+从首页、侧栏或检索页进入“上下文预览”。本机版输入单行查询，设置字符预算（0—16000）和证据条数（1—5），点击“生成上下文预览”。服务固定 lexical / active，检索最多 5 个候选，完整保留包返回的 `context_text`，同时展示证据原文、来源、文档 checksum、lineage 和固定证据入口。字符预算包含引用与元数据，按 Unicode 字符计数；超预算跳过整段，不截断原文。当前没有 token 预算。
+
+`POST /v1/workbench/context` 仅接受 `query`、`maxChars`、`maxUnits`；同源代理注入读凭据，默认只读启动可用。查询不放入 URL 或浏览器存储。参数变更、取消和模式切换清除旧结果，错误与成功无匹配分开显示。
+
+公开版选择四条预置查询及四组预算，回放隔离测试库真实生成的 16 份上下文。生成前将测试库来源和文档位置绑定公开 URI，保留原文、文档版本与真实证据锚点；预览不接受个人查询或连接本机。复现：`python scripts/generate-context-sample.py --check`。复制与 Markdown 下载安排在 D12；AI 客户端接入在后续工单验收。
 
 ## 安装前端依赖
 

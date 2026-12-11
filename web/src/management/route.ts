@@ -1,3 +1,4 @@
+import { parseContextRoute, type ContextRoute } from "../context/route";
 import { parseDiffRoute,type DiffRoute } from "../comparison/route";
 import type { ManagementMode } from "./mode";
 import type { JobStatus } from "./types";
@@ -8,7 +9,7 @@ import { parseDocumentRoute, type DocumentRoute } from "../documents/route";
 import { parseEvidenceRoute, type EvidenceRoute } from "../evidence/route";
 
 export type DemoView = "overview" | "trace" | "diff";
-export type View = DemoView | "home" | "connection" | "library" | "import" | "search" | "evidence" | "document" | "comparison" | "lifecycle" | "evaluation" | "guide" | "changes";
+export type View = DemoView | "home" | "connection" | "library" | "import" | "search" | "context" | "evidence" | "document" | "comparison" | "lifecycle" | "evaluation" | "guide" | "changes";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INTEGER_PATTERN = /^(0|[1-9]\d*)$/;
@@ -134,7 +135,7 @@ export type EvaluationRoute = EvaluationCompareRoute | EvaluationInvalidRoute;
 export type GuideRoute = GuideCompareRoute | GuideInvalidRoute;
 export type ChangesHashRoute = ChangesRoute | ChangesInvalidRoute;
 export type EntryRoute = { readonly view: "home" | "connection" };
-export type HashRoute = EntryRoute | DemoRoute | LibraryRoute | ImportRoute | SearchRoute | EvidenceRoute | DocumentRoute | DiffRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
+export type HashRoute = EntryRoute | DemoRoute | LibraryRoute | ImportRoute | SearchRoute | ContextRoute | EvidenceRoute | DocumentRoute | DiffRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
 
 export interface BreadcrumbMeta {
   readonly section: string;
@@ -305,6 +306,7 @@ export function parseHashRoute(rawHash: string): HashRoute {
   if (/^#?compare(?:$|[?/%\\\s])/i.test(rawHash)) return parseDiffRoute(rawHash);
   if (/^#?document(?:$|[?/%\\\s])/i.test(rawHash)) return parseDocumentRoute(rawHash);
   if (/^#?evidence(?:$|[?/%\\\s])/i.test(rawHash)) return parseEvidenceRoute(rawHash);
+  if (/^#?context(?:$|[?/%\\\s])/i.test(rawHash)) return parseContextRoute(rawHash);
   if (/^#?search(?:$|[?/%\\\s])/i.test(rawHash)) return parseSearchRoute(rawHash);
   if (/^#?import(?:$|[?/%\\\s])/i.test(rawHash)) return parseImportRoute(rawHash);
   if (/^#?library(?:$|[?/%\\\s])/i.test(rawHash)) return parseLibraryRoute(rawHash);
@@ -418,6 +420,8 @@ export function getBreadcrumbMeta(route: HashRoute): BreadcrumbMeta {
       return { section: "Knowledge", title: "连接状态", tone: "live" };
     case "library":
       return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例资料库", title: "资料库浏览", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "context":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机上下文 / 只读" : "公开预置上下文", title: "上下文预览", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
     case "search":
       return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例检索回放", title: "知识检索", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
     case "comparison":
