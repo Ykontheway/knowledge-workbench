@@ -116,7 +116,7 @@ POST /v1/workbench/tasks/<UUID>/index?revision=1
 
 保存 JSON 为 `{ "title": "任务标题", "body": "工作内容", "state": "todo" }`，状态可为 `todo`／`doing`／`done`。重新索引无正文。GET 通过同源代理注入读凭据；POST 只在服务授权后注入独立写凭据，绑定库和 `task-save` 意图。拒绝重复／未知参数、越界版本、路径与正文；响应上限 256 KiB。
 
-D13 临时体验：[任务工作台](https://c3f96c8df335.aime-app.bytedance.net/#tasks?mode=sample)。云端浏览器已核对新建、保存、真实刷新恢复、状态更新与确认重置；17 个线上文件与构建一致，视觉未见明显问题，自动网络捕获仍为 inconclusive。D13 本地提交，正式 Pages 保持 D11。
+D14—D17 临时体验：[AI 工具接入](https://7d0446185958.aime-app.bytedance.net/#tools?mode=sample) · [任务决策与交接](https://7d0446185958.aime-app.bytedance.net/#tasks?mode=sample)。云端浏览器已核对决策确认、交接待办、真实刷新恢复与原生复制；17 个线上文件与构建一致。自动网络捕获仍为 inconclusive；实际双客户端使用尚未完成。正式 Pages 待本轮推送后的流水线更新。
 
 隔离库已验证重启后记录保留、另一独立 `KnowledgeLibrary` 会话可检索任务。D14—D17 已加入决策交接、配置生成和只读 MCP 自检，双客户端真实使用仍待实机验收。验收见 [docs/d13-acceptance.md](docs/d13-acceptance.md)。
 

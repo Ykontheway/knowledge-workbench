@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "workbenchVersion": "0.1.0-d17",
+  "date": "2026-12-14",
+  "frontend": {
+    "passed": 746,
+    "skipped": 2,
+    "checks": "pnpm verify"
+  },
+  "preview": {
+    "passed": 119,
+    "files": 17,
+    "checks": "pnpm verify:preview"
+  },
+  "python": {
+    "passed": 96
+  },
+  "linuxRuntime": [
+    {
+      "mode": "python",
+      "passed": true,
+      "checks": 50,
+      "packageVersion": "0.1.0"
+    },
+    {
+      "mode": "frozen",
+      "passed": true,
+      "checks": 50,
+      "packageVersion": "0.1.0"
+    }
+  ],
+  "online": {
+    "url": "https://7d0446185958.aime-app.bytedance.net",
+    "filesMatched": 17,
+    "browser": "cloud",
+    "interactions": [
+      "候选决策确认与保存",
+      "两行交接待办保存",
+      "真实刷新恢复确认状态与待办",
+      "交接 Markdown 与原生剪贴板相同",
+      "任务版本接续链接",
+      "Windows 配置切换与原生复制",
+      "公开 live 入口阻断"
+    ],
+    "visualIssues": [],
+    "automaticNetworkCapture": "inconclusive_no_network_requests_observed"
+  },
+  "d17ActualClients": {
+    "status": "pending",
+    "reason": "requires_two_authenticated_clients",
+    "clientVerified": false
+  },
+  "remoteCi": {
+    "status": "pending_push"
+  }
+}
