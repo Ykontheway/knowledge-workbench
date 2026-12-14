@@ -48,11 +48,12 @@ class HandoffToolsTests(unittest.TestCase):
         self.assertEqual(self.tasks.page()['total'], 0)
 
     def test_fixed_configs_preserve_venv_executable(self):
-        with patch('client_config.sys.executable', '/tmp/venv with space/bin/python'):
+        executable = str(self.database.parent / 'venv with space' / 'bin' / 'python')
+        with patch('client_config.sys.executable', executable):
             result = client_configs(self.store)
         for item in result['clients']:
             config = item['config']['mcpServers']['knowledge']
-            self.assertEqual(config['command'], '/tmp/venv with space/bin/python')
+            self.assertEqual(config['command'], executable)
             self.assertEqual(config['args'][-5:], ['--mcp', '--database', str(self.store.path), '--library-id', self.store.library_id])
             self.assertNotIn('env', config)
         self.assertEqual([c['filename'] for c in result['clients']], ['.cursor/mcp.json', '.mcp.json'])
