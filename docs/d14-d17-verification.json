@@ -51,6 +51,36 @@
     "clientVerified": false
   },
   "remoteCi": {
-    "status": "pending_push"
+    "status": "macos_queued",
+    "codeCommit": "330492922ebb0ebaa8a3d611fa1f562090960cda",
+    "run": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49276502907",
+    "platforms": {
+      "linux": {
+        "status": "passed",
+        "pythonChecks": 50,
+        "frozenChecks": 50
+      },
+      "windows": {
+        "status": "passed",
+        "pythonChecks": 50,
+        "frozenChecks": 50
+      },
+      "macos": {
+        "status": "queued",
+        "priorCommit": "048dfbdce7384f9d5c7d13b42319e1902c06eb0d",
+        "priorRun": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49275959609",
+        "priorStatus": "passed",
+        "priorPythonChecks": 50,
+        "priorFrozenChecks": 50
+      }
+    }
+  },
+  "codeCommit": "330492922ebb0ebaa8a3d611fa1f562090960cda",
+  "pages": {
+    "status": "passed",
+    "url": "https://ykontheway.github.io/knowledge-workbench/",
+    "run": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49275137440",
+    "filesMatched": 17,
+    "httpChecks": 4
   }
 }

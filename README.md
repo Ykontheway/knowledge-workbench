@@ -116,7 +116,7 @@ POST /v1/workbench/tasks/<UUID>/index?revision=1
 
 保存 JSON 为 `{ "title": "任务标题", "body": "工作内容", "state": "todo" }`，状态可为 `todo`／`doing`／`done`。重新索引无正文。GET 通过同源代理注入读凭据；POST 只在服务授权后注入独立写凭据，绑定库和 `task-save` 意图。拒绝重复／未知参数、越界版本、路径与正文；响应上限 256 KiB。
 
-D14—D17 临时体验：[AI 工具接入](https://7d0446185958.aime-app.bytedance.net/#tools?mode=sample) · [任务决策与交接](https://7d0446185958.aime-app.bytedance.net/#tasks?mode=sample)。云端浏览器已核对决策确认、交接待办、真实刷新恢复与原生复制；17 个线上文件与构建一致。自动网络捕获仍为 inconclusive；实际双客户端使用尚未完成。正式 Pages 待本轮推送后的流水线更新。
+D14—D17 临时体验：[AI 工具接入](https://7d0446185958.aime-app.bytedance.net/#tools?mode=sample) · [任务决策与交接](https://7d0446185958.aime-app.bytedance.net/#tasks?mode=sample)。云端浏览器已核对决策确认、交接待办、真实刷新恢复与原生复制；17 个线上文件与构建一致。自动网络捕获仍为 inconclusive；实际双客户端使用尚未完成。正式 [GitHub Pages](https://ykontheway.github.io/knowledge-workbench/#tools?mode=sample) 已更新到本轮前端。
 
 隔离库已验证重启后记录保留、另一独立 `KnowledgeLibrary` 会话可检索任务。D14—D17 已加入决策交接、配置生成和只读 MCP 自检，双客户端真实使用仍待实机验收。验收见 [docs/d13-acceptance.md](docs/d13-acceptance.md)。
 
@@ -386,3 +386,6 @@ pnpm dev:local -- --database /absolute/path/library.db --enable-import
 Windows 使用相应盘符绝对路径；路径有空格时按终端规则加引号。配置 JSON 使用参数数组保留空格。工作台运行时依赖 `knowledge-ykforward[api,mcp]==0.1.0`，提供原五个只读工具和新增的 `get_task_handoff(task_id, revision)`；单独的上游 `knowledge-mcp` 不提供任务交接工具。使用打包运行时需要重新构建 D17 小样。
 
 接入步骤和当前验收边界见 [docs/ai-client-handoff.md](docs/ai-client-handoff.md)；本轮验证见 [docs/d14-d17-acceptance.md](docs/d14-d17-acceptance.md)。
+
+
+本轮已推送到 `aime/d1-workbench-entry`，包含此前未推送的 D12／D13。最新代码 `3304929` 的 Linux、Windows CI 已通过，系统／打包运行时各 50 项；macOS 前一提交通过，最新复验仍排队。D17 真实双客户端验收尚未完成。详细结果见 `docs/d14-d17-acceptance.md` 和 `docs/d14-d17-verification.json`。
