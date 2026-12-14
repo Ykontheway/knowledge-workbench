@@ -9,7 +9,7 @@ import { OwnedProcesses } from "./processes.mjs";
 import { root, runtimeCommand, runtimeDiagnosis } from "./runtime.mjs";
 
 // 统一真实路径，兼容 macOS /var 符号链接和 Windows 临时目录短文件名。
-const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d12-")));
+const temporary = await realpath(await mkdtemp(resolve(tmpdir(), "knowledge-d13-")));
 const processes = new OwnedProcesses();
 const originalPath = process.env.PATH;
 if (process.env.KNOWLEDGE_RUNTIME) process.env.PATH = resolve(temporary, "no-system-python");
@@ -191,6 +191,22 @@ try {
   const failedJob = await (await fetch(`${importUrl}/jobs?filename=invalid.txt&policy=version`, { method: "POST", headers: { ...importHeaders, "x-knowledge-request": failedId }, body: Buffer.from([255]) })).json();
   assert.equal(failedJob.status, "failed"); assert.equal(failedJob.error, "import_encoding_invalid"); assert.equal(failedJob.retryable, false);
   assert.equal((await fetch(`${importUrl}/jobs/${failedId}/retry?attempt=1`, { method: "POST", headers: importHeaders })).status, 409);
+  const taskUrl = `http://127.0.0.1:${webPort}/v1/workbench/tasks`, taskId = randomUUID();
+  const taskHeaders = { origin: importOrigin, "content-type": "application/json", "x-knowledge-intent": "task-save", "x-knowledge-library": sources.library.id };
+  const taskContent = { title: "Knowledge 任务工作台 D13", body: "knowledge d13crosssession 中文😀\n任务正文", state: "doing" };
+  const taskCapability = await (await fetch(`${taskUrl}/capabilities`, { headers: { origin: importOrigin } })).json(); assert.equal(taskCapability.enabled, true); assert.equal(taskCapability.libraryId, sources.library.id);
+  const taskResponse = await fetch(`${taskUrl}/${taskId}?revision=0`, { method: "POST", headers: taskHeaders, body: JSON.stringify(taskContent) });
+  assert.equal(taskResponse.status, 200, "task_save_unavailable");
+  const task = await taskResponse.json(); assert.equal(task.indexStatus, "indexed"); assert.equal(task.body, taskContent.body); assert.equal(task.revision, 1);
+  assert((await readFile(database + `.workbench-imports/tasks/${taskId}.md`, "utf8")).includes(taskContent.body));
+  assert.deepEqual(await (await fetch(`${taskUrl}/${taskId}?revision=0`, { method: "POST", headers: taskHeaders, body: JSON.stringify(taskContent) })).json(), task);
+  const taskSearch = await (await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "d13crosssession" }) })).json();
+  assert(taskSearch.hits.some(hit => hit.documentId === task.document.id), "another_api_session_cannot_search_task");
+  const taskChanged = { ...taskContent, state: "done", body: "knowledge d13updated 中文😀\n已完成任务" };
+  const taskNext = await (await fetch(`${taskUrl}/${taskId}?revision=1`, { method: "POST", headers: taskHeaders, body: JSON.stringify(taskChanged) })).json();
+  assert.equal(taskNext.indexStatus, "indexed"); assert.equal(taskNext.revision, 2); assert.equal(taskNext.document.sourceId, task.document.sourceId); assert.notEqual(taskNext.document.id, task.document.id);
+  assert.equal((await fetch(`${taskUrl}/${taskId}?revision=1`, { method: "POST", headers: taskHeaders, body: JSON.stringify(taskContent) })).status, 409);
+  assert.equal((await fetch(`${taskUrl}/${taskId}?revision=2`, { method: "POST", headers: { ...taskHeaders, origin: "https://evil.example" }, body: JSON.stringify(taskContent) })).status, 403);
   const duplicate = spawnSync(process.execPath, args, { cwd: root, env: process.env, stdio: "ignore", timeout: 15000 });
   assert.equal(duplicate.status, 1, "duplicate_launcher_was_not_rejected");
   assert.equal((await (await fetch(url)).json()).state, "ready", "duplicate_launcher_interrupted_owned_service");
@@ -199,6 +215,12 @@ try {
   const restarted = processes.spawn(process.execPath, args.filter(arg => arg !== "--enable-import"), { cwd: root, env: process.env, stdio: ["pipe", "ignore", "inherit"] });
   restarted.once("error", () => {});
   await ready(url, restarted);
+  assert.equal((await (await fetch(`${taskUrl}/capabilities`, { headers: { origin: importOrigin } })).json()).enabled, false);
+  assert.deepEqual(await (await fetch(`${taskUrl}/${taskId}`, { headers: { origin: importOrigin } })).json(), taskNext, "task_not_persisted_after_restart");
+  assert.equal((await (await fetch(`${taskUrl}?offset=0`, { headers: { origin: importOrigin } })).json()).total, 1);
+  assert.equal((await fetch(`${taskUrl}/${taskId}?revision=2`, { method: "POST", headers: taskHeaders, body: JSON.stringify(taskContent) })).status, 403);
+  const resumedTaskSearch = await (await fetch(searchUrl, { method: "POST", headers: searchHeaders, body: JSON.stringify({ query: "d13updated" }) })).json();
+  assert(resumedTaskSearch.hits.some(hit => hit.documentId === taskNext.document.id), "readonly_restarted_session_cannot_search_task");
   const readonlyCapability = await (await fetch(`${importUrl}/capabilities`, { headers: { origin: importOrigin } })).json();
   assert.equal(readonlyCapability.enabled, false);
   assert.equal((await fetch(evidenceUrl)).status, 200, "readonly_evidence_unavailable");
@@ -217,13 +239,14 @@ try {
   resumed.once("error", () => {}); await ready(url, resumed);
   const persisted = await (await fetch(jobPath, { method: "POST", headers: jobHeaders, body: upload })).json();
   assert.equal(persisted.id, jobId); assert.equal(persisted.result.document.id, job.result.document.id); assert.equal(persisted.attempts, 1);
+  assert.deepEqual(await (await fetch(`${taskUrl}/${taskId}?revision=1`, { method: "POST", headers: taskHeaders, body: JSON.stringify(taskChanged) })).json(), taskNext);
   const finalDocuments = await (await fetch(`${libraryUrl}/documents`)).json();
-  assert.equal(finalDocuments.library.documentCount, 4, "job_replay_or_skip_created_duplicate_document");
+  assert.equal(finalDocuments.library.documentCount, 6, "job_replay_or_skip_created_duplicate_document");
   await requestStop(resumed); assert(await closed(apiPort) && await closed(webPort), "resumed_ports_still_open");
-  const result = { passed: true, workbenchVersion: "0.1.0-d12", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
+  const result = { passed: true, workbenchVersion: "0.1.0-d13", platform: process.platform, architecture: process.arch, node: process.version, runtime: diagnostic.report,
     isolatedPath: !!process.env.KNOWLEDGE_RUNTIME,
-    checks: ["D11 真实上下文原文、Unicode、引用与预算", "D11 超预算、非法控制与库绑定拒绝", "D11 默认只读上下文可用", "D10 compare_documents 真实修改与两侧原文", "D10 双版本 checksum 与缺失版本错误", "D10 回退后固定比较不变", "D10 默认只读运行时差异可用", "D9 发布记录当前版本与分页", "D9 document/lineage 真实段落入口", "D9 历史库绑定与非法控制拒绝", "D9 更新后旧全文保留", "D9 回退选择较早导入版本", "D8 文档全文、来源与 checksum 校验", "D8 固定文档版本与非法控制拒绝", "D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
-  const name = `d12-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
+    checks: ["D13 本机任务 Markdown 文件与索引", "D13 独立会话检索任务", "D13 编辑版本与重复保存幂等", "D13 冲突与跨来源写入拒绝", "D13 重启后任务和只读检索保留", "D13 只读宿主拒绝保存", "D11 真实上下文原文、Unicode、引用与预算", "D11 超预算、非法控制与库绑定拒绝", "D11 默认只读上下文可用", "D10 compare_documents 真实修改与两侧原文", "D10 双版本 checksum 与缺失版本错误", "D10 回退后固定比较不变", "D10 默认只读运行时差异可用", "D9 发布记录当前版本与分页", "D9 document/lineage 真实段落入口", "D9 历史库绑定与非法控制拒绝", "D9 更新后旧全文保留", "D9 回退选择较早导入版本", "D8 文档全文、来源与 checksum 校验", "D8 固定文档版本与非法控制拒绝", "D7 真实完整证据与 Unicode 字符范围", "D7 内容 hash 与文档版本锚点", "D7 证据库绑定与错版本拒绝", "FTS5 建表写入与匹配", "中文和空格路径真实导入", "真实健康与管理读取", "零预算 lexical 上下文检索", "D6 真实 lexical/active 检索与只读校验", "D6 无匹配与非法控制区分", "D6 资料库绑定与默认只读检索", "真实来源与文档列表", "来源筛选与绑定资料库身份", "只读列表不修改数据库", "写入、跨来源和任意数据库参数拒绝", "真实单文件上传与结果可查询", "默认只读启动拒绝导入", "服务端导入记录与失败原因", "同请求与重试幂等", "同名跳过不创建版本", "重启后记录保留且不重复导入", "重复启动拒绝且原服务保留", "启动器正常停止", "原端口再次启动并停止", "停止后 API 与 Web 端口关闭"], verifiedAt: new Date().toISOString() };
+  const name = `d13-${process.platform}-${process.arch}-${diagnostic.report.frozen ? "frozen" : "python"}.json`;
   await mkdir(resolve(root, "verification"), { recursive: true });
   await writeFile(resolve(root, "verification", name), JSON.stringify(result, null, 2) + "\n");
   console.log(JSON.stringify(result));

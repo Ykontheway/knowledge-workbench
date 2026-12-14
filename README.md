@@ -26,7 +26,7 @@ D10 增加版本差异查看：从历史版本选择基准，与当前所看版�
 
 D11 增加上下文预览：本机复用 `KnowledgeLibrary.build_context`，展示完整上下文、选入证据与跳过原因，公开提供 16 组真实预置回放。验收见 [docs/d11-acceptance.md](docs/d11-acceptance.md)。
 
-D12 增加上下文导出：复制和下载同一份 Markdown，保留原文、引用、来源及版本；剪贴板未确认时可改用下载。验收见 [docs/d12-acceptance.md](docs/d12-acceptance.md)。
+D13 增加任务工作台：本机持久任务文件和索引、浏览器样例保存与重置。D12 增加上下文导出：复制和下载同一份 Markdown，保留原文、引用、来源及版本；剪贴板未确认时可改用下载。验收见 [docs/d12-acceptance.md](docs/d12-acceptance.md)。
 
 ## 当前可体验的能力
 
@@ -90,6 +90,33 @@ D10 本地开发和验收完成。[打开 D10 临时版本差异样例](https://
 `POST /v1/workbench/context` 仅接受 `query`、`maxChars`、`maxUnits`；同源代理注入读凭据，默认只读启动可用。查询不放入 URL 或浏览器存储。参数变更、取消和模式切换清除旧结果，错误与成功无匹配分开显示。
 
 公开版选择四条预置查询及四组预算，回放隔离测试库真实生成的 16 份上下文。生成前将测试库来源和文档位置绑定公开 URI，保留原文、文档版本与真实证据锚点；预览不接受个人查询或连接本机。复现：`python scripts/generate-context-sample.py --check`。复制与 Markdown 下载已在 D12 提供；AI 客户端接入在后续工单验收。
+
+## D13 任务工作台
+
+从侧栏“任务工作台”进入。支持新建、编辑、待开始／进行中／已完成、列表分页及当前页筛选。标题和正文只在编辑区传递，不进入 hash URL。
+
+- `#tasks?mode=sample`：两项公开合成任务；编辑保存在此站点的当前浏览器 `localStorage`，刷新后可继续，支持明确确认后重置。不同站点／浏览器的记录不共享；清除站点存储会清除任务。最多 100 项、存储 1 MiB，不发送任务正文到服务，也不加入样例知识索引。存储失败保留草稿，损坏记录可以重置。
+- `#tasks?mode=live`：连接本机任务库。默认只读可查看已有记录；保存和重新索引沿用 `pnpm dev:local -- --database <数据库路径> --enable-import` 的服务写权限，浏览器不持有写凭据。需使用 D13 工作台运行时；打包运行时要重新构建。
+
+本机任务先写入 `<数据库路径>.workbench-imports/tasks/tasks.sqlite3` 的持久任务日志，再原子替换 `tasks/<任务UUID>.md`，随后通过已有导入器将同一 Markdown 保存至托管来源 `task-<任务UUID>.md` 并加入 Knowledge 索引。同一任务一直沿用稳定来源；编辑后正文和状态进入新版本，引用返回真实文档 ID、来源 ID 与 checksum。文件是生成的任务导出，直接修改文件不会自动回写日志或索引。
+
+任务日志是编辑与恢复的依据。“已保存文件并加入索引”仅在两步均确认后显示；文件失败、索引失败、结果不确定和中断分别展示，记录正文仍可查看。网络失败不自动重发保存；先放弃当前编辑并重新读取，核对任务版本和资料库后可手动“重新索引此版本”。上游导入含多次事务，结果不确定时不能推断全部回滚。重启将未完成日志标记为待核对，不自动重新索引。
+
+保存携带任务 UUID 与预期版本；同一保存请求重放返回持久结果，旧版本冲突拒绝覆盖。工作台写宿主持有独占锁，读写请求核对来源、凭据和当前资料库身份；保存正文上限 64 KiB、标题 160 字、正文 16000 字。重新索引固定已读取版本。当前任务的索引标识记录保存时点，其他入口修改或停用该来源后，应到资料库／知识检索核对当前状态。
+
+接口：
+
+```text
+GET  /v1/workbench/tasks/capabilities
+GET  /v1/workbench/tasks?offset=0
+GET  /v1/workbench/tasks/<UUID>
+POST /v1/workbench/tasks/<UUID>?revision=0
+POST /v1/workbench/tasks/<UUID>/index?revision=1
+```
+
+保存 JSON 为 `{ "title": "任务标题", "body": "工作内容", "state": "todo" }`，状态可为 `todo`／`doing`／`done`。重新索引无正文。GET 通过同源代理注入读凭据；POST 只在服务授权后注入独立写凭据，绑定库和 `task-save` 意图。拒绝重复／未知参数、越界版本、路径与正文；响应上限 256 KiB。
+
+隔离库已验证重启后记录保留、另一独立 `KnowledgeLibrary` 会话可检索任务。真实 AI 客户端配置、决策与交接记录仍按 D14—D17 计划开发。验收见 [docs/d13-acceptance.md](docs/d13-acceptance.md)。
 
 ## D12 上下文导出
 

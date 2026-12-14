@@ -28,6 +28,8 @@ from evidence_routes import add_evidence_routes
 from document_routes import add_document_routes
 from history_routes import add_history_routes
 from diff_routes import add_diff_routes
+from task_store import TaskStore
+from task_routes import add_task_routes
 
 
 def add_library_routes(app, store: LibraryStore, api_key: str) -> None:
@@ -101,6 +103,7 @@ def run_workbench_server(database: Path, port: int) -> None:
         add_import_routes(app, store, api_key, service, write_key, origin)
         jobs = ImportJobs(store, service)
         add_import_job_routes(app, jobs, api_key, write_key, origin)
+        add_task_routes(app, TaskStore(jobs), api_key, write_key, origin)
         uvicorn.run(app, host="127.0.0.1", port=port, access_log=False)
     finally:
         if jobs is not None:

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "task": "D13",
+  "workbenchVersion": "0.1.0-d13",
+  "backendVersion": "0.1.0",
+  "frontend": {
+    "passed": 737,
+    "skipped": 2,
+    "check": "pnpm verify"
+  },
+  "preview": {
+    "passed": 116,
+    "files": 17,
+    "check": "pnpm verify:preview"
+  },
+  "python": {
+    "passed": 87,
+    "platform": "linux-x64"
+  },
+  "runtimePython": {
+    "passed": true,
+    "workbenchVersion": "0.1.0-d13",
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v22.23.4",
+    "runtime": {
+      "schemaVersion": 1,
+      "status": "ready",
+      "pythonVersion": "3.11.15",
+      "packageVersion": "0.1.0",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "frozen": false,
+      "checks": {
+        "python": "ready",
+        "package": "ready",
+        "api": "ready",
+        "mcp": "ready",
+        "fts5": "ready"
+      }
+    },
+    "isolatedPath": false,
+    "checks": [
+      "D13 本机任务 Markdown 文件与索引",
+      "D13 独立会话检索任务",
+      "D13 编辑版本与重复保存幂等",
+      "D13 冲突与跨来源写入拒绝",
+      "D13 重启后任务和只读检索保留",
+      "D13 只读宿主拒绝保存",
+      "D11 真实上下文原文、Unicode、引用与预算",
+      "D11 超预算、非法控制与库绑定拒绝",
+      "D11 默认只读上下文可用",
+      "D10 compare_documents 真实修改与两侧原文",
+      "D10 双版本 checksum 与缺失版本错误",
+      "D10 回退后固定比较不变",
+      "D10 默认只读运行时差异可用",
+      "D9 发布记录当前版本与分页",
+      "D9 document/lineage 真实段落入口",
+      "D9 历史库绑定与非法控制拒绝",
+      "D9 更新后旧全文保留",
+      "D9 回退选择较早导入版本",
+      "D8 文档全文、来源与 checksum 校验",
+      "D8 固定文档版本与非法控制拒绝",
+      "D7 真实完整证据与 Unicode 字符范围",
+      "D7 内容 hash 与文档版本锚点",
+      "D7 证据库绑定与错版本拒绝",
+      "FTS5 建表写入与匹配",
+      "中文和空格路径真实导入",
+      "真实健康与管理读取",
+      "零预算 lexical 上下文检索",
+      "D6 真实 lexical/active 检索与只读校验",
+      "D6 无匹配与非法控制区分",
+      "D6 资料库绑定与默认只读检索",
+      "真实来源与文档列表",
+      "来源筛选与绑定资料库身份",
+      "只读列表不修改数据库",
+      "写入、跨来源和任意数据库参数拒绝",
+      "真实单文件上传与结果可查询",
+      "默认只读启动拒绝导入",
+      "服务端导入记录与失败原因",
+      "同请求与重试幂等",
+      "同名跳过不创建版本",
+      "重启后记录保留且不重复导入",
+      "重复启动拒绝且原服务保留",
+      "启动器正常停止",
+      "原端口再次启动并停止",
+      "停止后 API 与 Web 端口关闭"
+    ],
+    "verifiedAt": "2026-12-14T02:51:21.599Z"
+  },
+  "runtimeFrozen": {
+    "status": "pending"
+  },
+  "temporaryPreview": {
+    "status": "pending"
+  },
+  "remote": {
+    "pushed": false,
+    "pagesVersion": "D11"
+  },
+  "limitations": [
+    "macOS/Windows D13 CI 未执行",
+    "真实 AI 客户端配置及验证按后续 D15—D17 计划开发"
+  ]
+}

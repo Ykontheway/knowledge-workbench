@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, CheckCircle2, Database, GitCompare, Layers, PlugZap, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ClipboardList, CheckCircle2, Database, GitCompare, Layers, PlugZap, RefreshCw, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { EXPECTED_BACKEND_VERSION, WORKBENCH_VERSION, type ConnectionReport, type ConnectionState } from "./connection-types";
 import { useConnection } from "./useConnection";
@@ -22,7 +22,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D8 文档详情、知识检索与证据 · 固定公开样例。真实资料导入与检索需在本机体验，AI 工具接入与桌面安装按后续计划提供。</div>}
+      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D13 任务样例支持当前浏览器编辑与重置。知识检索、证据和版本使用固定公开语料；真实任务文件与索引需在本机体验。</div>}
       {page === "home" ? (
         <>
           <section className="grid gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm md:grid-cols-5 md:p-10">
@@ -34,6 +34,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
               <p className="max-w-lg text-sm leading-7 text-stone-600">从一条证据开始，找回原文、核对版本。先探索样例，或连接本机资料库，继续你的工作。</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#library?mode=sample" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-700">浏览样例资料库 <ArrowUpRight size={16} /></a>
+                <a href="#tasks?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验任务工作台 <ArrowUpRight size={16} /></a>
                 <a href="#context?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验上下文预览 <ArrowUpRight size={16} /></a>
                 <a href="#search?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验样例检索 <ArrowUpRight size={16} /></a>
                 <a href="#connection" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">{preview ? "了解本机连接" : "检查本机连接"} <PlugZap size={16} /></a>
@@ -57,7 +58,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
             <div className="mb-4 flex items-end justify-between"><h3 className="text-lg font-semibold text-primary">选择你的起点</h3><span className="text-xs text-stone-500">继承包内工作台能力</span></div>
             <div className="grid gap-4 sm:grid-cols-3">
               <EntryCard href="#library?mode=sample" icon={<Database size={21} />} title="浏览知识样例" description="查看来源、文档版本与对应样例原文。" label="资料库浏览" />
-              <EntryCard href="#trace" icon={<BookOpen size={21} />} title="查看原文证据" description="打开样例原文，沿着引用查找对应内容。" label="公开样例" />
+              <EntryCard href="#tasks?mode=sample" icon={<ClipboardList size={21} />} title="继续工作任务" description="编辑、保存任务和状态，随时恢复公开样例。" label="当前浏览器" />
               <EntryCard href="#diff" icon={<GitCompare size={21} />} title="对照版本变化" description="对比两次版本，查看内容增加与修改。" label="固定版本对照" />
             </div>
           </section>
