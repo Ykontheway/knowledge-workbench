@@ -27,7 +27,7 @@ export async function taskRequest(action: "list" | "get" | "save" | "index", cap
     body: action === "save" ? JSON.stringify(content) : undefined }));
   if (action !== "list") {
     const item = validateTask(value, capability.libraryId);
-    if (item.id !== id || (action === "save" && (item.revision !== revision + 1 || item.title !== content?.title || item.body !== content?.body || item.state !== content?.state)) || (action === "index" && item.revision !== revision)) throw Error("task_response_invalid");
+    if (item.id !== id || (action === "save" && (item.revision !== revision + 1 || item.title !== content?.title || item.body !== content?.body || item.state !== content?.state || JSON.stringify(item.decisions ?? []) !== JSON.stringify(content?.decisions ?? []) || JSON.stringify(item.handoff ?? { summary: "", todos: [] }) !== JSON.stringify(content?.handoff ?? { summary: "", todos: [] }))) || (action === "index" && item.revision !== revision)) throw Error("task_response_invalid");
     return item;
   }
   const page = value as TaskPage;

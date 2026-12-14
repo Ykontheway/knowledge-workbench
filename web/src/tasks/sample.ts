@@ -5,7 +5,7 @@ export function initialTasks(): TaskItem[] {
   return [
     { id: "01300000-0000-4000-8000-000000000001", title: "验证跨工具知识检索", body: "目标：让另一会话检索到本机保存的任务。\n\n验收：保存 Markdown，确认索引结果，再从知识检索页查询任务标题。", state: "doing" },
     { id: "01300000-0000-4000-8000-000000000002", title: "准备工作台体验反馈", body: "记录任务编辑、状态切换与重启恢复的体验。\n\n此处是浏览器样例，可自由编辑并重置。", state: "todo" },
-  ].map(value => ({ ...value, state: value.state as TaskItem["state"], schemaVersion: 1, libraryId: SAMPLE_LIBRARY, revision: 1, indexStatus: "browser", error: null, document: null, createdAt: "2026-12-14T00:00:00Z", updatedAt: "2026-12-14T00:00:00Z" }));
+  ].map(value => ({ ...value, state: value.state as TaskItem["state"], schemaVersion: 1, libraryId: SAMPLE_LIBRARY, revision: 1, indexStatus: "browser", decisions: [], handoff: { summary: "", todos: [] }, error: null, document: null, createdAt: "2026-12-14T00:00:00Z", updatedAt: "2026-12-14T00:00:00Z" }));
 }
 export function readBrowserTasks(): TaskItem[] {
   let text: string | null;

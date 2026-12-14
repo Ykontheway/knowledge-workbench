@@ -53,20 +53,25 @@ def main() -> int:
     action.add_argument("--diagnose", action="store_true")
     action.add_argument("--import-source", type=Path)
     action.add_argument("--serve", action="store_true")
+    action.add_argument("--mcp", action="store_true")
+    parser.add_argument("--library-id")
     parser.add_argument("--database", type=Path)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
-    if not args.serve and args.import_source is None:
+    if not args.serve and not args.mcp and args.import_source is None:
         report = diagnose()
         print(json.dumps(report, ensure_ascii=False))
         return 0 if report["status"] == "ready" else 1
     if args.database is None:
         parser.error("导入或启动服务时需要 --database")
     if diagnose()["status"] != "ready":
-        print(json.dumps({"error": "runtime_not_ready"}))
+        print(json.dumps({"error": "runtime_not_ready"}), file=sys.stderr if args.mcp else sys.stdout)
         return 1
     try:
-        if args.serve:
+        if args.mcp:
+            from mcp_bridge import run_mcp
+            run_mcp(args.database, args.library_id)
+        elif args.serve:
             from workbench_server import run_workbench_server
             run_workbench_server(args.database, port=args.port)
         else:
@@ -83,7 +88,7 @@ def main() -> int:
                 engine.dispose()
         return 0
     except Exception:
-        print(json.dumps({"error": "runtime_operation_failed"}))
+        print(json.dumps({"error": "runtime_operation_failed"}), file=sys.stderr if args.mcp else sys.stdout)
         return 1
 
 

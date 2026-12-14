@@ -11,13 +11,14 @@ from threading import Lock
 
 from import_jobs import ImportJobs, job_id
 from library_store import LibraryError
+from task_contract import BASE_KEYS, EXTENDED_KEYS, extended, task_markdown
 
 MAX_TASK_BYTES = 64 * 1024
 STATES = ('todo', 'doing', 'done')
 
 
 def payload(value):
-    if not isinstance(value, dict) or set(value) != {'title', 'body', 'state'}:
+    if not isinstance(value, dict) or set(value) not in (BASE_KEYS, EXTENDED_KEYS):
         raise LibraryError('task_invalid', 400)
     title, body, state = value['title'], value['body'], value['state']
     if (not all(isinstance(v, str) for v in (title, body, state)) or state not in STATES
@@ -25,6 +26,7 @@ def payload(value):
             or any(ord(c) < 32 or ord(c) == 127 for c in title)
             or '\x00' in body or any(ord(c) < 32 and c not in '\n\r\t' for c in body)):
         raise LibraryError('task_invalid', 400)
+    extended(value)
     try:
         if len(json.dumps(value, ensure_ascii=False).encode()) > MAX_TASK_BYTES:
             raise LibraryError('task_too_large', 413)
@@ -33,13 +35,7 @@ def payload(value):
     return value
 
 
-def markdown(identifier, value):
-    # 原文放入动态围栏，防止用户正文改变任务元数据的结构。
-    import re
-    fence = '`' * max(3, 1 + max((len(m.group()) for m in re.finditer(r'`+', value['body'])), default=0))
-    title = json.dumps(value['title'], ensure_ascii=False)
-    return f'# Knowledge 任务\n\n任务 ID：{identifier}\n标题：{title}\n状态：{value["state"]}\n\n## 工作内容\n\n{fence}text\n{value["body"]}\n{fence}\n'.encode()
-
+markdown = task_markdown
 
 class TaskStore:
     def __init__(self, jobs: ImportJobs):
@@ -80,6 +76,7 @@ class TaskStore:
                     document=result['document'] if result else None, createdAt=row['created_at'], updatedAt=row['updated_at'])
         if detail:
             item['body'] = data['body']
+            item.update(extended(data))
         return item
 
     def get(self, identifier):
@@ -152,7 +149,7 @@ class TaskStore:
                 return item
             with closing(self.connect(True)) as db, db:
                 db.execute("UPDATE tasks SET status='pending',error=NULL WHERE id=?", (identifier,))
-            return self._index(identifier, {key: item[key] for key in ('title', 'body', 'state')})
+            return self._index(identifier, {key: item[key] for key in EXTENDED_KEYS})
         except sqlite3.Error:
             raise LibraryError('task_storage_unavailable', 503) from None
         finally:

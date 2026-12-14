@@ -5,6 +5,7 @@ import { managementProxy } from "./dev/management-proxy.ts";
 import { mutationProxy } from "./dev/mutation-proxy.ts";
 import { connectionProxy } from "./dev/connection-proxy.ts";
 import { libraryProxy } from "./dev/library-proxy.ts";
+import { toolProxy } from "./dev/tool-proxy.ts";
 import { taskProxy } from "./dev/task-proxy.ts";
 import { importProxy } from "./dev/import-proxy.ts";
 import { contextProxy } from "./dev/context-proxy.ts";
@@ -18,7 +19,7 @@ import { evidenceProxy } from "./dev/evidence-proxy.ts";
 // (served under /knowledge/) and on any static host, because routing uses the hash.
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss(), connectionProxy(), libraryProxy(), importProxy(), taskProxy(), searchProxy(), contextProxy(), evidenceProxy(), documentProxy(), historyProxy(), diffProxy(), managementProxy(), mutationProxy()],
+  plugins: [react(), tailwindcss(), connectionProxy(), libraryProxy(), importProxy(), taskProxy(), toolProxy(), searchProxy(), contextProxy(), evidenceProxy(), documentProxy(), historyProxy(), diffProxy(), managementProxy(), mutationProxy()],
   envPrefix: "VITE_",
   server: {
     host: "127.0.0.1",
@@ -31,6 +32,7 @@ export default defineConfig({
   preview: { host: "127.0.0.1", allowedHosts: ["localhost"], cors: false, proxy: {} },
   test: {
     environment: "node",
+    maxWorkers: 2, // Bound CPU/hash work so asynchronous UI checks remain deterministic in CI.
     include: ["src/**/*.test.ts", "src/**/*.test.tsx", "dev/**/*.test.ts"],
   },
 });

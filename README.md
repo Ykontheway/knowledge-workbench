@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d12`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d17`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -118,7 +118,7 @@ POST /v1/workbench/tasks/<UUID>/index?revision=1
 
 D13 临时体验：[任务工作台](https://c3f96c8df335.aime-app.bytedance.net/#tasks?mode=sample)。云端浏览器已核对新建、保存、真实刷新恢复、状态更新与确认重置；17 个线上文件与构建一致，视觉未见明显问题，自动网络捕获仍为 inconclusive。D13 本地提交，正式 Pages 保持 D11。
 
-隔离库已验证重启后记录保留、另一独立 `KnowledgeLibrary` 会话可检索任务。真实 AI 客户端配置、决策与交接记录仍按 D14—D17 计划开发。验收见 [docs/d13-acceptance.md](docs/d13-acceptance.md)。
+隔离库已验证重启后记录保留、另一独立 `KnowledgeLibrary` 会话可检索任务。D14—D17 已加入决策交接、配置生成和只读 MCP 自检，双客户端真实使用仍待实机验收。验收见 [docs/d13-acceptance.md](docs/d13-acceptance.md)。
 
 ## D12 上下文导出
 
@@ -365,3 +365,24 @@ D3 Pages 已通过发布、17 个部署文件与构建内容核对、分页与�
 ## 许可
 
 Apache-2.0。上游来源为 [knowledge-ykforward 0.1.0](https://pypi.org/project/knowledge-ykforward/0.1.0/) 与 [knowledge 仓库](https://github.com/Ykontheway/knowledge)。保留 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+
+
+## D14—D17 决策交接与 AI 工具接入
+
+- D14：任务中添加候选决策，手动确认后显式保存；交接 Markdown 包含候选／确认状态、摘要、待办、任务版本和真实索引锚点。新字段兼容旧任务记录，默认只读继续可查看。
+- D15：侧栏「AI 工具接入」打开 `#tools?mode=sample`，查看 macOS／Windows 示例配置并校验绝对路径。`#tools?mode=live` 从本机宿主生成 Cursor 与 Claude Code 的项目配置，绑定同一资料库；复制后合并到 `.cursor/mcp.json` 和 `.mcp.json`，保留已有配置。
+- D16：本机页面可主动运行真实 stdio MCP 子进程，检查初始化、六个只读工具、检索、完整证据以及任务版本与交接 hash。公开网页不会执行本机自检。此结果仅说明宿主可通信。
+- D17：已保存任务的「到 AI 工具接续此版本」生成接续指令与双客户端操作指引；新增 `scripts/verify-client-traces.py` 核对两端导出的配对工具调用、任务版本和同一证据。实际 Cursor／Claude Code 验收仍待完成，不能用 SDK 自检或模型自述替代。
+
+本机运行需更新依赖：
+
+```bash
+python -m pip install -r requirements-local.txt
+pnpm dev:local -- --database /absolute/path/library.db
+# 需要保存任务时启用已有独立写权限
+pnpm dev:local -- --database /absolute/path/library.db --enable-import
+```
+
+Windows 使用相应盘符绝对路径；路径有空格时按终端规则加引号。配置 JSON 使用参数数组保留空格。工作台运行时依赖 `knowledge-ykforward[api,mcp]==0.1.0`，提供原五个只读工具和新增的 `get_task_handoff(task_id, revision)`；单独的上游 `knowledge-mcp` 不提供任务交接工具。使用打包运行时需要重新构建 D17 小样。
+
+接入步骤和当前验收边界见 [docs/ai-client-handoff.md](docs/ai-client-handoff.md)；本轮验证见 [docs/d14-d17-acceptance.md](docs/d14-d17-acceptance.md)。

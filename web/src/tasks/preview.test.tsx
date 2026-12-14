@@ -59,3 +59,19 @@ it("另一会话修改任务后旧版本保存被拒绝，现有记录不覆盖"
   expect(() => saveBrowserTask(first.id, first.revision, { title: first.title, body: "旧会话", state: "doing" })).toThrow("task_http_409");
   expect(readBrowserTasks().find(t => t.id === first.id)).toEqual(changed);
 });
+
+it("候选与确认决策、交接多行待办持久化且导出绑定已保存版本", async () => {
+  vi.stubGlobal("fetch", vi.fn()); await render();
+  await type("任务标题", "D14 决策交接"); await type("候选决策", "保留候选决定");
+  await act(async () => button("添加候选决策").click());
+  await act(async () => button("确认此决策").click());
+  await type("交接摘要", "摘要 ``` 原文"); await type("交接待办", "第一项\n");
+  expect(container.querySelector<HTMLTextAreaElement>("[aria-label='交接待办']")!.value).toBe("第一项\n");
+  expect(button("保存至浏览器").disabled).toBe(true);
+  await type("交接待办", "第一项\n第二项"); await act(async () => button("保存至浏览器").click());
+  const item = readBrowserTasks().find(t => t.title === "D14 决策交接")!;
+  expect(item.decisions![0]!.status).toBe("confirmed"); expect(item.handoff!.todos).toEqual(["第一项", "第二项"]);
+  expect(container.querySelector("[aria-label='任务交接导出']")!.textContent).toContain("任务版本：1");
+  expect(container.querySelector("a[href^='#tools?']")!.getAttribute("href")).toContain(`task=${item.id}&revision=1`);
+  await type("任务标题", "未保存变化"); expect(button("复制交接 Markdown").disabled).toBe(true);
+});
