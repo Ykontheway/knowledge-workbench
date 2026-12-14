@@ -39,7 +39,7 @@ class TaskTests(unittest.TestCase):
         self.assertEqual(first['indexStatus'], 'indexed')
         self.assertEqual(first['body'], self.value['body'])
         file = self.tasks.directory / (self.identifier + '.md')
-        self.assertIn('正文 `围栏` 😀', file.read_text())
+        self.assertIn('正文 `围栏` 😀', file.read_text(encoding='utf-8'))
         self.jobs.close(); self.jobs = ImportJobs(self.store, self.service); resumed = TaskStore(self.jobs)
         self.assertEqual(resumed.get(self.identifier), first)
         other = KnowledgeLibrary(create_session_factory(self.engine))
@@ -133,6 +133,7 @@ class TaskTests(unittest.TestCase):
     def test_symlink_and_database_replacement_rejected(self):
         file = self.tasks.directory / (self.identifier + '.md'); external = self.tasks.directory / 'external.txt'; external.write_text('unchanged'); file.symlink_to(external)
         item = self.post().json(); self.assertEqual(item['error'], 'task_file_unavailable'); self.assertEqual(external.read_text(), 'unchanged')
+        self.engine.dispose()  # Windows requires closing pooled SQLite handles before replacing the fixture.
         old = self.database.with_suffix('.old'); self.database.rename(old); self.database.write_bytes(old.read_bytes())
         with self.assertRaises(LibraryError): self.tasks.page()
 
