@@ -92,7 +92,7 @@ class HandoffToolsTests(unittest.TestCase):
         path = '/v1/workbench/tools/diagnose'
         for changes, status in [({'Authorization': 'Bearer write-test'}, 401), ({'Origin': 'https://evil.example'}, 403), ({'X-Knowledge-Library': '0'*64}, 409)]:
             self.assertEqual(self.client.post(path, json={'query': 'knowledge'}, headers={**headers, **changes}).status_code, status)
-        for payload in [{'query': ''}, {'query':'a', 'command':'python'}, {'query':'a', 'taskId':str(uuid4())}, {'query':'\x00'}]:
+        for payload in [{'query': ''}, {'query':'a', 'command':'python'}, {'query':'a', 'taskId':str(uuid4())}, {'query':'\x00'}, {'query':'a','taskId':None,'revision':1}, {'query':'a','taskId':42,'revision':1}]:
             self.assertEqual(self.client.post(path,json=payload,headers=headers).status_code, 400)
         self.assertEqual(self.client.post(path,content='{"query":"a","query":"b"}',headers=headers).status_code,400)
         self.assertEqual(self.client.post(path,content='x'*4097,headers=headers).status_code,413)

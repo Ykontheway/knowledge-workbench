@@ -17,7 +17,7 @@ from task_contract import handoff_markdown
 
 
 def handoff_data(tasks, identifier, revision):
-    if type(revision) is not int or not 1 <= revision <= 1000001:
+    if not isinstance(identifier, str) or type(revision) is not int or not 1 <= revision <= 1000001:
         raise LibraryError('task_invalid', 400)
     item = tasks.get(identifier)
     if item['revision'] != revision:
