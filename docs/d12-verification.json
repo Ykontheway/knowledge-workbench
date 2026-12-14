@@ -87,10 +87,119 @@
     "Windows_D12": "pending_push"
   },
   "previewDeployment": {
-    "status": "pending"
+    "status": "deployed_and_checked",
+    "url": "https://1b54680e5cc8.aime-app.bytedance.net",
+    "http": {
+      "files": 17,
+      "status200": true,
+      "byteIdentical": true,
+      "record": "verification/d12-preview-http.json"
+    },
+    "browser": {
+      "passed": true,
+      "environment": "cloud",
+      "url": "https://1b54680e5cc8.aime-app.bytedance.net/#context?mode=sample",
+      "nativeClipboard": true,
+      "exports": [
+        {
+          "parameters": {
+            "query": "健康检查",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 2,
+          "nativeCopySucceeded": true,
+          "downloadRequested": true,
+          "identical": true,
+          "sha256": "d92cff56c00d481874ebc26288699b97ee18fd71cef32ff50f8b06130edc2b1f"
+        },
+        {
+          "parameters": {
+            "query": "健康检查",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 1,
+          "nativeCopySucceeded": true,
+          "downloadRequested": true,
+          "identical": true,
+          "sha256": "17803269ed16249bb0284d7c4402ebc0bf0488ce42ac3ba00faf7316e768950e"
+        },
+        {
+          "parameters": {
+            "query": "回滚",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 2,
+          "nativeCopySucceeded": true,
+          "downloadRequested": true,
+          "identical": true,
+          "sha256": "9dfdfad74fb119fefbdd4c91d04094e4aad88971bbd6ccd05482e179331ce765"
+        },
+        {
+          "parameters": {
+            "query": "回滚",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 1,
+          "nativeCopySucceeded": true,
+          "downloadRequested": true,
+          "identical": true,
+          "sha256": "51a511bbdfd8aa95a64b9c78f64df3780b445aaf8f273541228b408b56313665"
+        },
+        {
+          "parameters": {
+            "query": "order-service",
+            "maxChars": 8000,
+            "maxUnits": 5
+          },
+          "blocks": 1,
+          "nativeCopySucceeded": true,
+          "downloadRequested": true,
+          "identical": true,
+          "sha256": "485c068b170bf98f9d01f05e6cd543f8f6dc5b68cea5ecf987fc6cc27b523a5a"
+        },
+        {
+          "parameters": {
+            "query": "order-service",
+            "maxChars": 8000,
+            "maxUnits": 1
+          },
+          "blocks": 1,
+          "nativeCopySucceeded": true,
+          "downloadRequested": true,
+          "identical": true,
+          "sha256": "f34fad428bd84997c9881c5cf9fbf37515a52cb979f7dea723251096901934de"
+        }
+      ],
+      "rejectionInjected": true,
+      "recoveryDownload": true,
+      "emptyDisabled": true,
+      "liveBlocked": true,
+      "apiRequests": 0,
+      "revokedUrls": 7
+    },
+    "visual": {
+      "initialPageObviousIssues": false,
+      "exportControlsAndRejectionNoticeVisible": true,
+      "exportScreenshotObviousIssues": false,
+      "consoleErrors": 0,
+      "automaticNetworkCheck": "inconclusive",
+      "reason": "no_network_requests_observed",
+      "retried": true
+    },
+    "downloadScope": "浏览器下载请求与 Blob 内容；未核对用户设备保存路径"
   },
   "limitations": [
     "D12 macOS/Windows 剪贴板与下载未实机验收",
     "真实 AI 客户端接入未验收"
-  ]
+  ],
+  "featureCommit": "faefdab",
+  "cleanup": {
+    "browserSession": "released",
+    "ownedRuntimeTestServices": "stopped",
+    "exportObjectUrlsRevoked": 7
+  }
 }
