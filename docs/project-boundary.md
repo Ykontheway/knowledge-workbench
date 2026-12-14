@@ -8,7 +8,7 @@
 | 已发布 Python distribution | `knowledge-ykforward==0.1.0` | 本机安装依赖，Python 要求为 3.11 或以上 |
 | Python 导入与命令 | `knowledge`；`knowledge`、`knowledge-mcp` | 保持上游现有命名 |
 | 独立前端仓库目标 | `Ykontheway/knowledge-workbench` | Web 工作台、公开样例体验及后续桌面宿主 |
-| 当前前端版本 | `0.1.0-d11` | 独立记录每日前端增量，不代表 Python 包的新版本 |
+| 当前前端版本 | `0.1.0-d12` | 独立记录每日前端增量，不代表 Python 包的新版本 |
 
 前端可以单独安装依赖并构建公开样例。连接真实资料库时安装 `requirements-local.txt` 指定的已发布 Python 包；D1 不要求把核心仓库的 `main` 合并到任何新分支。
 
@@ -40,3 +40,5 @@ D11 新增上下文预览，直接复用 `KnowledgeLibrary.build_context`，固�
 
 
 D8 在独立工作台中补充完整文档详情，复用原包只读元数据，依据已保存知识单元还原全文并核对文档 checksum；不修改 Python 包或核心 schema。缺失内容时不从当前文件替代旧版本。本轮 D7／D8 已一起推送，三平台各 55 项 Python 测试、系统／打包运行时与正式 Pages 通过，远端结果见 D8 验收记录。
+
+D12 在浏览器内复制和下载已校验的上下文 Markdown，原文及引用版本保留；无新增 HTTP API、Python 依赖或核心库写入。本轮仅本地开发与临时公开样例验收，正式 GitHub Pages 仍为 D11，真实 AI 客户端使用按后续工单验收。

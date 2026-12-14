@@ -1,6 +1,6 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d11`。
+配合 `knowledge-ykforward==0.1.0` 使用的 React 工作台，当前版本为 `0.1.0-d12`。
 
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -25,6 +25,8 @@ D9 增加历史版本浏览：文档页可选择版本并打开各段落证据�
 D10 增加版本差异查看：从历史版本选择基准，与当前所看版本比较，展示增删改、移动和未变记录、两侧原文与证据入口。验收见 [docs/d10-acceptance.md](docs/d10-acceptance.md)。
 
 D11 增加上下文预览：本机复用 `KnowledgeLibrary.build_context`，展示完整上下文、选入证据与跳过原因，公开提供 16 组真实预置回放。验收见 [docs/d11-acceptance.md](docs/d11-acceptance.md)。
+
+D12 增加上下文导出：复制和下载同一份 Markdown，保留原文、引用、来源及版本；剪贴板未确认时可改用下载。验收见 [docs/d12-acceptance.md](docs/d12-acceptance.md)。
 
 ## 当前可体验的能力
 
@@ -87,7 +89,15 @@ D10 本地开发和验收完成。[打开 D10 临时版本差异样例](https://
 
 `POST /v1/workbench/context` 仅接受 `query`、`maxChars`、`maxUnits`；同源代理注入读凭据，默认只读启动可用。查询不放入 URL 或浏览器存储。参数变更、取消和模式切换清除旧结果，错误与成功无匹配分开显示。
 
-公开版选择四条预置查询及四组预算，回放隔离测试库真实生成的 16 份上下文。生成前将测试库来源和文档位置绑定公开 URI，保留原文、文档版本与真实证据锚点；预览不接受个人查询或连接本机。复现：`python scripts/generate-context-sample.py --check`。复制与 Markdown 下载安排在 D12；AI 客户端接入在后续工单验收。
+公开版选择四条预置查询及四组预算，回放隔离测试库真实生成的 16 份上下文。生成前将测试库来源和文档位置绑定公开 URI，保留原文、文档版本与真实证据锚点；预览不接受个人查询或连接本机。复现：`python scripts/generate-context-sample.py --check`。复制与 Markdown 下载已在 D12 提供；AI 客户端接入在后续工单验收。
+
+## D12 上下文导出
+
+生成有证据的上下文后，在结果页点击“复制 Markdown”或“下载 Markdown”。导出包含查询、资料库 ID、检索时点、预算、每份证据的原文和完整引用标识，以及服务返回的完整上下文。引用保留文档 checksum、段落 hash、lineage 和字符范围，可交给另一个 AI 工具核对。导出的文件额外包含说明和证据清单，长度会超过上下文预算。
+
+复制使用浏览器剪贴板；拒绝、缺失或 5 秒内未确认时显示下载替代，下载不依赖剪贴板权限。文件采用 UTF-8，原文中的 CRLF、emoji、HTML 和 Markdown 保留；文件名包含模式和检索时点，不包含查询或个人路径。更改参数或模式后旧导出结果清除，零预算或无匹配结果不可导出。导出在浏览器内完成，不发送文件或查询，不写入个人资料库。
+
+D12 本地开发完成，尚未推送；正式 GitHub Pages 保持 D11。临时公开预览与浏览器验收在本轮验证后回填。
 
 ## 安装前端依赖
 
