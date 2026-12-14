@@ -89,10 +89,195 @@
     "verifiedAt": "2026-12-14T02:51:21.599Z"
   },
   "runtimeFrozen": {
-    "status": "pending"
+    "passed": true,
+    "workbenchVersion": "0.1.0-d13",
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v22.23.4",
+    "runtime": {
+      "schemaVersion": 1,
+      "status": "ready",
+      "pythonVersion": "3.11.15",
+      "packageVersion": "0.1.0",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "frozen": true,
+      "checks": {
+        "python": "ready",
+        "package": "ready",
+        "api": "ready",
+        "mcp": "ready",
+        "fts5": "ready"
+      }
+    },
+    "isolatedPath": true,
+    "checks": [
+      "D13 本机任务 Markdown 文件与索引",
+      "D13 独立会话检索任务",
+      "D13 编辑版本与重复保存幂等",
+      "D13 冲突与跨来源写入拒绝",
+      "D13 重启后任务和只读检索保留",
+      "D13 只读宿主拒绝保存",
+      "D11 真实上下文原文、Unicode、引用与预算",
+      "D11 超预算、非法控制与库绑定拒绝",
+      "D11 默认只读上下文可用",
+      "D10 compare_documents 真实修改与两侧原文",
+      "D10 双版本 checksum 与缺失版本错误",
+      "D10 回退后固定比较不变",
+      "D10 默认只读运行时差异可用",
+      "D9 发布记录当前版本与分页",
+      "D9 document/lineage 真实段落入口",
+      "D9 历史库绑定与非法控制拒绝",
+      "D9 更新后旧全文保留",
+      "D9 回退选择较早导入版本",
+      "D8 文档全文、来源与 checksum 校验",
+      "D8 固定文档版本与非法控制拒绝",
+      "D7 真实完整证据与 Unicode 字符范围",
+      "D7 内容 hash 与文档版本锚点",
+      "D7 证据库绑定与错版本拒绝",
+      "FTS5 建表写入与匹配",
+      "中文和空格路径真实导入",
+      "真实健康与管理读取",
+      "零预算 lexical 上下文检索",
+      "D6 真实 lexical/active 检索与只读校验",
+      "D6 无匹配与非法控制区分",
+      "D6 资料库绑定与默认只读检索",
+      "真实来源与文档列表",
+      "来源筛选与绑定资料库身份",
+      "只读列表不修改数据库",
+      "写入、跨来源和任意数据库参数拒绝",
+      "真实单文件上传与结果可查询",
+      "默认只读启动拒绝导入",
+      "服务端导入记录与失败原因",
+      "同请求与重试幂等",
+      "同名跳过不创建版本",
+      "重启后记录保留且不重复导入",
+      "重复启动拒绝且原服务保留",
+      "启动器正常停止",
+      "原端口再次启动并停止",
+      "停止后 API 与 Web 端口关闭"
+    ],
+    "verifiedAt": "2026-12-14T02:53:08.555Z"
   },
   "temporaryPreview": {
-    "status": "pending"
+    "status": "interaction_and_asset_checks_passed",
+    "url": "https://c3f96c8df335.aime-app.bytedance.net/#tasks?mode=sample",
+    "browser": "cloud",
+    "site": "c3f96c8df335.aime-app.bytedance.net",
+    "checks": [
+      "中文与 emoji 任务正文原生输入并保存",
+      "真实页面刷新后任务仍可读取",
+      "编辑状态后版本递增为 v2",
+      "确认重置恢复两项公开样例并清除任务存储",
+      "公开 live 深链接阻断",
+      "浏览器资源记录中无 /v1/ 请求",
+      "17 个线上文件逐字节与本地构建一致"
+    ],
+    "savedExample": {
+      "title": "D13 云端公开体验",
+      "body": "合成任务 中文与 emoji 😀\n刷新后验证内容保留。",
+      "state": "done",
+      "revision": 2
+    },
+    "reset": {
+      "reset": true,
+      "restored": true,
+      "personal": false
+    },
+    "blocked": {
+      "blocked": true,
+      "apiRequests": 0,
+      "text": "只读预览此入口不在预览范围浏览器任务样例 · 可编辑此预览仅开放静态回放实时 API 和受控更新仅用于本机工作台，本预览不会连接后端或提交变更。可从回放导览查看已导出的任务、评测对照和历史证据。查看三阶段回放"
+    },
+    "staticFiles": [
+      {
+        "name": "index.html",
+        "status": 200,
+        "bytes": 763
+      },
+      {
+        "name": "replay.json",
+        "status": 200,
+        "bytes": 263215
+      },
+      {
+        "name": "favicon.svg",
+        "status": 200,
+        "bytes": 272
+      },
+      {
+        "name": "assets/index-DW2mhHmJ.css",
+        "status": 200,
+        "bytes": 45719
+      },
+      {
+        "name": "assets/index-DikvqJs5.js",
+        "status": 200,
+        "bytes": 1016921
+      },
+      {
+        "name": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "status": 200,
+        "bytes": 25960
+      },
+      {
+        "name": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "status": 200,
+        "bytes": 18748
+      },
+      {
+        "name": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "status": 200,
+        "bytes": 11232
+      },
+      {
+        "name": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+        "status": 200,
+        "bytes": 18996
+      },
+      {
+        "name": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "status": 200,
+        "bytes": 85068
+      },
+      {
+        "name": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "status": 200,
+        "bytes": 48256
+      },
+      {
+        "name": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "status": 200,
+        "bytes": 10252
+      },
+      {
+        "name": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+        "status": 200,
+        "bytes": 12108
+      },
+      {
+        "name": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+        "status": 200,
+        "bytes": 9004
+      },
+      {
+        "name": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+        "status": 200,
+        "bytes": 15196
+      },
+      {
+        "name": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+        "status": 200,
+        "bytes": 40404
+      },
+      {
+        "name": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+        "status": 200,
+        "bytes": 7504
+      }
+    ],
+    "visual": "两次检查均未发现明显布局问题，控制台日志为空",
+    "automatedNetworkVerification": "inconclusive: no_network_requests_observed，重试一次仍相同；以上交互与逐文件 HTTP 检查为独立证据"
   },
   "remote": {
     "pushed": false,
@@ -101,5 +286,7 @@
   "limitations": [
     "macOS/Windows D13 CI 未执行",
     "真实 AI 客户端配置及验证按后续 D15—D17 计划开发"
-  ]
+  ],
+  "developmentCommit": "cecf4d0",
+  "verifiedAt": "2026-12-14T02:53:08.555Z"
 }
