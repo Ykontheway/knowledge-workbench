@@ -31,6 +31,8 @@ from diff_routes import add_diff_routes
 from task_store import TaskStore
 from task_routes import add_task_routes
 from tool_routes import add_tool_routes
+from chat_store import ChatStore
+from chat_routes import add_chat_routes
 
 
 def add_library_routes(app, store: LibraryStore, api_key: str) -> None:
@@ -107,6 +109,7 @@ def run_workbench_server(database: Path, port: int) -> None:
         tasks = TaskStore(jobs)
         add_task_routes(app, tasks, api_key, write_key, origin)
         add_tool_routes(app, tasks, api_key, origin)
+        add_chat_routes(app, ChatStore(tasks), api_key, write_key, origin)
         uvicorn.run(app, host="127.0.0.1", port=port, access_log=False)
     finally:
         if jobs is not None:

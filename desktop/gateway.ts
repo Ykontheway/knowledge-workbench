@@ -6,6 +6,7 @@ import { managementConfig, managementMiddleware } from "../web/dev/management-pr
 import { importConfig, importMiddleware } from "../web/dev/import-proxy.ts";
 import { libraryProxy } from "../web/dev/library-proxy.ts";
 import { taskMiddleware } from "../web/dev/task-proxy.ts";
+import { chatMiddleware } from "../web/dev/chat-proxy.ts";
 import { toolMiddleware } from "../web/dev/tool-proxy.ts";
 import { searchMiddleware } from "../web/dev/search-proxy.ts";
 import { contextMiddleware } from "../web/dev/context-proxy.ts";
@@ -31,7 +32,7 @@ export function createGateway(env: Record<string, string | undefined>, port: num
     Object.assign(process.env, before);
   }
   const read = managementConfig(env), write = importConfig(env);
-  handlers.unshift(connectionMiddleware(read, () => port, runtime), importMiddleware(write, () => port), taskMiddleware(write, () => port), toolMiddleware(write, () => port), searchMiddleware(read, () => port), contextMiddleware(read, () => port));
+  handlers.unshift(connectionMiddleware(read, () => port, runtime), importMiddleware(write, () => port), taskMiddleware(write, () => port), chatMiddleware(write, () => port), toolMiddleware(write, () => port), searchMiddleware(read, () => port), contextMiddleware(read, () => port));
   handlers.push(managementMiddleware(read, () => port));
   const server = createServer((req, res) => {
     // The socket is private to main; other local HTTP callers cannot invoke this gateway.

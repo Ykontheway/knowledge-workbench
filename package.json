@@ -18,6 +18,7 @@
     "diagnose": "node scripts/diagnose.mjs",
     "build:runtime": "node scripts/build-runtime.mjs",
     "verify:runtime": "node scripts/verify-runtime.mjs",
+    "verify:chat": "node scripts/verify-chat.mjs",
     "build:desktop": "pnpm build && node scripts/build-desktop.mjs",
     "desktop": "electron desktop/dist",
     "verify:desktop": "node --test desktop/*.test.mjs",

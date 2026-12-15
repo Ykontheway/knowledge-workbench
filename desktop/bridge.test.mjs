@@ -20,3 +20,9 @@ test("仅可信主窗口与主 frame 可调用 IPC", () => {
   frame.url = "https://example.org";
   assert(!trustedFrame({ sender: contents, senderFrame: frame }, window));
 });
+test("聊天归档单独支持 4 MiB，其他请求仍保持 1 MiB", () => {
+  const body = new Uint8Array(1024 * 1024 + 1);
+  assert.equal(validateRequest(make({ path: "/v1/workbench/chat/import", body })).bytes.length, body.length);
+  assert.throws(() => validateRequest(make({ path: "/v1/workbench/imports", body })));
+  assert.throws(() => validateRequest(make({ path: "/v1/workbench/chat/import", body: new Uint8Array(4 * 1024 * 1024 + 1) })));
+});

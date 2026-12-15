@@ -9,8 +9,8 @@
 | 平台 | 候选格式 | 安装方法 | 本轮状态 |
 |---|---|---|---|
 | macOS Apple Silicon / arm64 | DMG、ZIP | 打开 DMG，把 Knowledge Workbench 拖到 Applications；或解压 ZIP 后移动 `.app` | 原生构建、ZIP 解压安装与启动自检通过 |
-| macOS Intel / x64 | DMG、ZIP | 使用 x64 包，步骤同上 | 原生 CI 已配置，尚未执行 |
-| Windows x64 | ZIP 便携版 | 解压到可写的固定目录，双击 Knowledge Workbench.exe；保留整个目录 | 原生 CI 已配置，尚未执行 |
+| macOS Intel / x64 | DMG、ZIP | 使用 x64 包，步骤同上 | 原生候选构建、ZIP 安装直启检查通过；实际交互和升级待验收 |
+| Windows x64 | ZIP 便携版 | 解压到可写的固定目录，双击 Knowledge Workbench.exe；保留整个目录 | 原生候选构建、ZIP 安装直启检查通过；实际交互和升级待验收 |
 
 Windows Alpha 使用便携安装，暂不提供 MSI／NSIS 安装向导。不要只复制 `.exe`，也不要移动包内 runtime-bundle。Mac 不能使用 Linux 冻结产物，arm64 与 x64 也不能混用。
 
@@ -20,7 +20,7 @@ Mac 候选使用已验证的本地 ad-hoc 签名，没有 Developer ID 签名和
 
 1. 打开工作台，在首次引导中体验样例检索、证据和任务交接。
 2. 进入「本机连接」，确认桌面服务运行。服务默认只读。
-3. 需要导入或保存任务时，先停止服务，勾选「允许本次服务导入与任务保存」，再启动。
+3. 需要导入、保存任务或使用会话与模型时，先停止服务，勾选「允许本次服务导入与任务保存」，再启动。
 4. 在导入页选择 Markdown／TXT，载入并确认导入。单文件上限 1 MiB；目录只列第一层，最多 100 项。
 5. 检索导入内容，打开完整证据与文档，核对 checksum；保存任务后可以生成交接内容。
 6. 在 AI 工具接入页复制 MCP 配置，由外部客户端独立启动。工作台关闭后 MCP 仍可使用。

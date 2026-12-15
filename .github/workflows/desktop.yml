@@ -42,6 +42,7 @@ jobs:
           export KNOWLEDGE_RUNTIME="$GITHUB_WORKSPACE/.runtime/dist/knowledge-runtime/knowledge-runtime"
           if [[ "$RUNNER_OS" == "Windows" ]]; then export KNOWLEDGE_RUNTIME="$KNOWLEDGE_RUNTIME.exe"; fi
           pnpm verify:desktop
+          pnpm verify:chat
       - name: Linux Electron 生产检索与 UI 退出后外部 MCP
         if: runner.os == 'Linux'
         run: |

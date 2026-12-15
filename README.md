@@ -2,7 +2,7 @@
 
 配合 `knowledge-ykforward[api,mcp]==0.1.0` 使用的 React / Electron 工作台，当前候选版本 **0.1.0-alpha.2**。
 
-[公开样例体验](https://ykontheway.github.io/knowledge-workbench/#home) · [当前交付状态](docs/current-status.md) · [安装、备份与升级](docs/alpha-install-upgrade.md) · [AI 工具接续](docs/ai-client-handoff.md) · [变更记录](CHANGELOG.md)
+[公开样例体验](https://ykontheway.github.io/knowledge-workbench/#home) · [当前交付状态](docs/current-status.md) · [安装、备份与升级](docs/alpha-install-upgrade.md) · [会话与模型使用说明](docs/chat-workbench.md) · [AI 工具接续](docs/ai-client-handoff.md) · [变更记录](CHANGELOG.md)
 
 ## 现在可以做什么
 
@@ -12,8 +12,10 @@
 - 保存任务、候选与已确认决策，导出固定任务版本的交接内容。
 - 为 Cursor、Claude Code 生成同一资料库的 MCP 配置，执行宿主 stdio 自检。
 - 在桌面管理本机服务、选择文件与目录、导出和恢复备份、查看版本及诊断。
+- 在统一会话中导入 Knowledge／OpenAI／ChatGPT／Claude JSON，保存完整消息树、来源与模型尝试，导出 JSON 和 Markdown。
+- 接入 OpenAI 兼容、Anthropic、Gemini，手动切换模型继续同一会话，或按任务类别自动路由并启用有界失败回退。
 
-共享知识和任务通过 MCP 接续，六个工具均为只读。任务更新在工作台显式保存；完整聊天迁移、模型自动路由与统一账号管理尚未实现。
+共享知识和任务通过 MCP 接续，六个工具均为只读。新增会话与模型功能已接入当前源码，尚未进入旧 Alpha 候选或线上 Pages。聊天 JSON 保留全部记录，附件文件、客户端私有状态及统一账号管理的范围见[会话使用说明](docs/chat-workbench.md)。
 
 ## 公开体验与本机体验
 

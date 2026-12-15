@@ -111,6 +111,12 @@ def summary(folder):
             if table == 'jobs':
                 for body, fingerprint in db.execute('SELECT body,fingerprint FROM jobs'):
                     if hashlib.sha256(body).hexdigest() != fingerprint: raise BackupError('backup_payload_invalid')
+            if table == 'tasks' and db.execute("SELECT 1 FROM sqlite_master WHERE name='chats'").fetchone():
+                from chat_contract import validate_session
+                counts['chats'] = db.execute('SELECT count(*) FROM chats').fetchone()[0]
+                for payload, in db.execute('SELECT payload FROM chats'):
+                    try: validate_session(json.loads(payload))
+                    except Exception: raise BackupError('backup_payload_invalid') from None
     return counts
 
 
@@ -234,6 +240,9 @@ def rebind(folder, manifest, database, directory):
                 if result:
                     value = json.loads(result); result_ids(value); encoded = json.dumps(value, ensure_ascii=False)
                 db.execute(f'UPDATE {table} SET library_id=?,result=? WHERE id=?', (identity, encoded, identifier))
+            if table == 'tasks' and db.execute("SELECT 1 FROM sqlite_master WHERE name='chats'").fetchone():
+                db.execute('UPDATE chats SET library_id=?', (identity,))
+                db.execute('UPDATE chat_settings SET library_id=?', (identity,))
 
 
 def apply_snapshot(archive_path, database, directory):

@@ -48,6 +48,11 @@ jobs:
         run: python -m unittest discover -s runtime -p 'test_*.py' -v
       - run: pnpm build:runtime
       - run: pnpm build && node scripts/build-desktop.mjs --with-runtime
+      - name: 冻结会话、模型切换与回退验证
+        run: |
+          export KNOWLEDGE_RUNTIME="$GITHUB_WORKSPACE/.runtime/dist/knowledge-runtime/knowledge-runtime"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then export KNOWLEDGE_RUNTIME="$KNOWLEDGE_RUNTIME.exe"; fi
+          pnpm verify:chat
       - name: 构建本平台与架构安装候选
         run: pnpm package:desktop
       - name: 启动打包应用自身，验证导入、检索、恢复和起停

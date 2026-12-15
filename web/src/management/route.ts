@@ -9,9 +9,10 @@ import { parseImportRoute, type ImportRoute } from "../imports/route";
 import { parseSearchRoute, type SearchRoute } from "../search/route";
 import { parseDocumentRoute, type DocumentRoute } from "../documents/route";
 import { parseEvidenceRoute, type EvidenceRoute } from "../evidence/route";
+import { parseChatRoute, type ChatRoute } from "../chat/route";
 
 export type DemoView = "overview" | "trace" | "diff";
-export type View = DemoView | "home" | "connection" | "library" | "import" | "tools" | "tasks" | "search" | "context" | "evidence" | "document" | "comparison" | "lifecycle" | "evaluation" | "guide" | "changes";
+export type View = DemoView | "chat" | "home" | "connection" | "library" | "import" | "tools" | "tasks" | "search" | "context" | "evidence" | "document" | "comparison" | "lifecycle" | "evaluation" | "guide" | "changes";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INTEGER_PATTERN = /^(0|[1-9]\d*)$/;
@@ -137,7 +138,7 @@ export type EvaluationRoute = EvaluationCompareRoute | EvaluationInvalidRoute;
 export type GuideRoute = GuideCompareRoute | GuideInvalidRoute;
 export type ChangesHashRoute = ChangesRoute | ChangesInvalidRoute;
 export type EntryRoute = { readonly view: "home" | "connection" };
-export type HashRoute = EntryRoute | DemoRoute | LibraryRoute | ImportRoute | TaskRoute | ToolRoute | SearchRoute | ContextRoute | EvidenceRoute | DocumentRoute | DiffRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
+export type HashRoute = ChatRoute | EntryRoute | DemoRoute | LibraryRoute | ImportRoute | TaskRoute | ToolRoute | SearchRoute | ContextRoute | EvidenceRoute | DocumentRoute | DiffRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
 
 export interface BreadcrumbMeta {
   readonly section: string;
@@ -305,6 +306,7 @@ function parseManagedSegments(segments: readonly string[], rawHash: string, sear
 }
 
 export function parseHashRoute(rawHash: string): HashRoute {
+  if (/^#?chat(?:$|[?/%\\\s])/i.test(rawHash)) return parseChatRoute(rawHash);
   if (/^#?compare(?:$|[?/%\\\s])/i.test(rawHash)) return parseDiffRoute(rawHash);
   if (/^#?document(?:$|[?/%\\\s])/i.test(rawHash)) return parseDocumentRoute(rawHash);
   if (/^#?evidence(?:$|[?/%\\\s])/i.test(rawHash)) return parseEvidenceRoute(rawHash);
@@ -418,6 +420,8 @@ function breadcrumbSection(mode: ManagementMode): { readonly section: string; re
 
 export function getBreadcrumbMeta(route: HashRoute): BreadcrumbMeta {
   switch (route.view) {
+    case "chat":
+      return { section: route.mode === "live" ? "本机会话与模型" : "公开会话样例", title: "统一会话", tone: route.mode === "live" ? "live" : "demo" };
     case "home":
       return { section: "Knowledge", title: "工作台入口", tone: "demo" };
     case "connection":
