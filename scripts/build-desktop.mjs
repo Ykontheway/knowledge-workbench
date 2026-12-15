@@ -16,5 +16,5 @@ for (const file of ["LICENSE", "NOTICE"]) await cp(resolve(root, file), resolve(
 await cp(resolve(root, "runtime"), resolve(target, "runtime"), { recursive: true, filter: path => !path.includes("__pycache__") && !path.endsWith(".pyc") && !path.includes("/test_") });
 const { version } = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
 await writeFile(resolve(target, "package.json"), JSON.stringify({ name: "knowledge-workbench-desktop", version, sourceCommit: sourceCommit(root), private: true, type: "module", main: "desktop/main.mjs" }, null, 2));
-if (process.argv.includes("--with-runtime")) await cp(resolve(root, ".runtime/dist/knowledge-runtime"), resolve(target, "runtime-bundle"), { recursive: true });
+if (process.argv.includes("--with-runtime")) await cp(resolve(root, ".runtime/dist/knowledge-runtime"), resolve(target, "runtime-bundle"), { recursive: true, verbatimSymlinks: true });
 console.log("桌面生产资源已准备：desktop/dist；--with-runtime 可带入当前平台冻结运行时。");

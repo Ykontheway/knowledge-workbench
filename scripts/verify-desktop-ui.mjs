@@ -11,10 +11,11 @@ const env = { ...process.env, KNOWLEDGE_DESKTOP_TEST_DATA: data }, args = [resol
 if (process.env.KNOWLEDGE_ELECTRON_TEST_NO_SANDBOX === "1") args.unshift("--no-sandbox");
 function launch(command, argv) {
   const child = spawn(command, argv, { cwd: root, env, stdio: ["pipe", "pipe", "pipe"], windowsHide: true }); child.output = ""; child.errors = "";
-  child.stdout.on("data", v => { child.output += v; if (process.env.KNOWLEDGE_DESKTOP_DEBUG) process.stdout.write(v); }); child.stderr.on("data", v => { child.errors = (child.errors + v).slice(-12000); if (process.env.KNOWLEDGE_DESKTOP_DEBUG) process.stderr.write(v); }); child.on("error", () => {}); return child;
+  child.stdout.setEncoding("utf8"); child.stderr.setEncoding("utf8");
+  child.stdout.on("data", v => { child.output += v; if (process.env.KNOWLEDGE_DESKTOP_DEBUG) process.stdout.write(v); }); child.stderr.on("data", v => { child.errors = (child.errors + v).slice(-12000); if (process.env.KNOWLEDGE_DESKTOP_DEBUG) process.stderr.write(v); }); child.on("error", () => {}); child.once("close", () => { child.closed = true; }); return child;
 }
 async function wait(child, token) { for (let i = 0; i < 350; i++) { if (child.output.includes(token)) return; if (child.exitCode !== null || child.signalCode !== null) throw Error(child.output + child.errors); await new Promise(done => setTimeout(done, 200)); } throw Error("desktop_timeout " + child.errors); }
-async function exited(child) { for (let i = 0; i < 100; i++) { if (child.exitCode !== null || child.signalCode !== null) return; await new Promise(done => setTimeout(done, 100)); } throw Error("desktop_exit_timeout"); }
+async function exited(child) { for (let i = 0; i < 100; i++) { if (child.closed) return; await new Promise(done => setTimeout(done, 100)); } throw Error("desktop_exit_timeout"); }
 let ui, external;
 try {
   ui = launch(electron, args); await wait(ui, "DESKTOP_SMOKE_READY");
@@ -32,4 +33,4 @@ try {
   const { version } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
   const result = { schemaVersion: 1, status: "passed", version, platform: process.platform, architecture: process.arch, electron: "45.7.0", clientVerified: false, checks: [...facts.checks, "single_instance", "ui_exit_owned_ports_closed", "ui_exit_owned_pid_gone", ...probe.checks, "fresh_external_session_after_ui_exit"], checkedAt: new Date().toISOString() };
   await mkdir(join(root, "verification"), { recursive: true }); await writeFile(join(root, "verification/desktop-current.json"), JSON.stringify(result, null, 2) + "\n"); console.log(JSON.stringify(result));
-} finally { if (ui?.exitCode === null) { ui.stdin.write("stop\n"); await exited(ui).catch(() => ui.kill()); } if (external?.exitCode === null) external.kill(); await rm(data, { recursive: true, force: true }); }
+} finally { if (ui?.exitCode === null) { ui.stdin.write("stop\n"); await exited(ui).catch(() => ui.kill()); } if (external?.exitCode === null) { external.kill(); await exited(external).catch(() => {}); } await rm(data, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); }

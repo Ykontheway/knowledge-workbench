@@ -43,7 +43,7 @@ class BackupTests(unittest.TestCase):
         bs.restore(self.database, self.archive)
         self.assertEqual(LibraryStore(self.database).library_id, identity)
         self.assertEqual(self.open_tasks().get(self.task['id']), self.task)
-        self.assertIn('中文任务', (self.tasks.directory / (self.task['id'] + '.md')).read_text())
+        self.assertIn('中文任务', (self.tasks.directory / (self.task['id'] + '.md')).read_text(encoding='utf-8'))
         self.assertFalse(bs.journal_paths(self.database)[0].exists())
 
     def test_member_limit_counts_databases_and_manifest_before_publishing(self):
