@@ -70,8 +70,8 @@ else {
     await writeFile(join(data, "client-config.json"), JSON.stringify(config.clients[0].config));
     await writeFile(join(data, "checks.json"), JSON.stringify({ checks, apiPort: host.apiPort, webPort: host.webPort, pid: host.child.pid, libraryId: cap.library.id, database: host.database }));
     console.log("DESKTOP_SMOKE_READY");
-    // Windows GUI Electron does not reliably receive the launching shell's stdin.
-    // Keep test control out of the production app and exercise normal app.quit.
+    // Windows GUI Electron 不能可靠接收启动 shell 的 stdin。
+    // 测试控制只存在于此程序中，退出仍走正常 app.quit 生命周期。
     const stop = setInterval(() => { if (existsSync(join(data, "stop-ui"))) { clearInterval(stop); console.log("DESKTOP_STOP_REQUESTED"); app.quit(); } }, 100);
     stop.unref();
   } catch (error) { console.error("DESKTOP_SMOKE_FAILED", error.message); if (desktop) await desktop.host.stop(true); app.exit(1); }

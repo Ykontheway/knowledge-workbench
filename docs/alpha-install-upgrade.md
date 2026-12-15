@@ -80,4 +80,17 @@ pnpm verify:alpha
 
 `.github/workflows/alpha-candidates.yml` 在 macOS arm64、macOS x64、Windows x64 各自构建和验收。上传候选、Manifest、检查记录和可用截图；没有自动创建 Release、上传 PyPI 或合并 main 的步骤。
 
+验证实际旧应用到新应用的升级时，可在同一机器运行：
+
+```sh
+python scripts/verify-alpha-upgrade.py \
+  --previous-app '/absolute/path/to/previous/Knowledge Workbench' \
+  --current-app '/absolute/path/to/current/Knowledge Workbench' \
+  --output verification/alpha/upgrade.json
+```
+
+该脚本依次启动两个真实安装应用，在隔离临时目录核对旧文档、证据标识、任务 revision／checksum、托管原文、固定 MCP launcher 与升级前恢复点。只接受真实应用自身返回的版本，不通过修改版本记录模拟旧应用。脚本结束清理测试库；它不使用用户资料，也不替代原生对话框、输入法、物理屏幕和失败升级的人工验收。
+
+收尾记录绑定被测源码提交。若后续 HEAD 仅增加文档，发行门禁仍须在候选对应提交的独立 checkout 执行，不能把较新 HEAD 填成旧候选的来源。
+
 完成真实原生文件选择、输入法、高 DPI、快捷键、升级与两 AI 客户端同证据验收后，按 `alpha-user-acceptance.example.json` 记录真实结果，保存为 `verification/alpha/user-acceptance.json`。将三平台候选与 Manifest 放到同一目录，运行 `pnpm verify:alpha:release`。三个 Manifest 和应用自身运行记录必须包含同一真实 `sourceCommit`，人工验收也绑定该提交；候选必需格式为 Mac ZIP／DMG 和 Windows ZIP。该门禁只读，缺少任何实际产物或验收项均阻止发行准备。不要把模板里的 pending／false 改成未经验证的通过状态。
