@@ -4,6 +4,8 @@
 
 D22—D28 增加一致性备份与恢复、版本和手动升级、诊断导出、首次引导、跨平台快捷键及原生安装候选流程。Mac arm64 已完成原生构建、ZIP 安装直启和 21 项应用检查；Windows x64／Intel Mac 的新原生流水线与真实交互验收待执行。详情见 [七任务验收](docs/d22-d28-acceptance.md) 和 [Alpha 安装升级说明](docs/alpha-install-upgrade.md)。GitHub Release 尚未发行，Pages 更新需推送后执行。
 
+本轮临时样例预览：[打开新版工作台](https://9de676ea608b.aime-app.bytedance.net/#home)。本地浏览器已验证引导、检索、证据与任务交接，17 个线上静态文件与构建一致；此链接与现有 GitHub Pages 部署分别记录。
+
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
 

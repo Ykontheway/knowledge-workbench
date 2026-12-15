@@ -24,6 +24,7 @@
   "desktopLinuxUi": {
     "schemaVersion": 1,
     "status": "passed",
+    "version": "0.1.0-alpha.1",
     "platform": "linux",
     "architecture": "x64",
     "electron": "45.7.0",
@@ -59,7 +60,7 @@
       "evidence_after_exit",
       "fresh_external_session_after_ui_exit"
     ],
-    "checkedAt": "2026-12-15T07:29:50.889Z"
+    "checkedAt": "2026-12-15T07:33:10.481Z"
   },
   "installedApps": {
     "linux": {
@@ -152,5 +153,23 @@
   ],
   "releaseGate": "blocked",
   "pushed": false,
-  "pypiPublished": false
+  "pypiPublished": false,
+  "previewDeployment": {
+    "url": "https://9de676ea608b.aime-app.bytedance.net/#home",
+    "browser": "local",
+    "staticFilesVerified": 17,
+    "allBytesMatch": true,
+    "browserChecks": [
+      "three_step_welcome",
+      "sample_search",
+      "fixed_evidence",
+      "task_edit_and_handoff",
+      "live_deep_link_blocked",
+      "no_localhost_requests",
+      "no_horizontal_overflow"
+    ],
+    "automaticVisualStatus": "inconclusive",
+    "automaticVisualIssue": "no_network_requests_observed",
+    "githubPagesUpdated": false
+  }
 }

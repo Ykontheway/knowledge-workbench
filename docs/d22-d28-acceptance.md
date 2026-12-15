@@ -31,6 +31,10 @@
 
 ## 包与发行边界
 
+本轮临时公开样例预览：[打开 Alpha 样例](https://9de676ea608b.aime-app.bytedance.net/#home)。这次访问使用用户的本地浏览器，仅浏览该预览站点，已验证三步引导、样例检索、固定段落证据、任务编辑／交接入口及本机深链接阻断；没有读取个人文档，也没有保存新的样例任务。首页、检索与任务页面未发现水平溢出。线上 17 个静态文件均与本地构建逐字一致。
+
+自动视觉检查未发现明显布局或控制台错误，但其网络观测返回 `inconclusive / no_network_requests_observed`；经过重试后仍保留该状态。上述浏览器结果和独立 HTTP／文件校验补充了实际加载证据，不将自动检查本身改记为 passed。GitHub Pages 仍为上轮部署，未在本轮更新。
+
 Mac arm64 产生 DMG 和 ZIP，本地 ad-hoc 签名已通过 `codesign --verify --deep --strict`，没有 Developer ID 和公证。候选包保留在用户 Mac 的 `/tmp/knowledge-d28-native/repo/verification/alpha/`；正式下载入口尚未发布。
 
 Windows／Mac x64 已配置各自的原生 runner；当前分支新代码尚未推送，因此新流水线尚未执行。Linux 产物仅用于工程验证，不冒充其他平台产物。
