@@ -5,9 +5,36 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ServiceHost } from "./service.mjs";
 import { RequestBridge } from "./bridge.mjs";
-import { Maintenance } from "./maintenance.mjs";
+import { Maintenance, runtimeOperation } from "./maintenance.mjs";
 import { root, runtimeCommand } from "../scripts/runtime.mjs";
 const version = "0.1.0-alpha.1";
+test("维护操作等到 stdout 关闭，读取进程退出后到达的完整 JSON", { timeout: 10000 }, async () => {
+  const descendant = "setTimeout(()=>process.stdout.write('\"ready\"}'),150)";
+  const script = `process.stdout.write('{\"status\":',()=>{require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(descendant)}],{stdio:['ignore',process.stdout,'ignore']});process.exit(0)})`;
+  assert.deepEqual(await runtimeOperation({ executable: process.execPath, prefix: ["-e", script] }, [], root), { status: "ready" });
+});
+
+test("恢复只使用已确认的受控副本，原路径替换不会改变恢复内容", async () => {
+  const data = await mkdtemp(join(tmpdir(), "knowledge-confirmed-copy-")), archive = join(data, "source.knwb");
+  const host = { state: "ready", importEnabled: true, database: join(data, "workbench.db"), stop: async () => { host.state = "stopped"; }, start: async () => { host.state = "ready"; } };
+  const maintenance = new Maintenance({ host, bridge: { close() {} }, data, version, packaged: false });
+  let snapshot;
+  try {
+    await writeFile(archive, "confirmed contents");
+    maintenance.run = async args => {
+      if (args[1] !== archive) {
+        snapshot = args[1]; assert.equal(await readFile(snapshot, "utf8"), "confirmed contents");
+        if (args[0] === "--inspect-backup") await writeFile(archive, "other valid backup contents");
+        if (args[0] === "--restore-backup") return { status: "restored" };
+      }
+      return { counts: {} };
+    };
+    const selected = await maintenance.selectBackup({ showOpenDialog: async () => ({ canceled: false, filePaths: [archive] }) });
+    assert.equal((await maintenance.restoreBackup(selected.token)).status, "restored");
+    assert.notEqual(snapshot, archive); await assert.rejects(readFile(snapshot)); assert.equal(host.state, "ready");
+    assert.equal(await readFile(archive, "utf8"), "other valid backup contents");
+  } finally { await rm(data, { recursive: true, force: true }); }
+});
 test("真实维护：恢复确认、升级恢复点、凭据过滤与兼容性门禁", { timeout: 180000 }, async () => {
   const data = await mkdtemp(join(tmpdir(), "knowledge-maintenance-"));
   const host = new ServiceHost({ command: runtimeCommand(), cwd: root, database: join(data, "libraries/workbench.db"), examples: join(root, "examples") });

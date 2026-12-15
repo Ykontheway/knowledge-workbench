@@ -5,9 +5,12 @@ import { createReadStream } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { root, runtimeDiagnosis } from "./runtime.mjs";
+import { sourceCommit } from "./alpha-contracts.mjs";
 const platform = process.platform, arch = process.arch;
 if (!((platform === "darwin" && ["arm64", "x64"].includes(arch)) || (platform === "win32" && arch === "x64") || (platform === "linux" && arch === "x64"))) throw Error("unsupported_native_platform");
 const metadata = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+const commit = sourceCommit(root), bundled = JSON.parse(await readFile(join(root, "desktop/dist/package.json"), "utf8"));
+if (bundled.version !== metadata.version || bundled.sourceCommit !== commit) throw Error("desktop_resources_stale_rebuild_required");
 const runtime = join(root, "desktop/dist/runtime-bundle", platform === "win32" ? "knowledge-runtime.exe" : "knowledge-runtime");
 const diagnosis = runtimeDiagnosis({ executable: runtime, prefix: [] });
 const aliases = { x86_64: "x64", amd64: "x64", aarch64: "arm64", arm64: "arm64" };
@@ -36,7 +39,7 @@ if (platform === "darwin") {
 }
 const artifacts = [];
 for (const file of files) { const hash = createHash("sha256"); for await (const chunk of createReadStream(join(out, file))) hash.update(chunk); artifacts.push({ file, bytes: (await stat(join(out, file))).size, sha256: hash.digest("hex") }); }
-const manifest = { schemaVersion: 1, version: metadata.version, coreVersion: "0.1.0", electronVersion: "45.7.0", platform, architecture: arch, runtime: diagnosis.report, signing: platform === "darwin" ? "ad-hoc" : "unsigned", signatureVerified: platform === "darwin", notarized: false, nativeAppSmoke: false, realUserAcceptance: false, artifacts, createdAt: new Date().toISOString() };
+const manifest = { schemaVersion: 1, version: metadata.version, sourceCommit: commit, coreVersion: "0.1.0", electronVersion: "45.7.0", platform, architecture: arch, runtime: diagnosis.report, signing: platform === "darwin" ? "ad-hoc" : "unsigned", signatureVerified: platform === "darwin", notarized: false, nativeAppSmoke: false, realUserAcceptance: false, artifacts, createdAt: new Date().toISOString() };
 await writeFile(join(out, `${stem}.json`), JSON.stringify(manifest, null, 2));
 await writeFile(join(out, "application-path.json"), JSON.stringify({ application, platform, arch, manifest: `${stem}.json` }));
 console.log(`已生成 ${platform}/${arch} Alpha 候选；发布前需完成应用自检和真实交互验收。`);

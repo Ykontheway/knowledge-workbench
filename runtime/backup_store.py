@@ -18,6 +18,7 @@ from library_store import LibraryStore
 MAX_TOTAL = 1024 * 1024 * 1024
 MAX_FILE = 256 * 1024 * 1024
 MAX_MEMBERS = 10000
+MAX_MANIFEST = 2 * 1024 * 1024
 DATABASES = {'library.sqlite3': None, 'managed/jobs.sqlite3': 'jobs', 'managed/tasks/tasks.sqlite3': 'tasks'}
 
 
@@ -143,13 +144,16 @@ def snapshot(database, output, directory):
             target = folder / 'managed' / relative; target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(source, target)
         counts = summary(folder)
         files = {p.relative_to(folder).as_posix(): {'sha256': digest(p), 'bytes': p.stat().st_size} for p in folder.rglob('*') if p.is_file()}
-        if sum(v['bytes'] for v in files.values()) > MAX_TOTAL or any(v['bytes'] > MAX_FILE for v in files.values()): raise BackupError('backup_too_large')
+        if len(files) + 1 > MAX_MEMBERS or any(v['bytes'] > MAX_FILE for v in files.values()): raise BackupError('backup_too_large')
         manifest = dict(schemaVersion=1, format='knowledge-workbench', coreVersion='0.1.0', createdAt=datetime.now(UTC).isoformat(), libraryId=store.library_id, managedRoot=str(directory), counts=counts, files=files)
+        manifest_bytes = json.dumps(manifest, ensure_ascii=False).encode('utf-8')
+        if len(manifest_bytes) > min(MAX_MANIFEST, MAX_FILE) or sum(v['bytes'] for v in files.values()) + len(manifest_bytes) > MAX_TOTAL:
+            raise BackupError('backup_too_large')
         output.parent.mkdir(parents=True, exist_ok=True)
         fd, staging = tempfile.mkstemp(prefix='.knowledge-backup-', dir=output.parent); os.close(fd)
         try:
             with zipfile.ZipFile(staging, 'w', compression=zipfile.ZIP_STORED) as archive:
-                archive.writestr('manifest.json', json.dumps(manifest, ensure_ascii=False))
+                archive.writestr('manifest.json', manifest_bytes)
                 for name in files: archive.write(folder / name, name)
             with open(staging, 'rb') as stream: os.fsync(stream.fileno())
             os.replace(staging, output)
@@ -177,7 +181,7 @@ def validated(archive_path):
                         or '\\' in name or ':' in name or str(PurePosixPath(name)) != name or name.startswith('/')
                         or any(part in ('..', '.') for part in PurePosixPath(name).parts)
                         or (name not in ('manifest.json', 'library.sqlite3') and not name.startswith('managed/'))): raise ValueError()
-            if archive.getinfo('manifest.json').file_size > 2 * 1024 * 1024: raise ValueError()
+            if archive.getinfo('manifest.json').file_size > MAX_MANIFEST: raise ValueError()
             manifest = json.loads(archive.read('manifest.json'))
             if manifest['schemaVersion'] != 1 or manifest['coreVersion'] != '0.1.0' or manifest['format'] != 'knowledge-workbench': raise ValueError()
             if set(manifest['files']) != set(names) - {'manifest.json'} or 'library.sqlite3' not in manifest['files']: raise ValueError()

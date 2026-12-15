@@ -45,6 +45,36 @@ class BackupTests(unittest.TestCase):
         self.assertIn('中文任务', (self.tasks.directory / (self.task['id'] + '.md')).read_text())
         self.assertFalse(bs.journal_paths(self.database)[0].exists())
 
+    def test_member_limit_counts_databases_and_manifest_before_publishing(self):
+        bs.backup(self.database, self.archive)
+        with zipfile.ZipFile(self.archive) as archive: members = len(archive.infolist())
+        with patch.object(bs, 'MAX_MEMBERS', members):
+            bs.backup(self.database, self.archive)
+            bs.inspect(self.archive)
+            bs.restore(self.database, self.archive)
+        before = bs.digest(self.archive)
+        with patch.object(bs, 'MAX_MEMBERS', members - 1):
+            with self.assertRaisesRegex(bs.BackupError, 'backup_too_large'): bs.backup(self.database, self.archive)
+        self.assertEqual(bs.digest(self.archive), before)
+
+    def test_long_names_cannot_publish_an_oversized_manifest(self):
+        bs.backup(self.database, self.archive)
+        before = bs.digest(self.archive)
+        with zipfile.ZipFile(self.archive) as archive: limit = archive.getinfo('manifest.json').file_size + 100
+        (self.tasks.directory / ('长' * 70 + '.md')).write_text('managed snapshot', encoding='utf-8')
+        with patch.object(bs, 'MAX_MANIFEST', limit):
+            with self.assertRaisesRegex(bs.BackupError, 'backup_too_large'): bs.backup(self.database, self.archive)
+        self.assertEqual(bs.digest(self.archive), before)
+        bs.backup(self.database, self.archive); bs.inspect(self.archive); bs.restore(self.database, self.archive)
+
+    def test_total_limit_includes_serialized_manifest(self):
+        bs.backup(self.database, self.archive)
+        with zipfile.ZipFile(self.archive) as archive: size = sum(info.file_size for info in archive.infolist())
+        before = bs.digest(self.archive)
+        with patch.object(bs, 'MAX_TOTAL', size - 128):
+            with self.assertRaisesRegex(bs.BackupError, 'backup_too_large'): bs.backup(self.database, self.archive)
+        self.assertEqual(bs.digest(self.archive), before)
+
     def test_cross_install_rebinds_ids_and_locators_without_changing_checksum(self):
         bs.backup(self.database, self.archive)
         other = self.root / 'other/libraries/workbench.db'; other.parent.mkdir(parents=True)

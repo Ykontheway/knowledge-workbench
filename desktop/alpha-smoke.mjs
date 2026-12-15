@@ -10,6 +10,7 @@ export async function alphaSmoke(desktop, directory) {
   const evaluate = script => window.webContents.executeJavaScript(script);
   try {
     const info = await evaluate("window.knowledgeDesktop.version()");
+    const metadata = JSON.parse(await readFile(join(app.getAppPath(), "package.json"), "utf8"));
     check("packaged_electron", app.isPackaged); check("frozen_native_python", info.runtime.frozen); check("fts5_ready", info.runtime.checks.fts5 === "ready"); check("production_service_ready", host.state === "ready");
     await evaluate("window.knowledgeDesktop.service('stop',false)"); await evaluate("window.knowledgeDesktop.service('start',true)");
     const call = async (path, method = "GET", body, headers = {}) => {
@@ -53,7 +54,7 @@ export async function alphaSmoke(desktop, directory) {
     await mkdir(directory, { recursive: true });
     let screenshotCaptured = false;
     try { await writeFile(join(directory, "desktop-alpha.png"), (await window.webContents.capturePage()).toPNG()); screenshotCaptured = true; } catch { /* Locked / headless Macs have no display surface. Keep functional evidence separate. */ }
-    await writeFile(join(directory, "acceptance.json"), JSON.stringify({ schemaVersion: 1, status: "passed", version: info.version, platform: process.platform, architecture: process.arch, checks, screenshotCaptured, clientVerified: false, nativeDialogVerified: false, inputMethodVerified: false, checkedAt: new Date().toISOString() }, null, 2));
+    await writeFile(join(directory, "acceptance.json"), JSON.stringify({ schemaVersion: 1, status: "passed", version: info.version, sourceCommit: metadata.sourceCommit, platform: process.platform, architecture: process.arch, checks, screenshotCaptured, clientVerified: false, nativeDialogVerified: false, inputMethodVerified: false, checkedAt: new Date().toISOString() }, null, 2));
     app.quit();
   } catch (error) { console.error("ALPHA_SMOKE_FAILED", error.message); await host.stop(true); app.exit(1); }
 }

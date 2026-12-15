@@ -1,8 +1,9 @@
 import { spawn } from "node:child_process";
 import { randomUUID, createHash } from "node:crypto";
-import { readFile, writeFile, mkdir, rename, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rename, stat, mkdtemp, copyFile, chmod, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { runtimeDiagnosis } from "../scripts/runtime.mjs";
 
 export function runtimeOperation(command, args, cwd) {
@@ -13,7 +14,7 @@ export function runtimeOperation(command, args, cwd) {
     const fail = () => { if (finished) return; finished = true; clearTimeout(timer); child.kill(); reject(Error("maintenance_failed")); };
     const timer = setTimeout(fail, 120_000);
     child.stdout.on("data", data => { output += data; if (output.length > 64 * 1024) fail(); });
-    child.once("error", fail); child.once("exit", code => {
+    child.once("error", fail); child.once("close", code => {
       if (finished) return; finished = true; clearTimeout(timer);
       try { const report = JSON.parse(output); if (code !== 0 || report.error) throw Error(); resolve(report); } catch { reject(Error("maintenance_failed")); }
     });
@@ -73,13 +74,18 @@ export class Maintenance {
   }
   async restoreBackup(token) {
     const candidate = this.token; this.token = null;
-    if (!candidate || token !== candidate.id || Date.now() > candidate.expires || await hashFile(candidate.path) !== candidate.hash) throw Error();
-    // Hash+full inspection precede stopping the service. Runtime validates again before writing.
-    await this.run(["--inspect-backup", candidate.path]);
-    return this.paused(async () => {
-      try { return await this.run(["--restore-backup", candidate.path, "--database", this.host.database]); }
-      catch (error) { try { await this.run(["--recover-backup", "--database", this.host.database]); } catch { this.startupError = "backup_recovery_failed"; } throw error; }
-    });
+    if (!candidate || token !== candidate.id || Date.now() > candidate.expires) throw Error();
+    const directory = await mkdtemp(join(tmpdir(), "knowledge-restore-")), snapshot = join(directory, "candidate.knwb");
+    try {
+      // All subsequent opens use this private, hash-checked copy, never the mutable selection.
+      await copyFile(candidate.path, snapshot); await chmod(snapshot, 0o600);
+      if (await hashFile(snapshot) !== candidate.hash) throw Error("backup_candidate_changed");
+      await this.run(["--inspect-backup", snapshot]);
+      return await this.paused(async () => {
+        try { return await this.run(["--restore-backup", snapshot, "--database", this.host.database]); }
+        catch (error) { try { await this.run(["--recover-backup", "--database", this.host.database]); } catch { this.startupError = "backup_recovery_failed"; } throw error; }
+      });
+    } finally { await rm(directory, { recursive: true, force: true }); }
   }
   async diagnostics(dialog, window) {
     const result = await dialog.showSaveDialog(window, { title: "导出诊断报告", defaultPath: "knowledge-diagnostics.json", filters: [{ name: "JSON", extensions: ["json"] }] });

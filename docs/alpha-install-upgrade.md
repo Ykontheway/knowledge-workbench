@@ -1,6 +1,8 @@
 # Alpha 安装、备份、升级与故障恢复
 
-工作台版本 `0.1.0-alpha.1`，Python 核心固定 `knowledge-ykforward[api,mcp]==0.1.0`。安装包包含 Electron、生产静态资源和本平台冻结 Python；使用者无需安装 Python 或 Node。
+本轮候选与验收状态见 [当前状态表](current-status.md)。
+
+工作台版本 `0.1.0-alpha.2`，Python 核心固定 `knowledge-ykforward[api,mcp]==0.1.0`。安装包包含 Electron、生产静态资源和本平台冻结 Python；使用者无需安装 Python 或 Node。
 
 ## 平台与安装
 
@@ -33,7 +35,7 @@ Mac 候选使用已验证的本地 ad-hoc 签名，没有 Developer ID 签名和
 - **选择备份并校验**：检查格式、文件大小、成员路径、SHA-256、SQLite 完整性、文档证据关系和任务数量。显示创建时间、文档和任务数，此时不恢复。
 - **确认恢复当前资料库**：确认后替换当前文档、任务和导入记录。先保存安全恢复点，失败则自动回滚；正常完成后请重新读取已打开页面。
 
-备份采用 `.knwb` 文件，包含个人内容，应自行妥善保存。候选确认令牌有效 5 分钟，文件变化或令牌过期需要重新选择。恢复不会修改外部 AI 客户端的配置。
+备份采用 `.knwb` 文件，包含个人内容，应自行妥善保存。候选确认令牌有效 5 分钟；恢复时先复制到宿主管理的私有临时目录，核对候选 SHA-256 后，完整校验和恢复均读取该副本。复制结果变化或令牌过期需要重新选择。恢复不会修改外部 AI 客户端的配置。
 
 主数据库恢复保留原 inode 与资料库身份；跨安装恢复重绑定工作台库标识及托管路径，保留文档／知识单元 ID、checksum 和任务 revision。外部链接或未托管的原文件位置不会被搬迁。跨安装后应重新从工具页生成当前安装的 MCP 配置。
 
@@ -78,4 +80,4 @@ pnpm verify:alpha
 
 `.github/workflows/alpha-candidates.yml` 在 macOS arm64、macOS x64、Windows x64 各自构建和验收。上传候选、Manifest、检查记录和可用截图；没有自动创建 Release、上传 PyPI 或合并 main 的步骤。
 
-完成真实原生文件选择、输入法、高 DPI、快捷键、升级与两 AI 客户端同证据验收后，按 `alpha-user-acceptance.example.json` 记录真实结果，保存为 `verification/alpha/user-acceptance.json`。将三平台候选与 Manifest 放到同一目录，运行 `pnpm verify:alpha:release`。该门禁只读，缺少任何实际产物或验收项均阻止发行准备。不要把模板里的 pending／false 改成未经验证的通过状态。
+完成真实原生文件选择、输入法、高 DPI、快捷键、升级与两 AI 客户端同证据验收后，按 `alpha-user-acceptance.example.json` 记录真实结果，保存为 `verification/alpha/user-acceptance.json`。将三平台候选与 Manifest 放到同一目录，运行 `pnpm verify:alpha:release`。三个 Manifest 和应用自身运行记录必须包含同一真实 `sourceCommit`，人工验收也绑定该提交；候选必需格式为 Mac ZIP／DMG 和 Windows ZIP。该门禁只读，缺少任何实际产物或验收项均阻止发行准备。不要把模板里的 pending／false 改成未经验证的通过状态。

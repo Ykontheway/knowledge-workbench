@@ -1,5 +1,7 @@
 # 独立前端项目与 Knowledge 核心的关系
 
+本文保留历史接续记录；当前推送、平台与发行状态统一见 [current-status.md](current-status.md)。
+
 ## 名称与职责
 
 | 项目 | 名称 | 职责 |
@@ -8,7 +10,7 @@
 | 已发布 Python distribution | `knowledge-ykforward==0.1.0` | 本机安装依赖，Python 要求为 3.11 或以上 |
 | Python 导入与命令 | `knowledge`；`knowledge`、`knowledge-mcp` | 保持上游现有命名 |
 | 独立前端仓库目标 | `Ykontheway/knowledge-workbench` | Web 工作台、公开样例体验及后续桌面宿主 |
-| 当前前端版本 | `0.1.0-d12` | 独立记录每日前端增量，不代表 Python 包的新版本 |
+| 当前前端版本 | `0.1.0-alpha.2` | 独立记录每日前端增量，不代表 Python 包的新版本 |
 
 前端可以单独安装依赖并构建公开样例。连接真实资料库时安装 `requirements-local.txt` 指定的已发布 Python 包；D1 不要求把核心仓库的 `main` 合并到任何新分支。
 

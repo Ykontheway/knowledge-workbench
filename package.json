@@ -1,6 +1,6 @@
 {
   "name": "knowledge-workbench-project",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "private": true,
   "type": "module",
   "description": "配合 knowledge-ykforward 的本机知识工作台与公开样例预览",
@@ -21,6 +21,7 @@
     "build:desktop": "pnpm build && node scripts/build-desktop.mjs",
     "desktop": "electron desktop/dist",
     "verify:desktop": "node --test desktop/*.test.mjs",
+    "verify:release:contracts": "node --test scripts/alpha-contracts.test.mjs",
     "verify:desktop:ui": "node scripts/verify-desktop-ui.mjs",
     "package:desktop": "node scripts/package-desktop.mjs",
     "verify:alpha": "node scripts/verify-alpha-app.mjs",

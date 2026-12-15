@@ -1,6 +1,9 @@
 name: D22-D28 原生 Alpha 候选与安装直启
 on:
   workflow_dispatch:
+  push:
+    branches: [aime/d1-workbench-entry]
+    paths: ["desktop/**", "runtime/**", "scripts/**", "web/**", "package.json", "pnpm-lock.yaml", ".github/workflows/alpha-candidates.yml"]
   pull_request:
     paths: ["desktop/**", "runtime/**", "scripts/**", "web/**", "package.json", "pnpm-lock.yaml", ".github/workflows/alpha-candidates.yml"]
 permissions:
@@ -38,6 +41,7 @@ jobs:
           python-version: "3.11"
           architecture: ${{ matrix.arch }}
       - run: pnpm install --frozen-lockfile
+      - run: pnpm verify:release:contracts
       - run: node node_modules/electron/install.js
       - run: python -m pip install -r runtime/requirements-build.txt -r runtime/requirements-test.txt
       - name: Python 数据、路径、备份恢复与 Job Objects 回归
@@ -59,6 +63,6 @@ jobs:
             verification/alpha/acceptance-*.json
             verification/alpha/desktop-*.png
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
       - name: 发布边界
         run: echo '仅生成候选与平台自检记录；真实输入法/原生选择/双 AI 客户端验收后再发布 Releases。'

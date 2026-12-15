@@ -1,6 +1,6 @@
 # D18—D21 桌面工作台
 
-当前工作台为 `0.1.0-alpha.1`。本页保留 D18—D21 桌面生产资源与 MCP 的运行说明；D22—D28 的安装候选、备份恢复、诊断与手动升级见 [Alpha 安装升级说明](alpha-install-upgrade.md)。Python 核心仍固定为 `knowledge-ykforward[api,mcp]==0.1.0`，自动升级尚未实现。
+当前工作台为 `0.1.0-alpha.2`。本页保留 D18—D21 桌面生产资源与 MCP 的运行说明；D22—D28 的安装候选、备份恢复、诊断与手动升级见 [Alpha 安装升级说明](alpha-install-upgrade.md)。Python 核心仍固定为 `knowledge-ykforward[api,mcp]==0.1.0`，自动升级尚未实现。
 
 ## 启动生产桌面
 

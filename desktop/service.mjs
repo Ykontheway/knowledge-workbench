@@ -12,6 +12,14 @@ async function freePort() {
   const socket = createServer(); await new Promise((done, fail) => { socket.once("error", fail); socket.listen(0, "127.0.0.1", done); });
   const port = socket.address().port; await new Promise(done => socket.close(done)); return port;
 }
+export async function servicePorts(choose = freePort) {
+  const apiPort = await choose();
+  for (let attempt = 0; attempt < 16; attempt++) {
+    const webPort = await choose();
+    if (webPort !== apiPort) return { apiPort, webPort };
+  }
+  throw Error("service_ports_unavailable");
+}
 export class ServiceHost {
   state = "stopped"; error = null; operation = null; stoppingOperation = null; gateway = null; processes = null; child = null;
   keys = {}; webPort = 0; apiPort = 0; closing = false; importEnabled = false;
@@ -37,7 +45,7 @@ export class ServiceHost {
         const result = spawnSync(this.command.executable, [...this.command.prefix, "--import-source", this.examples, "--database", this.database], { cwd: this.cwd, encoding: "utf8", timeout: 60_000, windowsHide: true });
         if (result.status !== 0) throw Error("database_prepare_failed");
       }
-      this.apiPort = await freePort(); this.webPort = await freePort();
+      ({ apiPort: this.apiPort, webPort: this.webPort } = await servicePorts());
       this.keys = { read: randomBytes(32).toString("hex"), write: randomBytes(32).toString("hex"), gateway: randomBytes(32).toString("hex") }; this.gatewayKey = this.keys.gateway;
       const env = { ...process.env };
       for (const key of Object.keys(env)) if (key.startsWith("KNOWLEDGE_")) delete env[key];
