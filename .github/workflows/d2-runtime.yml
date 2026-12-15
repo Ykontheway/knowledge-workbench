@@ -3,7 +3,7 @@ name: 工作台运行时与跨平台验证
 on:
   push:
     branches: [main, aime/d1-workbench-entry]
-    paths: ["runtime/**", "scripts/**", "web/**", "package.json", "requirements-local.txt", ".github/workflows/d2-runtime.yml"]
+    paths: ["runtime/**", "scripts/**", "web/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "requirements-local.txt", ".github/workflows/d2-runtime.yml"]
   pull_request:
   workflow_dispatch:
 

@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { checkConnection } from "../entry/connection-client";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import type { LibraryBrowseRoute } from "./route";
@@ -41,7 +42,7 @@ export async function loadLibraryPage(route: LibraryBrowseRoute, preview: boolea
   if (connection.state !== "ready") throw new Error(`library_connection_${connection.state}`);
   const query = new URLSearchParams({ limit: String(route.limit), offset: String(route.offset) });
   if (route.sourceId) query.set("source_id", route.sourceId);
-  const response = await fetch(`/v1/workbench/library/${route.resource}?${query}`, {
+  const response = await workbenchFetch(`/v1/workbench/library/${route.resource}?${query}`, {
     method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" }, signal,
   });
   if (!response.ok) { await response.body?.cancel(); throw new Error(`library_http_${response.status}`); }

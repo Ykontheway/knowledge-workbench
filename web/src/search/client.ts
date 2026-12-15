@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { loadLibraryPage } from "../library/client";
 import type { LibraryIdentity } from "../library/types";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
@@ -10,7 +11,7 @@ export async function searchLibraryIdentity(preview: boolean, signal: AbortSigna
 export async function searchLive(query: string, library: LibraryIdentity, preview: boolean, signal: AbortSignal) {
   if (preview || library.mode !== "live") throw Error("search_live_disabled");
   query = validateQuery(query);
-  const response = await fetch("/v1/workbench/search", { method: "POST", signal, credentials: "omit", redirect: "error",
+  const response = await workbenchFetch("/v1/workbench/search", { method: "POST", signal, credentials: "omit", redirect: "error",
     headers: { "Content-Type": "application/json", "X-Knowledge-Library": library.id, "X-Knowledge-Intent": "knowledge-search" }, body: JSON.stringify({ query }) });
   if (!response.ok) { await response.body?.cancel(); throw Error(`search_http_${response.status}`); }
   if (!response.headers.get("content-type")?.startsWith("application/json")) throw Error("search_invalid_response");

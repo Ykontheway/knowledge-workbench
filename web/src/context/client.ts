@@ -1,10 +1,11 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import type { LibraryIdentity } from "../library/types";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { MAX_CONTEXT_BYTES, validateParameters, validateContext, verifyContextHashes, type ContextParameters } from "./contracts";
 export async function contextLive(parameters: ContextParameters, library: LibraryIdentity, preview: boolean, signal: AbortSignal) {
   if (preview || library.mode !== "live") throw Error("context_live_disabled");
   parameters = validateParameters(parameters);
-  const response = await fetch("/v1/workbench/context", { method: "POST", signal, credentials: "omit", redirect: "error",
+  const response = await workbenchFetch("/v1/workbench/context", { method: "POST", signal, credentials: "omit", redirect: "error",
     headers: { "Content-Type": "application/json", "X-Knowledge-Library": library.id, "X-Knowledge-Intent": "knowledge-context" }, body: JSON.stringify(parameters) });
   if (!response.ok) { await response.body?.cancel(); throw Error(`context_http_${response.status}`); }
   if (!response.headers.get("content-type")?.startsWith("application/json")) throw Error("context_invalid_response");

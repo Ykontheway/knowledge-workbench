@@ -1,7 +1,8 @@
 {
   "name": "knowledge-workbench-project",
-  "version": "0.1.0-d17",
+  "version": "0.1.0-d21",
   "private": true,
+  "type": "module",
   "description": "配合 knowledge-ykforward 的本机知识工作台与公开样例预览",
   "license": "Apache-2.0",
   "packageManager": "pnpm@12.4.2",
@@ -16,9 +17,17 @@
     "verify:preview": "pnpm --dir web verify:preview",
     "diagnose": "node scripts/diagnose.mjs",
     "build:runtime": "node scripts/build-runtime.mjs",
-    "verify:runtime": "node scripts/verify-runtime.mjs"
+    "verify:runtime": "node scripts/verify-runtime.mjs",
+    "build:desktop": "pnpm build && node scripts/build-desktop.mjs",
+    "desktop": "electron desktop/dist",
+    "verify:desktop": "node --test desktop/*.test.mjs",
+    "verify:desktop:ui": "node scripts/verify-desktop-ui.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "esbuild": "0.28.2"
   }
 }

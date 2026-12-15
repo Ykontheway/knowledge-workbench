@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, Download } from "lucide-react";
+import { desktopApi } from "../desktop/api";
 export function TextExport({ content, filename, label, disabled = false }: { content: string; filename: string; label: string; disabled?: boolean }) {
   const [busy, setBusy] = useState(false), [notice, setNotice] = useState("");
   const generation = useRef(0), timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -9,8 +10,9 @@ export function TextExport({ content, filename, label, disabled = false }: { con
     const token = ++generation.current; setNotice("");
     const failed = () => { if (token !== generation.current) return; generation.current++; clearTimeout(timer.current); setBusy(false); setNotice("复制未确认，可下载后使用。"); };
     try {
-      if (!navigator.clipboard?.writeText) throw Error();
-      const result = navigator.clipboard.writeText(content); setBusy(true); timer.current = setTimeout(failed, 5000);
+      const desktop = desktopApi();
+      if (!desktop && !navigator.clipboard?.writeText) throw Error();
+      const result = desktop ? desktop.copyText(content) : navigator.clipboard.writeText(content); setBusy(true); timer.current = setTimeout(failed, 5000);
       void result.then(() => { if (token !== generation.current) return; clearTimeout(timer.current); setBusy(false); setNotice("已复制，可粘贴使用。"); }, failed);
     } catch { failed(); }
   }

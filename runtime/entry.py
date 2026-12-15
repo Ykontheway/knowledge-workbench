@@ -54,10 +54,17 @@ def main() -> int:
     action.add_argument("--import-source", type=Path)
     action.add_argument("--serve", action="store_true")
     action.add_argument("--mcp", action="store_true")
+    action.add_argument("--mcp-installed", action="store_true")
+    parser.add_argument("--installation", type=Path)
     parser.add_argument("--library-id")
     parser.add_argument("--database", type=Path)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
+    if args.mcp_installed:
+        if args.installation is None or args.database is None:
+            parser.error("稳定 MCP 入口需要 --installation 和 --database")
+        from installed_mcp import run_installed
+        return run_installed(args.installation, args.database, args.library_id)
     if not args.serve and not args.mcp and args.import_source is None:
         report = diagnose()
         print(json.dumps(report, ensure_ascii=False))

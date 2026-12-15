@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { checkConnection } from "../entry/connection-client";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { validContent, validId, validLibrary, validateTask, type TaskContent, type TaskItem, type TaskCapability, type TaskPage } from "./contracts";
@@ -11,7 +12,7 @@ export async function taskCapability(preview: boolean, signal: AbortSignal): Pro
   if (preview) throw Error("task_live_disabled");
   const connection = await checkConnection(signal);
   if (connection.state !== "ready") throw Error(`task_connection_${connection.state}`);
-  const value = await json(await fetch(`${prefix}/capabilities`, { signal, credentials: "omit", redirect: "error" })) as TaskCapability;
+  const value = await json(await workbenchFetch(`${prefix}/capabilities`, { signal, credentials: "omit", redirect: "error" })) as TaskCapability;
   if (!value || value.schemaVersion !== 1 || typeof value.enabled !== "boolean" || !validLibrary(value.libraryId)) throw Error("task_response_invalid");
   return value;
 }
@@ -22,7 +23,7 @@ export async function taskRequest(action: "list" | "get" | "save" | "index", cap
   if ((action !== "list" && !validId(id)) || !Number.isSafeInteger(revision) || revision < 0 || revision > 1000000 || !Number.isSafeInteger(offset) || offset < 0 || offset > 100000) throw Error("task_invalid");
   if (action === "save" && !validContent(content)) throw Error("task_invalid");
   const path = action === "list" ? `${prefix}?offset=${offset}` : `${prefix}/${id}${action === "index" ? "/index" : ""}${post ? `?revision=${revision}` : ""}`;
-  const value = await json(await fetch(path, { method: post ? "POST" : "GET", signal, credentials: "omit", redirect: "error",
+  const value = await json(await workbenchFetch(path, { method: post ? "POST" : "GET", signal, credentials: "omit", redirect: "error",
     headers: post ? { "Content-Type": "application/json", "X-Knowledge-Intent": "task-save", "X-Knowledge-Library": capability.libraryId } : undefined,
     body: action === "save" ? JSON.stringify(content) : undefined }));
   if (action !== "list") {

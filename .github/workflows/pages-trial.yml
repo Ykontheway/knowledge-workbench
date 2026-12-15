@@ -3,7 +3,7 @@ name: D2 Pages 样例试发布
 on:
   push:
     branches: [aime/d1-workbench-entry]
-    paths: ["web/**", ".github/workflows/pages-trial.yml"]
+    paths: ["web/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".github/workflows/pages-trial.yml"]
   workflow_dispatch:
 
 permissions:

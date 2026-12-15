@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { EXPECTED_BACKEND_VERSION, WORKBENCH_VERSION, type ConnectionReport, type ConnectionState } from "./connection-types";
 import { useConnection } from "./useConnection";
 import { DiagnosticDetails } from "./DiagnosticDetails";
+import { ServicePanel } from "../desktop/ServicePanel";
 
 const copy: Record<ConnectionState, { title: string; description: string }> = {
   ready: { title: "本机服务已连接", description: "健康检查与管理读取均已通过，可以进入本机只读工作台。" },
@@ -22,6 +23,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      {!preview && <ServicePanel />}
       {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D13 任务样例支持当前浏览器编辑与重置。知识检索、证据和版本使用固定公开语料；真实任务文件与索引需在本机体验。</div>}
       {page === "home" ? (
         <>
@@ -79,7 +81,7 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
         {!preview && report?.state === "ready" && !checking && <a href="#lifecycle/jobs" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">进入本机只读工作台 <ArrowUpRight size={16} /></a>}
         {!preview && report?.state === "ready" && !checking && <a href="#library?mode=live" className="ml-5 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">浏览本机资料库 <ArrowUpRight size={16} /></a>}
         {!preview && report?.state === "ready" && !checking && <a href="#search?mode=live" className="ml-5 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">检索本机知识 <ArrowUpRight size={16} /></a>}
-        {page === "connection" && <div className="mt-6 border-t border-stone-100 pt-5"><p className="text-sm leading-6 text-stone-600">本机运行方法见项目 README。当前开发版检查服务健康与管理读取；单文件导入可从导航进入，需在本机启动时开启；AI 客户端配置将在后续开发。</p><a href="#replay/guide" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">先探索只读样例 <ArrowUpRight size={15} /></a></div>}
+        {page === "connection" && <div className="mt-6 border-t border-stone-100 pt-5"><p className="text-sm leading-6 text-stone-600">本机运行方法见项目 README；桌面版可管理服务与选择文件。AI 工具使用说明见工具接入页。</p><a href="#tools?mode=sample" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">桌面与 AI 工具接入向导 <ArrowUpRight size={15} /></a><a href="#replay/guide" className="ml-5 mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">先探索只读样例 <ArrowUpRight size={15} /></a></div>}
       </section>
       {page === "connection" && <DiagnosticDetails report={report} preview={preview} />}
       <footer className="flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-5 text-xs text-stone-500"><span>工作台 {WORKBENCH_VERSION} · knowledge-ykforward {EXPECTED_BACKEND_VERSION}</span><span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} />{preview ? "样例模式 · 个人资料保留在本机" : "只读连接 · 以检查结果为准"}</span></footer>

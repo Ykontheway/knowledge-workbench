@@ -1,9 +1,10 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { CONNECTION_STATES, type ConnectionReport } from "./connection-types";
 import { CAPABILITY_STATES, parseRuntimeDiagnostic } from "./diagnostic-types";
 
 export async function checkConnection(signal: AbortSignal): Promise<ConnectionReport> {
-  const response = await fetch("/__workbench/status", {
+  const response = await workbenchFetch("/__workbench/status", {
     method: "GET", headers: { accept: "application/json" }, credentials: "omit", redirect: "error", signal,
   });
   if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json")) {

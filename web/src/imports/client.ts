@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { checkConnection } from "../entry/connection-client";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { snapshot } from "../data";
@@ -8,7 +9,7 @@ export async function importCapability(preview: boolean, signal: AbortSignal): P
   if (preview) throw Error("import_live_disabled");
   const status = await checkConnection(signal);
   if (status.state !== "ready") throw Error(`import_connection_${status.state}`);
-  const response = await fetch("/v1/workbench/imports/capabilities", { credentials: "omit", redirect: "error", signal });
+  const response = await workbenchFetch("/v1/workbench/imports/capabilities", { credentials: "omit", redirect: "error", signal });
   return validateCapability(await readJSON(response), "live");
 }
 async function readJSON(response: Response): Promise<unknown> {
@@ -24,7 +25,7 @@ export async function uploadFile(file: File, capability: ImportCapability, previ
   if (preview || capability.library.mode !== "live") throw Error("import_live_disabled");
   if (!capability.enabled) throw Error("import_disabled");
   validateFile(file);
-  const response = await fetch(`/v1/workbench/imports?${new URLSearchParams({ filename: file.name.normalize("NFC") })}`, {
+  const response = await workbenchFetch(`/v1/workbench/imports?${new URLSearchParams({ filename: file.name.normalize("NFC") })}`, {
     method: "POST", body: file, signal, credentials: "omit", redirect: "error",
     headers: { "Content-Type": "application/octet-stream", "X-Knowledge-Intent": "single-file-import", "X-Knowledge-Library": capability.library.id },
   });

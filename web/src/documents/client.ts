@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { snapshot } from "../data";
 import { sampleLibraryPage } from "../library/sample";
 import type { LibraryDocument, LibraryIdentity, LibrarySource } from "../library/types";
@@ -36,7 +37,7 @@ export async function loadDocument(r: DocumentReference, preview: boolean, signa
       content: typeof content === "string" ? { status: "ready", text: content, charCount: Array.from(content).length, reason: null } : { status: "unavailable", text: null, charCount: null, reason: "saved_content_incomplete" } };
   } else {
     if (preview) throw Error("document_live_disabled");
-    const response = await fetch(documentPath(r), { signal, method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" } });
+    const response = await workbenchFetch(documentPath(r), { signal, method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" } });
     if (!response.ok) { await response.body?.cancel(); throw Error(`document_http_${response.status}`); }
     if (!response.headers.get("content-type")?.startsWith("application/json")) throw Error("document_invalid_response");
     raw = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readBoundedBytes(response, MAX_DOCUMENT_BYTES)));

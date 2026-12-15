@@ -15,7 +15,12 @@ export function validateConfigs(raw: unknown): ConfigData {
   for (const client of v.clients) {
     const config = client.config?.mcpServers?.knowledge;
     if (!["cursor", "claude-code"].includes(client.client) || client.filename !== (client.client === "cursor" ? ".cursor/mcp.json" : ".mcp.json") || !config || config.type !== "stdio" || typeof config.command !== "string" || !Array.isArray(config.args) || !config.args.every(a => typeof a === "string" && a.length <= 2048 && !/[\x00-\x1f\x7f]/.test(a)) ||
-        !(absolutePath(config.command, "mac") || absolutePath(config.command, "windows")) || (config.args.length !== 5 && config.args.length !== 6)) throw Error("tool_response_invalid");
+        !(absolutePath(config.command, "mac") || absolutePath(config.command, "windows")) || ![5, 6, 7].includes(config.args.length)) throw Error("tool_response_invalid");
+    if (config.args.length === 7) {
+      const args = config.args;
+      if (args[0] !== "--mcp-installed" || args[1] !== "--installation" || !(absolutePath(args[2], "mac") || absolutePath(args[2], "windows")) || args[3] !== "--database" || !(absolutePath(args[4], "mac") || absolutePath(args[4], "windows")) || args[5] !== "--library-id" || args[6] !== v.libraryId) throw Error("tool_response_invalid");
+      continue;
+    }
     const args = config.args.slice(-5); if (args[0] !== "--mcp" || args[1] !== "--database" || !(absolutePath(args[2], "mac") || absolutePath(args[2], "windows")) || args[3] !== "--library-id" || args[4] !== v.libraryId || (config.args.length === 6 && !(absolutePath(config.args[0], "mac") || absolutePath(config.args[0], "windows")))) throw Error("tool_response_invalid");
   }
   return v;

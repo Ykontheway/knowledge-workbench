@@ -9,6 +9,7 @@ import { taskCapability, taskRequest } from "../tasks/client";
 import { readBrowserTasks } from "../tasks/sample";
 import type { TaskItem } from "../tasks/contracts";
 import { handoffMarkdown } from "../tasks/handoff";
+import { DesktopGuide } from "./DesktopGuide";
 const button = "inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-3 text-sm text-primary hover:bg-stone-50 disabled:opacity-50";
 const field = "w-full rounded-xl border border-stone-300 bg-white p-3 text-sm text-primary disabled:opacity-50";
 const names = { cursor: "Cursor", "claude-code": "Claude Code" };
@@ -51,6 +52,7 @@ function Tools({ route, preview }: { route: Extract<ToolRoute, { kind: "browse" 
   useEffect(() => { alive.current = true; void operation(load); return () => { alive.current = false; controller.current?.abort(); }; }, []);
   const prompt = task ? `使用 knowledge MCP 接续任务 ${task.id}，版本 ${task.revision}。先调用 get_task_handoff(task_id="${task.id}", revision=${task.revision})，核对资料库 ID ${task.libraryId}${task.document ? `、文档 ID ${task.document.id} 和文档 SHA-256 ${task.document.checksum}` : "（浏览器样例没有真实索引）"}。再以任务标题执行 search，source_id 使用交接返回的来源 ID，并调用 get_evidence 核对引用。保留已确认决策，候选决策仍待确认。提出下一项待办的工作建议，并在回答中写出任务版本、引用和交接 SHA-256；遇到版本变化就停止并重新读取。` : "先在任务工作台保存一个任务，再从已保存交接进入此页，可生成绑定任务版本的接续指令。";
   return <div className="space-y-6">
+    <DesktopGuide sample={sample} />
     <header className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-widest text-stone-500">D15 — D17 · AI 工具接入</p><h2 className="mt-2 flex items-center gap-3 text-2xl font-semibold text-primary"><Cable />同一份知识，继续工作</h2><p className="mt-3 max-w-3xl text-sm leading-7 text-stone-600">生成 Cursor、Claude Code 的只读 MCP 配置，检查宿主通信，再在两个客户端核对同一任务与引用。</p></div><a className={button} href={`#tasks?mode=${route.mode}`}>返回任务工作台</a></header>
     <div className={`rounded-2xl border p-5 text-sm leading-7 ${sample ? "border-amber-200 bg-amber-50 text-amber-950" : "border-stone-200 bg-white text-stone-600"}`}>{sample ? "配置样例 · 示例路径与资料库 ID 需要替换。公开网页不访问本机、不执行 MCP，也没有真实客户端验收记录。" : "本机配置 · 绑定当前宿主与资料库。复制后合并到项目配置，保留已有 mcpServers；此页不会修改客户端设置。"}</div>
     {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-950">{error}</p>}

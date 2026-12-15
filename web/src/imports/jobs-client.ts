@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { validImportFilename, validateImportResult, type ImportCapability, type ImportResult } from "./contracts";
 import { validateFile, sampleCapability, sampleResult } from "./client";
@@ -37,14 +38,14 @@ function headers(capability: ImportCapability) {
 }
 export async function jobPage(capability: ImportCapability, preview: boolean, signal: AbortSignal): Promise<JobPage> {
   live(capability, preview);
-  const data = await json(await fetch("/v1/workbench/imports/jobs", { signal, credentials: "omit", redirect: "error" }));
+  const data = await json(await workbenchFetch("/v1/workbench/imports/jobs", { signal, credentials: "omit", redirect: "error" }));
   if (!object(data) || data.schemaVersion !== 1 || data.libraryId !== capability.library.id || !Array.isArray(data.items) || data.items.length > 10 || !Number.isSafeInteger(data.total) || Number(data.total) < data.items.length) throw Error("import_invalid_response");
   return { schemaVersion: 1, libraryId: capability.library.id, total: Number(data.total), items: data.items.map(value => validateJob(value, capability)) };
 }
 export async function createJob(file: File, policy: ImportPolicy, id: string, capability: ImportCapability, preview: boolean, signal: AbortSignal) {
   live(capability, preview, true); validateFile(file);
   if (!uuid(id) || !["version", "skip"].includes(policy)) throw Error("import_file_invalid");
-  const data = await json(await fetch(`/v1/workbench/imports/jobs?${new URLSearchParams({ filename: file.name.normalize("NFC"), policy })}`, {
+  const data = await json(await workbenchFetch(`/v1/workbench/imports/jobs?${new URLSearchParams({ filename: file.name.normalize("NFC"), policy })}`, {
     method: "POST", body: file, signal, credentials: "omit", redirect: "error", headers: { ...headers(capability), "X-Knowledge-Request": id },
   }));
   const result = validateJob(data, capability);
@@ -54,14 +55,14 @@ export async function createJob(file: File, policy: ImportPolicy, id: string, ca
 export async function readJob(id: string, capability: ImportCapability, preview: boolean, signal: AbortSignal) {
   live(capability, preview);
   if (!uuid(id)) throw Error("import_file_invalid");
-  const result = validateJob(await json(await fetch(`/v1/workbench/imports/jobs/${id}`, { signal, credentials: "omit", redirect: "error" })), capability);
+  const result = validateJob(await json(await workbenchFetch(`/v1/workbench/imports/jobs/${id}`, { signal, credentials: "omit", redirect: "error" })), capability);
   if (result.id !== id) throw Error("import_invalid_response");
   return result;
 }
 export async function retryJob(job: ImportJob, capability: ImportCapability, preview: boolean, signal: AbortSignal) {
   live(capability, preview, true);
   if (!job.retryable || !uuid(job.id) || job.libraryId !== capability.library.id) throw Error("import_retry_unsafe");
-  const result = validateJob(await json(await fetch(`/v1/workbench/imports/jobs/${job.id}/retry?attempt=${job.attempts}`, {
+  const result = validateJob(await json(await workbenchFetch(`/v1/workbench/imports/jobs/${job.id}/retry?attempt=${job.attempts}`, {
     method: "POST", signal, credentials: "omit", redirect: "error", headers: headers(capability),
   })), capability);
   if (result.id !== job.id) throw Error("import_invalid_response");

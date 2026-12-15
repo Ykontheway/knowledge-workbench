@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { MutationError, type CommandDTO, type CommandRequest, type DocumentDTO, type PreviewDTO, type PreviewRequest, type SessionDTO } from "./types";
 import { assertUuid, MAX_RESPONSE_BYTES, serializeRequest, validateMutation, type SchemaMap } from "./validation";
 import { ResponseByteLimitError, readBoundedBytes } from "../shared/readBoundedBytes";
@@ -35,7 +36,7 @@ async function readJson(response: Response): Promise<unknown> {
   catch { throw new MutationError("invalid_response"); }
 }
 export class MutationHttpClient {
-  constructor(private readonly fetcher: MutationFetcher = (path, init) => globalThis.fetch(path, init), private readonly timeoutMs = 15_000) {}
+  constructor(private readonly fetcher: MutationFetcher = (path, init) => workbenchFetch(path, init), private readonly timeoutMs = 15_000) {}
   getSession(signal?: AbortSignal): Promise<SessionDTO> { return this.request("/session", "SessionDTO", undefined, signal); }
   getDocument(id: string, signal?: AbortSignal): Promise<DocumentDTO> { return this.request(`/documents/${assertUuid(id)}`, "DocumentDTO", undefined, signal); }
   getCommand(id: string, signal?: AbortSignal): Promise<CommandDTO> { return this.request(`/commands/${assertUuid(id)}`, "CommandDTO", undefined, signal); }

@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { MAX_EVIDENCE_BYTES, validateEvidence, type EvidenceData } from "./contracts";
 import { evidencePath, validReference, type EvidenceReference } from "./route";
@@ -7,7 +8,7 @@ export async function loadEvidence(reference: EvidenceReference, preview: boolea
   if (!validReference(reference)) throw Error("evidence_invalid_reference");
   if (reference.mode === "sample") return verifyContent(sampleEvidence(reference));
   if (preview) throw Error("evidence_live_disabled");
-  const response = await fetch(evidencePath(reference), { signal, method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" } });
+  const response = await workbenchFetch(evidencePath(reference), { signal, method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" } });
   if (!response.ok) { await response.body?.cancel(); throw Error(`evidence_http_${response.status}`); }
   if (!response.headers.get("content-type")?.startsWith("application/json")) throw Error("evidence_invalid_response");
   const value: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readBoundedBytes(response, MAX_EVIDENCE_BYTES)));

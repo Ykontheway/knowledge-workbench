@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import { checkConnection } from "../entry/connection-client";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { validateConfigs, validateDiagnosis, type ClientStatus, type ConfigData, type Diagnosis } from "./contracts";
@@ -9,18 +10,18 @@ async function json(response: Response): Promise<unknown> {
 export async function toolConfig(preview: boolean, signal: AbortSignal): Promise<ConfigData> {
   if (preview) throw Error("tool_live_disabled");
   const connection = await checkConnection(signal); if (connection.state !== "ready") throw Error("tool_connection_unavailable");
-  return validateConfigs(await json(await fetch("/v1/workbench/tools/config", { signal, credentials: "omit", redirect: "error" })));
+  return validateConfigs(await json(await workbenchFetch("/v1/workbench/tools/config", { signal, credentials: "omit", redirect: "error" })));
 }
 export async function clientStatus(preview: boolean, library: string, signal: AbortSignal): Promise<ClientStatus> {
   if (preview) throw Error("tool_live_disabled");
-  const v = await json(await fetch("/v1/workbench/tools/clients", { signal, credentials: "omit", redirect: "error" })) as ClientStatus;
+  const v = await json(await workbenchFetch("/v1/workbench/tools/clients", { signal, credentials: "omit", redirect: "error" })) as ClientStatus;
   if (!v || v.schemaVersion !== 1 || v.libraryId !== library || v.scope !== "host-executable-check" || v.clientVerified !== false || !Array.isArray(v.clients) || v.clients.length !== 2 || new Set(v.clients.map(c => c.client)).size !== 2 || v.clients.some(c => !["cursor", "claude-code"].includes(c.client) || typeof c.installed !== "boolean")) throw Error("tool_response_invalid");
   return v;
 }
 export async function diagnose(config: ConfigData, query: string, preview: boolean, signal: AbortSignal, taskId?: string, revision?: number): Promise<Diagnosis> {
   if (preview) throw Error("tool_live_disabled");
   if (!config.mcpAvailable || !query.trim() || query.length > 256 || /[\x00-\x1f]/.test(query)) throw Error("tool_diagnose_invalid");
-  return validateDiagnosis(await json(await fetch("/v1/workbench/tools/diagnose", { method: "POST", signal, credentials: "omit", redirect: "error", headers: { "Content-Type": "application/json", "X-Knowledge-Intent": "mcp-diagnose", "X-Knowledge-Library": config.libraryId }, body: JSON.stringify({ query, ...(taskId ? { taskId, revision } : {}) }) })), config.libraryId, taskId, revision);
+  return validateDiagnosis(await json(await workbenchFetch("/v1/workbench/tools/diagnose", { method: "POST", signal, credentials: "omit", redirect: "error", headers: { "Content-Type": "application/json", "X-Knowledge-Intent": "mcp-diagnose", "X-Knowledge-Library": config.libraryId }, body: JSON.stringify({ query, ...(taskId ? { taskId, revision } : {}) }) })), config.libraryId, taskId, revision);
 }
 export function toolError(error: unknown): string {
   const code = error instanceof Error ? error.message : "";

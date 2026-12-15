@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "workbenchVersion": "0.1.0-d21",
+  "corePackage": "knowledge-ykforward[api,mcp]==0.1.0",
+  "branch": "aime/d1-workbench-entry",
+  "implementation": "D18-D21 代码完成",
+  "checks": {
+    "frontend": {
+      "passed": 749,
+      "skipped": 2
+    },
+    "preview": {
+      "passed": 119,
+      "files": 17
+    },
+    "python": {
+      "passed": 97
+    },
+    "desktopNode": {
+      "passed": 5,
+      "skipped": 0,
+      "frozenPointerVerified": true
+    },
+    "electron": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "platform": "linux",
+      "architecture": "x64",
+      "electron": "45.7.0",
+      "clientVerified": false,
+      "checks": [
+        "production_service_ready",
+        "production_protocol",
+        "node_isolated",
+        "context_isolation_sandbox",
+        "renderer_reads_actual_connection",
+        "desktop_clipboard_copy",
+        "desktop_public_replay_asset",
+        "no_renderer_credentials",
+        "http_fetch_blocked",
+        "arbitrary_request_rejected",
+        "renderer_service_controls",
+        "native_chinese_selection",
+        "native_read_authorized",
+        "actual_chinese_import",
+        "actual_desktop_search",
+        "renderer_search_page_loaded",
+        "renderer_search_input",
+        "renderer_live_search_result",
+        "stable_mcp_config_generated",
+        "renderer_stable_config_accepted",
+        "renderer_config_copied",
+        "single_instance",
+        "ui_exit_owned_ports_closed",
+        "ui_exit_owned_pid_gone",
+        "initialize_before_exit",
+        "list_six_tools",
+        "search_after_exit",
+        "evidence_after_exit",
+        "fresh_external_session_after_ui_exit"
+      ],
+      "checkedAt": "2026-12-15T06:55:32.587Z"
+    }
+  },
+  "platforms": {
+    "linux-x64": "真实 Electron、API、外部 MCP 通过",
+    "macos-arm64": "当前增量待验证；已核查本机默认 Node 18",
+    "windows": "当前增量待验证"
+  },
+  "pending": [
+    "macOS/Windows 当前桌面实机验收",
+    "原生 OS 文件/目录对话框与实际拖拽交互",
+    "Cursor 与 Claude Code 真实工具接入",
+    "强制结束桌面主进程后的清理"
+  ],
+  "previewDeployment": {
+    "status": "pending"
+  },
+  "remote": {
+    "pushed": false,
+    "githubPagesUpdated": false,
+    "releaseCreated": false
+  },
+  "previousMacCi": {
+    "run": 49276502907,
+    "status": "无法确认，两次 GitHub API 查询网络超时"
+  }
+}

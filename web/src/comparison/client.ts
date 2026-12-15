@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import type { LibraryIdentity } from "../library/types";
 import { readBoundedBytes } from "../shared/readBoundedBytes";
 import { validUnicode } from "../shared/validation";
@@ -56,7 +57,7 @@ export async function loadDiff(r:DiffReference,preview:boolean,signal:AbortSigna
     value={...packet,limit,offset:r.offset,items:packet.items.slice(r.offset,r.offset+limit)};
   }else{
     if(preview)throw Error("diff_live_disabled");
-    const response=await fetch(diffPath(r,limit),{signal,method:"GET",credentials:"omit",redirect:"error",headers:{accept:"application/json"}});
+    const response=await workbenchFetch(diffPath(r,limit),{signal,method:"GET",credentials:"omit",redirect:"error",headers:{accept:"application/json"}});
     if(!response.ok){await response.body?.cancel();throw Error(`diff_http_${response.status}`);}
     if(!response.headers.get("content-type")?.startsWith("application/json"))throw Error("diff_invalid_response");
     value=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await readBoundedBytes(response,MAX_DIFF_BYTES)));

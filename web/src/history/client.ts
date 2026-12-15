@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import type { DocumentReference } from "../documents/route";
 import { validDocumentReference } from "../documents/route";
 import type { LibraryIdentity } from "../library/types";
@@ -71,7 +72,7 @@ export async function loadHistory(r: HistoryRequest, preview: boolean, signal: A
     value = { ...packet, limit: r.limit, offset: r.offset, items: packet.items.slice(r.offset, r.offset + r.limit) };
   } else {
     if (preview) throw Error("history_live_disabled");
-    const response = await fetch(historyPath(r), { signal, method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" } });
+    const response = await workbenchFetch(historyPath(r), { signal, method: "GET", credentials: "omit", redirect: "error", headers: { accept: "application/json" } });
     if (!response.ok) { await response.body?.cancel(); throw Error(`history_http_${response.status}`); }
     if (!response.headers.get("content-type")?.startsWith("application/json")) throw Error("history_invalid_response");
     value = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await readBoundedBytes(response, MAX_HISTORY_BYTES)));
