@@ -10,7 +10,7 @@ import { root, runtimeCommand } from "../scripts/runtime.mjs";
 const version = "0.1.0-alpha.1";
 test("维护操作等到 stdout 关闭，读取进程退出后到达的完整 JSON", { timeout: 10000 }, async () => {
   const descendant = "setTimeout(()=>process.stdout.write('\"ready\"}'),150)";
-  const script = `process.stdout.write('{\"status\":',()=>{require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(descendant)}],{stdio:['ignore',process.stdout,'ignore']});process.exit(0)})`;
+  const script = `process.stdout.write('{\"status\":',()=>{const child=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(descendant)}],{stdio:['ignore',1,'ignore'],detached:true});child.unref();child.once('spawn',()=>process.exit(0));child.once('error',()=>process.exit(1))})`;
   assert.deepEqual(await runtimeOperation({ executable: process.execPath, prefix: ["-e", script] }, [], root), { status: "ready" });
 });
 

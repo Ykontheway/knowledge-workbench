@@ -71,7 +71,7 @@ def main() -> int:
         try:
             value = (inspect(args.inspect_backup) if args.inspect_backup else backup(args.database, args.backup)
                      if args.backup else restore(args.database, args.restore_backup) if args.restore_backup else recover(args.database))
-            print(json.dumps(value, ensure_ascii=False)); return 0
+            print(json.dumps(value)); return 0
         except BackupError as exc:
             print(json.dumps({'error': str(exc)})); return 1
         except Exception:

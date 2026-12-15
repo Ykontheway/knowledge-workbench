@@ -155,7 +155,7 @@ def snapshot(database, output, directory):
             with zipfile.ZipFile(staging, 'w', compression=zipfile.ZIP_STORED) as archive:
                 archive.writestr('manifest.json', manifest_bytes)
                 for name in files: archive.write(folder / name, name)
-            with open(staging, 'rb') as stream: os.fsync(stream.fileno())
+            with open(staging, 'r+b') as stream: os.fsync(stream.fileno())
             os.replace(staging, output)
             sync_directory(output.parent)
         finally:
@@ -254,7 +254,7 @@ def apply_snapshot(archive_path, database, directory):
         # Persist managed records before clearing the rollback journal.
         for file in directory.rglob('*'):
             if file.is_file():
-                with file.open('rb') as stream: os.fsync(stream.fileno())
+                with file.open('r+b') as stream: os.fsync(stream.fileno())
         sync_directory(directory)
 
 

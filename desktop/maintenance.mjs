@@ -9,10 +9,12 @@ import { runtimeDiagnosis } from "../scripts/runtime.mjs";
 export function runtimeOperation(command, args, cwd) {
   return new Promise((resolve, reject) => {
     const env = { ...process.env }; for (const key of Object.keys(env)) if (key.startsWith("KNOWLEDGE_")) delete env[key];
+    env.PYTHONUTF8 = "1";
     const child = spawn(command.executable, [...command.prefix, ...args], { cwd, env, stdio: ["ignore", "pipe", "ignore"], windowsHide: true });
     let output = "", finished = false;
     const fail = () => { if (finished) return; finished = true; clearTimeout(timer); child.kill(); reject(Error("maintenance_failed")); };
     const timer = setTimeout(fail, 120_000);
+    child.stdout.setEncoding("utf8");
     child.stdout.on("data", data => { output += data; if (output.length > 64 * 1024) fail(); });
     child.once("error", fail); child.once("close", code => {
       if (finished) return; finished = true; clearTimeout(timer);

@@ -1,5 +1,6 @@
 """真实 SQLite、任务证据、WAL 与恢复中断验证；全部在临时目录。"""
 import json
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -38,7 +39,7 @@ class BackupTests(unittest.TestCase):
     def test_roundtrip_preserves_identity_tasks_evidence_and_managed_files(self):
         identity = self.store.library_id; report = bs.backup(self.database, self.archive)
         self.assertEqual(report['counts']['tasks'], 1); self.assertEqual(report['counts']['jobs'], 1)
-        with sqlite3.connect(self.tasks.path) as db: db.execute("UPDATE tasks SET payload=?", (json.dumps({'title': 'changed', 'state': 'done', 'body': ''}),))
+        with closing(sqlite3.connect(self.tasks.path)) as db, db: db.execute("UPDATE tasks SET payload=?", (json.dumps({'title': 'changed', 'state': 'done', 'body': ''}),))
         bs.restore(self.database, self.archive)
         self.assertEqual(LibraryStore(self.database).library_id, identity)
         self.assertEqual(self.open_tasks().get(self.task['id']), self.task)
@@ -82,7 +83,7 @@ class BackupTests(unittest.TestCase):
         bs.restore(other, self.archive)
         task = self.open_tasks(other).get(self.task['id'])
         self.assertEqual(task['document'], self.task['document']); self.assertNotEqual(task['libraryId'], self.task['libraryId'])
-        with sqlite3.connect(other) as db:
+        with closing(sqlite3.connect(other)) as db, db:
             rows = db.execute('SELECT locator FROM documents').fetchall()
         self.assertTrue(all(str(other.parent) in r[0] for r in rows))
 
@@ -110,7 +111,7 @@ class BackupTests(unittest.TestCase):
             nonlocal count
             count += 1
             if count == 1:
-                with sqlite3.connect(self.tasks.path) as db: db.execute('DELETE FROM tasks')
+                with closing(sqlite3.connect(self.tasks.path)) as db, db: db.execute('DELETE FROM tasks')
                 raise OSError('simulated disk failure')
             return original(*args)
         with patch.object(bs, 'apply_snapshot', side_effect=failing):
@@ -118,16 +119,16 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(self.open_tasks().get(self.task['id']), self.task)
         journal, safety = bs.journal_paths(self.database)
         bs.backup(self.database, safety); bs.atomic_json(journal, {'state': 'applying'})
-        with sqlite3.connect(self.tasks.path) as db: db.execute('DELETE FROM tasks')
+        with closing(sqlite3.connect(self.tasks.path)) as db, db: db.execute('DELETE FROM tasks')
         self.assertTrue(bs.recover(self.database)['recovered'])
         self.assertEqual(self.open_tasks().get(self.task['id']), self.task)
 
     def test_wal_snapshot_includes_committed_records(self):
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection, connection:
             connection.execute('PRAGMA journal_mode=WAL')
             connection.execute("UPDATE sources SET title='WAL title'"); connection.commit()
             bs.backup(self.database, self.archive)
-            with bs.validated(self.archive) as (folder, _), sqlite3.connect(folder / 'library.sqlite3') as db:
+            with bs.validated(self.archive) as (folder, _), closing(sqlite3.connect(folder / 'library.sqlite3')) as db, db:
                 self.assertEqual(db.execute('SELECT title FROM sources LIMIT 1').fetchone()[0], 'WAL title')
 
     def test_lf_crlf_bom_keep_normalized_evidence_checksum(self):

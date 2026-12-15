@@ -1,9 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, cp, readFile, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, cp, readFile, writeFile, rm, mkdir, symlink, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { installMcp } from "./install-mcp.mjs";
+import { installMcp, treeHash } from "./install-mcp.mjs";
+test("运行时 hash 统一路径别名，保留内部链接并拒绝外部链接", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "knowledge-runtime-links-"));
+  const source = join(directory, "source"), alias = join(directory, "alias");
+  try {
+    await mkdir(join(source, "inside"), { recursive: true });
+    await writeFile(join(source, "inside/payload"), "runtime bytes");
+    await symlink(await realpath(source), alias, process.platform === "win32" ? "junction" : "dir");
+    await symlink(await realpath(join(source, "inside")), join(source, "linked"), process.platform === "win32" ? "junction" : "dir");
+    assert.equal(await treeHash(alias), await treeHash(source));
+    await mkdir(join(directory, "outside"));
+    await symlink(await realpath(join(directory, "outside")), join(source, "external"), process.platform === "win32" ? "junction" : "dir");
+    await assert.rejects(treeHash(alias), /runtime_symlink_external/);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
 test("冻结运行时稳定入口、安装指针更新、旧版保留与篡改拒绝", { timeout: 100000, skip: !process.env.KNOWLEDGE_RUNTIME }, async () => {
   const directory = await mkdtemp(join(tmpdir(), "knowledge-upgrade-"));
   try {

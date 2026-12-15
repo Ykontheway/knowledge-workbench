@@ -3,7 +3,8 @@ import { readdir, readFile, readlink, lstat, mkdir, cp, rename, rm, writeFile, r
 import { join, basename, resolve } from "node:path";
 import { runtimeDiagnosis } from "../scripts/runtime.mjs";
 
-async function treeHash(root) {
+export async function treeHash(root) {
+  root = await realpath(root);
   const hash = createHash("sha256");
   async function walk(path, relative = "") {
     for (const entry of (await readdir(path, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
