@@ -12,7 +12,7 @@ const installed = join(directory, "installed"), data = join(directory, "data"); 
 const manifestPath = join(out, pointer.manifest), initialManifest = JSON.parse(await readFile(manifestPath, "utf8"));
 assertArtifacts(initialManifest);
 const archive = initialManifest.artifacts.find(item => item.file.endsWith(".zip")); assert(archive, "install_archive_required");
-const extractor = process.platform === "darwin" ? "ditto" : process.platform === "win32" ? "tar" : "unzip";
+const extractor = process.platform === "darwin" ? "ditto" : process.platform === "win32" ? join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "unzip";
 const extractionArgs = process.platform === "darwin" ? ["-x", "-k", join(out, archive.file), installed] : process.platform === "win32" ? ["-xf", join(out, archive.file), "-C", installed] : ["-q", join(out, archive.file), "-d", installed];
 const extraction = spawnSync(extractor, extractionArgs, { windowsHide: true, stdio: "inherit" }); assert.equal(extraction.status, 0, "install_archive_extraction");
 const executable = process.platform === "darwin" ? join(installed, "Knowledge Workbench.app/Contents/MacOS/Knowledge Workbench") : join(installed, process.platform === "win32" ? "Knowledge Workbench.exe" : "Knowledge Workbench");

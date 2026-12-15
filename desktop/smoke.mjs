@@ -2,6 +2,7 @@
 import { app, clipboard } from "electron";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 process.env.KNOWLEDGE_DESKTOP_TEST = "1";
@@ -69,7 +70,10 @@ else {
     await writeFile(join(data, "client-config.json"), JSON.stringify(config.clients[0].config));
     await writeFile(join(data, "checks.json"), JSON.stringify({ checks, apiPort: host.apiPort, webPort: host.webPort, pid: host.child.pid, libraryId: cap.library.id, database: host.database }));
     console.log("DESKTOP_SMOKE_READY");
-    process.stdin.setEncoding("utf8"); process.stdin.on("data", value => { if (value.includes("stop")) app.quit(); });
+    // Windows GUI Electron does not reliably receive the launching shell's stdin.
+    // Keep test control out of the production app and exercise normal app.quit.
+    const stop = setInterval(() => { if (existsSync(join(data, "stop-ui"))) { clearInterval(stop); console.log("DESKTOP_STOP_REQUESTED"); app.quit(); } }, 100);
+    stop.unref();
   } catch (error) { console.error("DESKTOP_SMOKE_FAILED", error.message); if (desktop) await desktop.host.stop(true); app.exit(1); }
   });
 }
