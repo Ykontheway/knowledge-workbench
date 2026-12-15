@@ -4,6 +4,8 @@ import { EXPECTED_BACKEND_VERSION, WORKBENCH_VERSION, type ConnectionReport, typ
 import { useConnection } from "./useConnection";
 import { DiagnosticDetails } from "./DiagnosticDetails";
 import { ServicePanel } from "../desktop/ServicePanel";
+import { MaintenancePanel } from "../desktop/MaintenancePanel";
+import { FirstRun } from "./FirstRun";
 
 const copy: Record<ConnectionState, { title: string; description: string }> = {
   ready: { title: "本机服务已连接", description: "健康检查与管理读取均已通过，可以进入本机只读工作台。" },
@@ -23,7 +25,9 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      {page === "home" && <FirstRun preview={preview} />}
       {!preview && <ServicePanel />}
+      {!preview && page === "connection" && <MaintenancePanel />}
       {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D13 任务样例支持当前浏览器编辑与重置。知识检索、证据和版本使用固定公开语料；真实任务文件与索引需在本机体验。</div>}
       {page === "home" ? (
         <>

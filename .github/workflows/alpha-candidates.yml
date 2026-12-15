@@ -1,0 +1,64 @@
+name: D22-D28 原生 Alpha 候选与安装直启
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["desktop/**", "runtime/**", "scripts/**", "web/**", "package.json", "pnpm-lock.yaml", ".github/workflows/alpha-candidates.yml"]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            platform: darwin
+            arch: arm64
+          - runner: macos-15-intel
+            platform: darwin
+            arch: x64
+          - runner: windows-2025
+            platform: win32
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: ${{ matrix.arch }}
+      - run: pnpm install --frozen-lockfile
+      - run: node node_modules/electron/install.js
+      - run: python -m pip install -r runtime/requirements-build.txt -r runtime/requirements-test.txt
+      - name: Python 数据、路径、备份恢复与 Job Objects 回归
+        run: python -m unittest discover -s runtime -p 'test_*.py' -v
+      - run: pnpm build:runtime
+      - run: pnpm build && node scripts/build-desktop.mjs --with-runtime
+      - name: 构建本平台与架构安装候选
+        run: pnpm package:desktop
+      - name: 启动打包应用自身，验证导入、检索、恢复和起停
+        run: pnpm verify:alpha
+      - name: 保存应用运行证据与候选包
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpha-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            verification/alpha/*.dmg
+            verification/alpha/*.zip
+            verification/alpha/knowledge-workbench-*.json
+            verification/alpha/acceptance-*.json
+            verification/alpha/desktop-*.png
+          if-no-files-found: error
+          retention-days: 14
+      - name: 发布边界
+        run: echo '仅生成候选与平台自检记录；真实输入法/原生选择/双 AI 客户端验收后再发布 Releases。'

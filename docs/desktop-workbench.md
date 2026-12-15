@@ -1,6 +1,6 @@
 # D18—D21 桌面工作台
 
-本阶段提供 Electron 桌面源码运行与生产资源目录，版本 `0.1.0-d21`。Python 核心仍固定为 `knowledge-ykforward[api,mcp]==0.1.0`。macOS／Windows 的安装包、签名和自动升级属于后续任务。
+当前工作台为 `0.1.0-alpha.1`。本页保留 D18—D21 桌面生产资源与 MCP 的运行说明；D22—D28 的安装候选、备份恢复、诊断与手动升级见 [Alpha 安装升级说明](alpha-install-upgrade.md)。Python 核心仍固定为 `knowledge-ykforward[api,mcp]==0.1.0`，自动升级尚未实现。
 
 ## 启动生产桌面
 
@@ -64,6 +64,6 @@ pnpm verify:desktop:ui
 
 稳定指针测试需要 `KNOWLEDGE_RUNTIME` 指向本平台冻结可执行文件；未指定会明确跳过这一个测试。Electron 集成验证前需要 `pnpm build && node scripts/build-desktop.mjs --with-runtime`。Linux 无显示环境使用 `xvfb-run -a pnpm verify:desktop:ui`。以 root 身份运行容器测试时可仅对验证设置 `KNOWLEDGE_ELECTRON_TEST_NO_SANDBOX=1`；该开关由测试脚本处理，生产启动没有此开关。
 
-验证使用临时目录和合成语料，不读取用户私人资料。实际平台记录写入 `verification/desktop-d21.json`；截图位于同目录但不提交。结果与仍待实机验证的边界见 [d18-d21-acceptance.md](d18-d21-acceptance.md)。
+验证使用临时目录和合成语料，不读取用户私人资料。当前平台记录写入 `verification/desktop-current.json`，包含工作台版本；截图位于同目录。D21 历史结果见 [d18-d21-acceptance.md](d18-d21-acceptance.md)，本轮结果见 [d22-d28-acceptance.md](d22-d28-acceptance.md)。
 
 实现参考 Electron 的 [隔离上下文](https://www.electronjs.org/docs/latest/tutorial/context-isolation)、[IPC](https://www.electronjs.org/docs/latest/tutorial/ipc) 与 [安全指南](https://www.electronjs.org/docs/latest/tutorial/security)。生产通道检查主窗口及主 frame、限定请求／文件令牌／服务动作，复用既有认证与参数验证中间件。

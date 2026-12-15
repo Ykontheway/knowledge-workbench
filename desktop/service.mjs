@@ -15,6 +15,8 @@ async function freePort() {
 export class ServiceHost {
   state = "stopped"; error = null; operation = null; stoppingOperation = null; gateway = null; processes = null; child = null;
   keys = {}; webPort = 0; apiPort = 0; closing = false; importEnabled = false;
+  events = [];
+  record(code) { this.events.push({ at: new Date().toISOString(), code }); if (this.events.length > 100) this.events.shift(); }
   constructor({ command, cwd, database, examples, mcpConfig }) { Object.assign(this, { command, cwd, database, examples, mcpConfig }); }
   status() { return { schemaVersion: 1, state: this.state, error: this.error, importEnabled: this.importEnabled, independentMcp: !!this.mcpConfig }; }
   start(enableImport = false) {
@@ -25,6 +27,7 @@ export class ServiceHost {
     this.operation = this.launch(enableImport).finally(() => { this.operation = null; }); return this.operation;
   }
   async launch(enableImport) {
+    this.record("service_start_requested");
     await this.cleanup(); this.state = "starting"; this.error = null; this.importEnabled = enableImport === true;
     try {
       const diagnosis = runtimeDiagnosis(this.command);
@@ -43,8 +46,8 @@ export class ServiceHost {
       if (this.mcpConfig) env.KNOWLEDGE_MCP_CONFIG = JSON.stringify(this.mcpConfig);
       this.processes = new OwnedProcesses();
       const child = this.processes.spawn(this.command.executable, [...this.command.prefix, "--serve", "--database", this.database, "--port", String(this.apiPort)], { cwd: this.cwd, env, stdio: "ignore" }); this.child = child;
-      child.once("error", () => { this.state = "failed"; this.error = "service_start_failed"; });
-      child.once("exit", () => { if (this.state !== "stopping" && !this.closing) { this.state = "failed"; this.error = "service_exited"; } });
+      child.once("error", () => { this.state = "failed"; this.error = "service_start_failed"; this.record("service_start_failed"); });
+      child.once("exit", () => { if (this.state !== "stopping" && !this.closing) { this.state = "failed"; this.error = "service_exited"; this.record("service_exited"); } });
       let ready = false;
       for (let i = 0; i < 100 && !this.closing && this.state === "starting"; i++) {
         try { const r = await fetch(`http://127.0.0.1:${this.apiPort}/v1/management/jobs?limit=1`, { headers: { Authorization: `Bearer ${this.keys.read}` }, redirect: "error", signal: AbortSignal.timeout(400) }); await r.body?.cancel(); if (r.ok) { ready = true; break; } } catch { /* Wait only for our process. */ }
@@ -55,7 +58,9 @@ export class ServiceHost {
       await new Promise((done, fail) => { this.gateway.once("error", fail); this.gateway.listen(this.webPort, "127.0.0.1", done); });
       if (this.state !== "starting") throw Error("service_exited");
       this.state = "ready";
+      this.record("service_ready");
     } catch (error) { await this.cleanup(); this.state = this.closing ? "stopped" : "failed"; this.error = ["runtime_not_ready", "database_prepare_failed", "service_exited"].includes(error.message) ? error.message : "service_not_ready"; }
+    if (this.state === "failed") this.record(this.error);
     return this.status();
   }
   async cleanup() {
@@ -71,6 +76,6 @@ export class ServiceHost {
   async finishStop() {
     // Serialize start/stop; a canceled launch still cleans only its owned group.
     if (this.operation) { this.state = "stopping"; await this.operation; }
-    this.state = "stopping"; await this.cleanup(); this.state = "stopped"; this.error = null; return this.status();
+    this.state = "stopping"; await this.cleanup(); this.state = "stopped"; this.error = null; this.record("service_stopped"); return this.status();
   }
 }

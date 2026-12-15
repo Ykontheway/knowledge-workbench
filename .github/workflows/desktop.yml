@@ -1,4 +1,4 @@
-name: D18-D21 桌面生产资源与独立 MCP
+name: 桌面生产资源与独立 MCP
 on:
   push:
     branches: [main, aime/d1-workbench-entry]
@@ -54,6 +54,6 @@ jobs:
         with:
           name: desktop-${{ matrix.os }}
           path: |
-            verification/desktop-d21.json
+            verification/desktop-current.json
             verification/desktop-smoke.png
           retention-days: 14

@@ -22,6 +22,7 @@ import { EvaluationPage } from "./evaluation/EvaluationPage";
 import { GuidePage } from "./evaluation/GuidePage";
 import { LifecyclePage } from "./management/LifecyclePage";
 import { ManagementRuntimeProvider } from "./management/runtime";
+import { useWorkbenchShortcuts } from "./shared/shortcuts";
 import { ChangesPage } from "./mutations/ChangesPage";
 import {
   changesHash,
@@ -43,6 +44,7 @@ function currentHash(): string {
 }
 
 const App: React.FC = () => {
+  useWorkbenchShortcuts();
   const [route, setRoute] = useState<HashRoute>(() => parseHashRoute(currentHash()));
   const preview = isReplayPreview();
   const allowed = previewRouteAllowed(route, preview);

@@ -1,0 +1,103 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "version": "0.1.0-alpha.1",
+    "coreVersion": "0.1.0",
+    "electronVersion": "45.7.0",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "runtime": {
+      "schemaVersion": 1,
+      "status": "ready",
+      "pythonVersion": "3.11.18",
+      "packageVersion": "0.1.0",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "frozen": true,
+      "checks": {
+        "python": "ready",
+        "package": "ready",
+        "api": "ready",
+        "mcp": "ready",
+        "fts5": "ready"
+      }
+    },
+    "signing": "ad-hoc",
+    "signatureVerified": true,
+    "notarized": false,
+    "nativeAppSmoke": true,
+    "realUserAcceptance": false,
+    "artifacts": [
+      {
+        "file": "knowledge-workbench-0.1.0-alpha.1-darwin-arm64.dmg",
+        "bytes": 168160588,
+        "sha256": "5768fe16b82c0ae9574bd9445b0efd80f2319766fec2acec5cf23b2128d79245"
+      },
+      {
+        "file": "knowledge-workbench-0.1.0-alpha.1-darwin-arm64.zip",
+        "bytes": 151834930,
+        "sha256": "0839a0235fc13a89aae531addaf1c458b58d8f04d344e74a3e16ba8cdef6c25d"
+      }
+    ],
+    "createdAt": "2026-12-15T07:28:37.460Z",
+    "smokeChecks": [
+      "packaged_electron",
+      "frozen_native_python",
+      "fts5_ready",
+      "production_service_ready",
+      "packaged_chinese_import",
+      "packaged_actual_search",
+      "packaged_complete_evidence",
+      "packaged_document_version",
+      "packaged_cited_context",
+      "packaged_persistent_task",
+      "packaged_stable_mcp_config",
+      "packaged_renderer_search",
+      "packaged_backup_inspection",
+      "packaged_restore_service_resumed",
+      "packaged_restore_preserves_task_revision",
+      "packaged_restore_preserves_evidence",
+      "packaged_diagnostics_without_credentials",
+      "packaged_maintenance_ui",
+      "packaged_sample_search_ui",
+      "packaged_service_stop",
+      "packaged_service_restart"
+    ]
+  },
+  "acceptance": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "version": "0.1.0-alpha.1",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "checks": [
+      "packaged_electron",
+      "frozen_native_python",
+      "fts5_ready",
+      "production_service_ready",
+      "packaged_chinese_import",
+      "packaged_actual_search",
+      "packaged_complete_evidence",
+      "packaged_document_version",
+      "packaged_cited_context",
+      "packaged_persistent_task",
+      "packaged_stable_mcp_config",
+      "packaged_renderer_search",
+      "packaged_backup_inspection",
+      "packaged_restore_service_resumed",
+      "packaged_restore_preserves_task_revision",
+      "packaged_restore_preserves_evidence",
+      "packaged_diagnostics_without_credentials",
+      "packaged_maintenance_ui",
+      "packaged_sample_search_ui",
+      "packaged_service_stop",
+      "packaged_service_restart"
+    ],
+    "screenshotCaptured": true,
+    "clientVerified": false,
+    "nativeDialogVerified": false,
+    "inputMethodVerified": false,
+    "checkedAt": "2026-12-15T07:29:08.375Z",
+    "installedFromArchive": true
+  }
+}

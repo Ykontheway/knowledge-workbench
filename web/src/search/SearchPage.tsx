@@ -26,6 +26,7 @@ function Searcher({ mode, preview }: { mode: SearchMode; preview: boolean }) {
   const [notice, setNotice] = useState("");
   const [result, setResult] = useState<SearchData>();
   const generation = useRef(0), request = useRef<AbortController | undefined>(undefined);
+  const inputComposing = useRef(false);
   useEffect(() => () => { generation.current++; request.current?.abort(); }, []);
   useEffect(() => {
     const controller = new AbortController(); let disposed = false;
@@ -63,7 +64,7 @@ function Searcher({ mode, preview }: { mode: SearchMode; preview: boolean }) {
       {!sample && <button className={button} disabled={busy || checking} onClick={() => { setError(""); setNotice(""); setRevision(v => v + 1); }}>重新检查资料库</button>}
     </section>
     <section className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8" aria-label="知识查询">
-      <form onSubmit={event => { event.preventDefault(); void submit(); }} className="space-y-4">
+      <form onCompositionStart={() => { inputComposing.current = true; }} onCompositionEnd={() => { inputComposing.current = false; }} onKeyDown={event => { if (event.key === "Enter" && (inputComposing.current || event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault(); }} onSubmit={event => { event.preventDefault(); if (!inputComposing.current) void submit(); }} className="space-y-4">
         <label className="block space-y-3"><span className="text-sm font-semibold text-primary">{sample ? "选择预置查询" : "查询关键词"}</span>
           {sample ? <select aria-label="选择预置查询" disabled={busy} value={query} onChange={event => { setQuery(event.target.value); setResult(undefined); setError(""); setNotice(""); }} className="w-full rounded-xl border border-stone-200 bg-white p-3 text-sm">{sampleQueries.map(query => <option key={query} value={query}>{query}</option>)}</select>
             : <input aria-label="查询关键词" value={query} disabled={busy} maxLength={4000} autoComplete="off" onChange={event => { setQuery(event.target.value); setResult(undefined); setError(""); setNotice(""); }} placeholder="例如：健康检查、回滚、服务端口" className="w-full rounded-xl border border-stone-200 p-3 text-sm outline-accent" />}

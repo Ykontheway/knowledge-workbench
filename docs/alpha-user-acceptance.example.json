@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.1",
+  "crossClientProvenanceReviewed": false,
+  "crossClientSameEvidenceConfirmed": false,
+  "platforms": {
+    "darwin-arm64": { "status": "pending", "nativeDialogVerified": false, "inputMethodVerified": false, "highDpiVerified": false, "shortcutsVerified": false, "upgradeVerified": false },
+    "darwin-x64": { "status": "pending", "nativeDialogVerified": false, "inputMethodVerified": false, "highDpiVerified": false, "shortcutsVerified": false, "upgradeVerified": false },
+    "win32-x64": { "status": "pending", "nativeDialogVerified": false, "inputMethodVerified": false, "highDpiVerified": false, "shortcutsVerified": false, "upgradeVerified": false }
+  }
+}

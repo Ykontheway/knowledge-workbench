@@ -55,11 +55,27 @@ def main() -> int:
     action.add_argument("--serve", action="store_true")
     action.add_argument("--mcp", action="store_true")
     action.add_argument("--mcp-installed", action="store_true")
+    action.add_argument("--backup", type=Path)
+    action.add_argument("--inspect-backup", type=Path)
+    action.add_argument("--restore-backup", type=Path)
+    action.add_argument("--recover-backup", action="store_true")
     parser.add_argument("--installation", type=Path)
     parser.add_argument("--library-id")
     parser.add_argument("--database", type=Path)
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
+    if args.backup or args.inspect_backup or args.restore_backup or args.recover_backup:
+        from backup_store import backup, inspect, restore, recover, BackupError
+        if not args.inspect_backup and args.database is None:
+            parser.error("备份恢复需要 --database")
+        try:
+            value = (inspect(args.inspect_backup) if args.inspect_backup else backup(args.database, args.backup)
+                     if args.backup else restore(args.database, args.restore_backup) if args.restore_backup else recover(args.database))
+            print(json.dumps(value, ensure_ascii=False)); return 0
+        except BackupError as exc:
+            print(json.dumps({'error': str(exc)})); return 1
+        except Exception:
+            print(json.dumps({'error': 'backup_operation_failed'})); return 1
     if args.mcp_installed:
         if args.installation is None or args.database is None:
             parser.error("稳定 MCP 入口需要 --installation 和 --database")

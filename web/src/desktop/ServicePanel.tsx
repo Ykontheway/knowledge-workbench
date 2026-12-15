@@ -17,6 +17,6 @@ export function ServicePanel() {
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" aria-label="允许本次服务导入与任务保存" checked={write} disabled={busy || status?.state !== "stopped"} onChange={e => setWrite(e.target.checked)} />允许本次服务导入与任务保存（先停止服务再修改）</label>
     <div className="flex flex-wrap gap-3"><button className={button} disabled={busy || !status || status.state !== "stopped"} onClick={() => void action("start")}><Play size={15} />启动服务</button><button className={button} disabled={busy || !status || !["ready", "failed"].includes(status.state)} onClick={() => void action("stop")}><Square size={15} />停止服务</button><button className={button} disabled={busy || status?.state !== "failed"} onClick={() => void action("retry")}><RefreshCw size={15} />故障重试</button><a className={button} href="#tools?mode=live">读取工具配置</a></div>
     <p className="text-xs leading-6 text-stone-500">{status?.independentMcp ? "稳定 MCP 入口已准备，可在退出 UI 后由外部客户端继续使用。" : "稳定 MCP 尚未准备：请使用含冻结运行时的桌面资源。开发 Python 配置仍依赖工程路径。"}</p>
-    {(error || status?.error) && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error || "服务已停止响应；请故障重试。资料库会保留。"}</p>}
+    {(error || status?.error || status?.maintenanceError) && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{error || (status?.maintenanceError ? "数据升级或恢复检查未通过，请在连接页导出诊断，保留恢复点。" : "服务已停止响应；请故障重试。资料库会保留。")}</p>}
   </section>;
 }

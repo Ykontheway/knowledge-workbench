@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
 import { root } from "./runtime.mjs";
 const require = createRequire(import.meta.url), electron = require("electron");
-const data = await realpath(await mkdtemp(join(tmpdir(), "knowledge-desktop-d21-")));
+const data = await realpath(await mkdtemp(join(tmpdir(), "knowledge-desktop-")));
 const env = { ...process.env, KNOWLEDGE_DESKTOP_TEST_DATA: data }, args = [resolve(root, "desktop/smoke.mjs")];
 if (process.env.KNOWLEDGE_ELECTRON_TEST_NO_SANDBOX === "1") args.unshift("--no-sandbox");
 function launch(command, argv) {
@@ -29,6 +29,7 @@ try {
   const probe = JSON.parse(external.output.trim().split("\n").at(-1)); assert.equal(probe.status, "passed");
   // A new external session uses the stable bootstrap with UI fully absent.
   const fresh = launch(python, [join(root, "scripts/probe-installed-mcp.py"), join(data, "client-config.json")]); external = fresh; await wait(fresh, "EXTERNAL_MCP_READY"); fresh.stdin.write("continue\n"); await exited(fresh); assert.equal(fresh.exitCode, 0, fresh.errors);
-  const result = { schemaVersion: 1, status: "passed", platform: process.platform, architecture: process.arch, electron: "45.7.0", clientVerified: false, checks: [...facts.checks, "single_instance", "ui_exit_owned_ports_closed", "ui_exit_owned_pid_gone", ...probe.checks, "fresh_external_session_after_ui_exit"], checkedAt: new Date().toISOString() };
-  await mkdir(join(root, "verification"), { recursive: true }); await writeFile(join(root, "verification/desktop-d21.json"), JSON.stringify(result, null, 2) + "\n"); console.log(JSON.stringify(result));
+  const { version } = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
+  const result = { schemaVersion: 1, status: "passed", version, platform: process.platform, architecture: process.arch, electron: "45.7.0", clientVerified: false, checks: [...facts.checks, "single_instance", "ui_exit_owned_ports_closed", "ui_exit_owned_pid_gone", ...probe.checks, "fresh_external_session_after_ui_exit"], checkedAt: new Date().toISOString() };
+  await mkdir(join(root, "verification"), { recursive: true }); await writeFile(join(root, "verification/desktop-current.json"), JSON.stringify(result, null, 2) + "\n"); console.log(JSON.stringify(result));
 } finally { if (ui?.exitCode === null) { ui.stdin.write("stop\n"); await exited(ui).catch(() => ui.kill()); } if (external?.exitCode === null) external.kill(); await rm(data, { recursive: true, force: true }); }
