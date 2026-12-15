@@ -8,7 +8,7 @@
 |---|---|---|---|
 | D18 | Electron 生产静态资源、隔离 preload、受限 IPC 与原接口复用 | Linux Electron 加载 `knowledge://app/index.html`，隔离与 sandbox 设置检查、真实连接、中文资料检索、React 检索结果 | macOS／Windows 桌面运行待验证；尚未制作安装包 |
 | D19 | 原生文件／目录选择、拖拽授权、最近目录、逐项导入清单 | 实际中文目录与文件读取；IPC 读文件和真实导入完成；取消无副作用、文件变化／符号链接拒绝的自动化测试 | 取消测试使用原生 dialog 契约替身，实际 OS 对话框和真实拖拽交互待验证 |
-| D20 | 启停、重试、重复启动控制、只清所属进程 | 真实服务重复 start 复用、故障 kill 后恢复、renderer IPC 起停；退出后服务端口关闭且所属 PID 消失 | 当前新增 Windows 清理与 macOS 运行需 CI／实机确认；强制结束主进程未验证 |
+| D20 | 启停、重试、重复启动控制、只清所属进程；Windows API 专属 Job 约束后代 | 真实服务重复 start 复用、故障 kill 后恢复、renderer IPC 起停；退出后服务端口关闭且所属 PID 消失 | 当前新增 Windows Job 清理与 macOS 运行需 CI／实机确认；强制结束主进程未验证 |
 | D21 | 固定 MCP launcher、内容版本目录、原子安装指针、独立 stdio、公开向导 | UI 退出前建立外部 MCP；UI 正常退出后同会话检索／证据通过；UI 缺席时新会话通过；升级指针更新、旧版保留、篡改拒绝 | 这是外部 SDK，不是 Cursor／Claude Code；完整客户端验收沿用 D17 的待验证状态 |
 
 ## 验证方法与结果
@@ -33,6 +33,6 @@ Cursor／Claude Code 的真实使用与登录仍没有新的实机记录。稳�
 
 ## 公开预览与提交
 
-公开增量是桌面说明和 macOS／Windows 稳定 MCP 结构示例，网页仍禁用本机文件、API 和 MCP 操作。本轮会部署新的静态预览并验证主要交互；地址与结果回填到 JSON 和 README。
+公开增量是桌面说明和 macOS／Windows 稳定 MCP 结构示例，网页仍禁用本机文件、API 和 MCP 操作。已部署 [D21 临时公开预览](https://05713a070c8e.aime-app.bytedance.net/#tools?mode=sample)：17 个文件与构建逐字节一致，匿名 HTTP 与 hash 刷新通过。云端浏览器实际核对 Windows 稳定示例切换、复制到剪贴板、诊断禁用及 live 深链接隔离，未发现横向溢出。自动资源/网络捕获两次重试仍为 inconclusive（未观察到请求），不记为通过。
 
 本轮请求是“完成 D18—D21”，按现有分支开发并本地提交。未推送这些新任务，未创建 PR、合并 main、更新 GitHub Pages、发布 GitHub Release 或重复发布 PyPI。GitHub Pages 仍沿用上轮已发布版本。

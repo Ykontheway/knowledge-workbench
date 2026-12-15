@@ -79,6 +79,8 @@ def main() -> int:
             from mcp_bridge import run_mcp
             run_mcp(args.database, args.library_id)
         elif args.serve:
+            from windows_job import contain_api_process
+            contain_api_process()
             from workbench_server import run_workbench_server
             run_workbench_server(args.database, port=args.port)
         else:

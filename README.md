@@ -5,6 +5,8 @@
 前端作为独立 GitHub 项目维护，Python 核心继续来自 [Knowledge](https://github.com/Ykontheway/knowledge)。`knowledge-ykforward==0.1.0` 已于 2026-11-25 发布，本项目直接安装该版本。项目关系与接续说明见 [docs/project-boundary.md](docs/project-boundary.md)，本轮增量见 [CHANGELOG.md](CHANGELOG.md)。
 
 
+D18—D21 临时公开预览：[桌面与稳定 MCP 向导](https://05713a070c8e.aime-app.bytedance.net/#tools?mode=sample)。网页仅演示；实际桌面需从源码运行，当前增量尚未推送，正式 GitHub Pages 保留上轮版本。
+
 D18—D21 增加 Electron 生产桌面、本机原生文件选择与拖拽、后台服务起停与故障恢复、独立稳定 MCP 入口。桌面默认只读，可在连接页显式开启本次服务的导入与任务保存。启动、路径策略与平台验收见 [桌面工作台说明](docs/desktop-workbench.md) 和 [四任务验收](docs/d18-d21-acceptance.md)。
 
 D1 增加统一入口、服务连接状态和本机开发启动脚本。快照、回放、证据与版本页面复用上游发行源码，来源与修改记录见 [NOTICE](NOTICE)。

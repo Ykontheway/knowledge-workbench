@@ -59,7 +59,7 @@
         "evidence_after_exit",
         "fresh_external_session_after_ui_exit"
       ],
-      "checkedAt": "2026-12-15T06:55:32.587Z"
+      "checkedAt": "2026-12-15T07:00:34.489Z"
     }
   },
   "platforms": {
@@ -71,10 +71,103 @@
     "macOS/Windows 当前桌面实机验收",
     "原生 OS 文件/目录对话框与实际拖拽交互",
     "Cursor 与 Claude Code 真实工具接入",
-    "强制结束桌面主进程后的清理"
+    "强制结束桌面主进程后的清理",
+    "Windows API Job Object 专属后代清理"
   ],
   "previewDeployment": {
-    "status": "pending"
+    "status": "deployed",
+    "url": "https://05713a070c8e.aime-app.bytedance.net/#tools?mode=sample",
+    "files": [
+      {
+        "file": "assets/index-nUP5w2mQ.css",
+        "sha256": "bcc9d4599f52127584eea88ee6df7bc25731ef83b3b62acccffc4bb278e5bc40",
+        "bytes": 46017
+      },
+      {
+        "file": "assets/index-xCdwHEzB.js",
+        "sha256": "a40fb6d57f223b48b435b5ad726cf845442c29a15464f0ad1128507c0e5bc88e",
+        "bytes": 1052999
+      },
+      {
+        "file": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+        "bytes": 25960
+      },
+      {
+        "file": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+        "bytes": 18748
+      },
+      {
+        "file": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+        "bytes": 11232
+      },
+      {
+        "file": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+        "bytes": 18996
+      },
+      {
+        "file": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+        "bytes": 85068
+      },
+      {
+        "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+        "bytes": 48256
+      },
+      {
+        "file": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+        "bytes": 10252
+      },
+      {
+        "file": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+        "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a",
+        "bytes": 12108
+      },
+      {
+        "file": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+        "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109",
+        "bytes": 9004
+      },
+      {
+        "file": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+        "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+        "bytes": 15196
+      },
+      {
+        "file": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+        "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+        "bytes": 40404
+      },
+      {
+        "file": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+        "sha256": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2",
+        "bytes": 7504
+      },
+      {
+        "file": "favicon.svg",
+        "sha256": "71afdab2d5c5061adbc37d0ece7c03e4859ce57ed101745c99f16a0abf5d8775",
+        "bytes": 272
+      },
+      {
+        "file": "index.html",
+        "sha256": "8e6dc205d42cca6621a134044ef926000b2d9bdcee07575b49f42353ae92b8b0",
+        "bytes": 763
+      },
+      {
+        "file": "replay.json",
+        "sha256": "9cd0af3875b768b3a50326fc386452fcb88bf11af8ad58ef64f0499fc4a35d05",
+        "bytes": 263215
+      }
+    ],
+    "http": "匿名访问、资源和 hash 刷新通过",
+    "browser": "云端浏览器核对 Windows 稳定路径切换、复制、禁用诊断、live 深链接隔离、无横向溢出",
+    "visual": "未发现显著布局问题",
+    "automaticNetworkVerification": "inconclusive，重复检查均 no_network_requests_observed；未计入通过"
   },
   "remote": {
     "pushed": false,
@@ -84,5 +177,7 @@
   "previousMacCi": {
     "run": 49276502907,
     "status": "无法确认，两次 GitHub API 查询网络超时"
-  }
+  },
+  "implementationCommit": "80f0922",
+  "verifiedAt": "2026-12-15T07:00:34.489Z"
 }
