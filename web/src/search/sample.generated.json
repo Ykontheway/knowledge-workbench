@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "0.1.0",
+  "snapshotSha256": "7ddb8ce058dbbf1d95743f7f7dfd57baccc634a67f56319ed9979f9a428f8013",
+  "packets": [
+    {
+      "schemaVersion": 1,
+      "mode": "lexical",
+      "scope": "active",
+      "query": "健康检查",
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "evaluatedAt": "2026-10-20T11:00:00+08:00",
+      "topK": 5,
+      "hits": [
+        {
+          "unitId": "6d86bc0b-acd0-58e2-9340-709d6632b977",
+          "documentId": "f3e4fc81-945f-5349-a248-feda43839c62",
+          "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+          "sourceTitle": "deployment-guide.md",
+          "locator": "deployment-guide.md",
+          "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+          "sectionPath": [
+            "服务部署手册",
+            "上线验证",
+            "健康检查"
+          ],
+          "excerpt": "### 健康检查\n\n部署完成后访问 /healthz，返回 200 即表示进程已就绪。\n\n",
+          "truncated": false,
+          "startChar": 297,
+          "endChar": 342,
+          "status": "active",
+          "score": 0.01639344262295082
+        },
+        {
+          "unitId": "1d0cef30-2150-57ab-a034-cac8f650868d",
+          "documentId": "f3e4fc81-945f-5349-a248-feda43839c62",
+          "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+          "sourceTitle": "deployment-guide.md",
+          "locator": "deployment-guide.md",
+          "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+          "sectionPath": [
+            "服务部署手册",
+            "服务端口"
+          ],
+          "excerpt": "## 服务端口\n\n服务默认监听 8080 端口，可通过环境变量 PORT 覆盖；负载均衡器的健康检查也指向该端口。\n\n",
+          "truncated": false,
+          "startChar": 55,
+          "endChar": 114,
+          "status": "active",
+          "score": 0.016129032258064516
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "mode": "lexical",
+      "scope": "active",
+      "query": "回滚",
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "evaluatedAt": "2026-10-20T11:00:00+08:00",
+      "topK": 5,
+      "hits": [
+        {
+          "unitId": "e4f0ba15-0074-5b8d-85b1-cdb315d3b048",
+          "documentId": "f3e4fc81-945f-5349-a248-feda43839c62",
+          "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+          "sourceTitle": "deployment-guide.md",
+          "locator": "deployment-guide.md",
+          "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+          "sectionPath": [
+            "服务部署手册"
+          ],
+          "excerpt": "# 服务部署手册\n\n本手册说明 order-service 的部署、验证与回滚流程，适用于预发和生产环境。\n\n",
+          "truncated": false,
+          "startChar": 0,
+          "endChar": 55,
+          "status": "active",
+          "score": 0.01639344262295082
+        },
+        {
+          "unitId": "9a870eb0-e38b-55b0-be8d-aab3eea0b0b9",
+          "documentId": "f61d2593-5fee-589b-8274-f76a94b9ca2c",
+          "sourceId": "a65ad6cd-70c5-5630-8602-d7e073f7f603",
+          "sourceTitle": "oncall-faq.md",
+          "locator": "oncall-faq.md",
+          "checksum": "6aa53e49fedb3029de8ac2ae5bdfaceee0dd450db913d2cb5eaff54d72a187e3",
+          "sectionPath": [
+            "值班 FAQ",
+            "告警响了怎么办？"
+          ],
+          "excerpt": "## 告警响了怎么办？\n\n先查看监控面板的错误率曲线，再对照《服务部署手册》判断是否需要回滚。\n",
+          "truncated": false,
+          "startChar": 77,
+          "endChar": 125,
+          "status": "active",
+          "score": 0.016129032258064516
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "mode": "lexical",
+      "scope": "active",
+      "query": "order-service",
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "evaluatedAt": "2026-10-20T11:00:00+08:00",
+      "topK": 5,
+      "hits": [
+        {
+          "unitId": "e4f0ba15-0074-5b8d-85b1-cdb315d3b048",
+          "documentId": "f3e4fc81-945f-5349-a248-feda43839c62",
+          "sourceId": "e478f8ba-1ffc-516a-a4cd-0ae7b8a74210",
+          "sourceTitle": "deployment-guide.md",
+          "locator": "deployment-guide.md",
+          "checksum": "6f700a7b1ba52eef603c678ede954944c91103ab228aad01e745bb6e93211d53",
+          "sectionPath": [
+            "服务部署手册"
+          ],
+          "excerpt": "# 服务部署手册\n\n本手册说明 order-service 的部署、验证与回滚流程，适用于预发和生产环境。\n\n",
+          "truncated": false,
+          "startChar": 0,
+          "endChar": 55,
+          "status": "active",
+          "score": 0.01639344262295082
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "mode": "lexical",
+      "scope": "active",
+      "query": "无匹配演示ZXQ928",
+      "library": {
+        "id": "knowledge-public-snapshot-v1",
+        "mode": "sample",
+        "label": "Knowledge 公开样例",
+        "databasePath": null,
+        "sourceCount": 2,
+        "documentCount": 4,
+        "capturedAt": "2026-10-20T11:00:00+08:00"
+      },
+      "evaluatedAt": "2026-10-20T11:00:00+08:00",
+      "topK": 5,
+      "hits": []
+    }
+  ]
+}

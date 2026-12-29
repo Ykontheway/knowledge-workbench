@@ -1,0 +1,30 @@
+name: 工作台问题反馈
+description: 记录平台、版本和可复现的问题
+title: "[问题] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 工作台版本与来源
+      description: 例如 alpha.2、下载包名或源码提交；不要填写凭据。
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: 操作系统与架构
+      description: 填写实际 OS 版本、arm64／x64、浏览器或 AI 客户端版本。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤、期望与实际结果
+      description: 使用公开或合成资料说明复现步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 脱敏诊断与截图
+      description: 可附工作台导出的诊断；检查截图不包含个人资料，勿上传原始聊天记录、备份或 Token。

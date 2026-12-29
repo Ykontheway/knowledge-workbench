@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-alpha.2",
+  "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+  "checkedAt": "2026-12-15T08:29:03.360Z",
+  "status": "engineering_complete_acceptance_pending",
+  "tests": {
+    "python": {
+      "passed": 109,
+      "backupPassed": 12,
+      "windowsCiSourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8"
+    },
+    "frontend": {
+      "passed": 753,
+      "skipped": 2,
+      "previewPassed": 119
+    },
+    "desktopNode": {
+      "passed": 10,
+      "skipped": 0
+    },
+    "releaseContracts": {
+      "passed": 3
+    }
+  },
+  "publicPreview": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "version": "0.1.0-alpha.2",
+    "deployedSourceCommit": "45a93f0e5efffdf6e2b26d0d32c27452f54dbe6c",
+    "url": "https://ykontheway.github.io/knowledge-workbench/",
+    "browser": "用户本地 Chrome（macOS）",
+    "checks": [
+      "首次使用引导显示 alpha.2",
+      "预置健康检查检索返回2条",
+      "固定版本完整证据含 unit ID、段落 hash 和文档 checksum",
+      "新建合成任务保存后完整导航刷新仍存在",
+      "live 路由阻断",
+      "回放导览显示三阶段并读取 replay.json",
+      "读取资源列表只含本站静态资源（浏览器扩展请求单独排除）"
+    ],
+    "narrowViewport": {
+      "method": "同源 iframe 的实际渲染视口",
+      "width": 390,
+      "rootWidth": 382,
+      "horizontalOverflow": false,
+      "physicalMobileDeviceVerified": false
+    },
+    "scope": "浏览器与公开样例验证；不替代原生桌面对话框、输入法或真实客户端",
+    "checkedAt": "2026-12-15T08:10:25.874Z"
+  },
+  "publicFiles": {
+    "status": "passed",
+    "version": "0.1.0-alpha.2",
+    "deployedSourceCommit": "45a93f0e5efffdf6e2b26d0d32c27452f54dbe6c",
+    "files": [
+      {
+        "file": "assets/index-CZKRtX3N.js",
+        "sha256": "c9c7207d6e53c25fffe39e8dce9567239409b3699ce3bec4ccc133f1b616f896"
+      },
+      {
+        "file": "assets/index-PT-Etud8.css",
+        "sha256": "a6eb9ed6c206802565b34ca7845bc29639d47d149760750dcb8cb4dfd0ff386d"
+      },
+      {
+        "file": "assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd"
+      },
+      {
+        "file": "assets/inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+      },
+      {
+        "file": "assets/inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190"
+      },
+      {
+        "file": "assets/inter-greek-wght-normal-CkhJZR-_.woff2",
+        "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6"
+      },
+      {
+        "file": "assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956"
+      },
+      {
+        "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+      },
+      {
+        "file": "assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2"
+      },
+      {
+        "file": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+        "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a"
+      },
+      {
+        "file": "assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+        "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109"
+      },
+      {
+        "file": "assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+        "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e"
+      },
+      {
+        "file": "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+        "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+      },
+      {
+        "file": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+        "sha256": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2"
+      },
+      {
+        "file": "favicon.svg",
+        "sha256": "71afdab2d5c5061adbc37d0ece7c03e4859ce57ed101745c99f16a0abf5d8775"
+      },
+      {
+        "file": "index.html",
+        "sha256": "ee1a5c435103b5a1c6925004bf5ade2a678704f04c4798101b13f0e272dc4bf1"
+      },
+      {
+        "file": "replay.json",
+        "sha256": "9cd0af3875b768b3a50326fc386452fcb88bf11af8ad58ef64f0499fc4a35d05"
+      }
+    ],
+    "checkedAt": "2026-12-15T08:05:20.350Z"
+  },
+  "platforms": {
+    "darwin-arm64": {
+      "local": {
+        "acceptance": {
+          "schemaVersion": 1,
+          "status": "passed",
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "platform": "darwin",
+          "architecture": "arm64",
+          "checks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ],
+          "screenshotCaptured": true,
+          "clientVerified": false,
+          "nativeDialogVerified": false,
+          "inputMethodVerified": false,
+          "checkedAt": "2026-12-15T08:15:58.925Z",
+          "installedFromArchive": true
+        },
+        "upgrade": {
+          "schemaVersion": 1,
+          "status": "passed",
+          "version": "0.1.0-alpha.2",
+          "previousVersion": "0.1.0-alpha.1",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "platform": "darwin",
+          "architecture": "arm64",
+          "checks": [
+            "two_real_installed_applications",
+            "previous_documents_preserved",
+            "previous_evidence_identity_preserved",
+            "previous_task_revision_and_checksum_preserved",
+            "managed_files_preserved",
+            "stable_mcp_launcher_preserved",
+            "upgrade_marker_updated",
+            "previous_data_recovery_point_integrity"
+          ],
+          "counts": {
+            "documents": 3,
+            "evidence": 6,
+            "tasks": 1,
+            "files": 3
+          },
+          "nativeInteractionVerified": false,
+          "failureRollbackVerified": false,
+          "checkedAt": "2026-12-15T08:16:44.085643+00:00"
+        },
+        "manifest": {
+          "schemaVersion": 1,
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "coreVersion": "0.1.0",
+          "electronVersion": "45.7.0",
+          "platform": "darwin",
+          "architecture": "arm64",
+          "runtime": {
+            "schemaVersion": 1,
+            "status": "ready",
+            "pythonVersion": "3.11.18",
+            "packageVersion": "0.1.0",
+            "platform": "darwin",
+            "architecture": "arm64",
+            "frozen": true,
+            "checks": {
+              "python": "ready",
+              "package": "ready",
+              "api": "ready",
+              "mcp": "ready",
+              "fts5": "ready"
+            }
+          },
+          "signing": "ad-hoc",
+          "signatureVerified": true,
+          "notarized": false,
+          "nativeAppSmoke": true,
+          "realUserAcceptance": false,
+          "artifacts": [
+            {
+              "file": "knowledge-workbench-0.1.0-alpha.2-darwin-arm64.dmg",
+              "bytes": 168161158,
+              "sha256": "9d371131d704ec130507eda0b339af5bb38f8fee6ccbe0b40fa84b8ba01f2da9"
+            },
+            {
+              "file": "knowledge-workbench-0.1.0-alpha.2-darwin-arm64.zip",
+              "bytes": 151837063,
+              "sha256": "469b451864dc06287f87779a79226e7ed0041be03d1fd0575dc500cb1272fa27"
+            }
+          ],
+          "createdAt": "2026-12-15T08:15:30.371Z",
+          "smokeChecks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ]
+        }
+      },
+      "nativeInteraction": "pending",
+      "localArtifactsVerified": true,
+      "ci": {
+        "acceptance": {
+          "schemaVersion": 1,
+          "status": "passed",
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "platform": "darwin",
+          "architecture": "arm64",
+          "checks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ],
+          "screenshotCaptured": true,
+          "clientVerified": false,
+          "nativeDialogVerified": false,
+          "inputMethodVerified": false,
+          "checkedAt": "2026-12-15T08:26:45.851Z",
+          "installedFromArchive": true
+        },
+        "candidateAvailable": true
+      }
+    },
+    "linux-x64": {
+      "local": {
+        "acceptance": {
+          "schemaVersion": 1,
+          "status": "passed",
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "platform": "linux",
+          "architecture": "x64",
+          "checks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ],
+          "screenshotCaptured": true,
+          "clientVerified": false,
+          "nativeDialogVerified": false,
+          "inputMethodVerified": false,
+          "checkedAt": "2026-12-15T08:15:44.727Z",
+          "installedFromArchive": true
+        },
+        "manifest": {
+          "schemaVersion": 1,
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "coreVersion": "0.1.0",
+          "electronVersion": "45.7.0",
+          "platform": "linux",
+          "architecture": "x64",
+          "runtime": {
+            "schemaVersion": 1,
+            "status": "ready",
+            "pythonVersion": "3.11.15",
+            "packageVersion": "0.1.0",
+            "platform": "linux",
+            "architecture": "x86_64",
+            "frozen": true,
+            "checks": {
+              "python": "ready",
+              "package": "ready",
+              "api": "ready",
+              "mcp": "ready",
+              "fts5": "ready"
+            }
+          },
+          "signing": "unsigned",
+          "signatureVerified": false,
+          "notarized": false,
+          "nativeAppSmoke": true,
+          "realUserAcceptance": false,
+          "artifacts": [
+            {
+              "file": "knowledge-workbench-0.1.0-alpha.2-linux-x64.zip",
+              "bytes": 157964100,
+              "sha256": "e5ba46f053dbbec84ef8b649d0e7ab8c3729f265090303ed879991cd84226a69"
+            }
+          ],
+          "createdAt": "2026-12-15T08:15:16.572Z",
+          "smokeChecks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ]
+        }
+      },
+      "desktopIntegration": {
+        "passed": 29
+      },
+      "nativeInteraction": "not_a_release_target"
+    },
+    "win32-x64": {
+      "ci": {
+        "acceptance": {
+          "schemaVersion": 1,
+          "status": "passed",
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "platform": "win32",
+          "architecture": "x64",
+          "checks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ],
+          "screenshotCaptured": true,
+          "clientVerified": false,
+          "nativeDialogVerified": false,
+          "inputMethodVerified": false,
+          "checkedAt": "2026-12-15T08:18:54.610Z",
+          "installedFromArchive": true
+        },
+        "manifest": {
+          "schemaVersion": 1,
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "coreVersion": "0.1.0",
+          "electronVersion": "45.7.0",
+          "platform": "win32",
+          "architecture": "x64",
+          "runtime": {
+            "schemaVersion": 1,
+            "status": "ready",
+            "pythonVersion": "3.11.9",
+            "packageVersion": "0.1.0",
+            "platform": "win32",
+            "architecture": "amd64",
+            "frozen": true,
+            "checks": {
+              "python": "ready",
+              "package": "ready",
+              "api": "ready",
+              "mcp": "ready",
+              "fts5": "ready"
+            }
+          },
+          "signing": "unsigned",
+          "signatureVerified": false,
+          "notarized": false,
+          "nativeAppSmoke": true,
+          "realUserAcceptance": false,
+          "artifacts": [
+            {
+              "file": "knowledge-workbench-0.1.0-alpha.2-win32-x64.zip",
+              "bytes": 188069200,
+              "sha256": "322c201ea665bb2b4f7ef60c654bd51982a40524c9505bc8e3d9fa510b6bb8fc"
+            }
+          ],
+          "createdAt": "2026-12-15T08:18:17.053Z",
+          "smokeChecks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ]
+        }
+      },
+      "downloadedArtifactsVerified": true,
+      "desktopIntegration": {
+        "passed": 28,
+        "legacyReportedChecks": 29,
+        "excludedUnperformedCheck": "ui_exit_owned_pid_gone",
+        "ownedProcessCleanup": "Python Job Object 回归另行通过"
+      },
+      "nativeInteraction": "pending",
+      "realUpgrade": "pending"
+    },
+    "darwin-x64": {
+      "ci": {
+        "acceptance": {
+          "schemaVersion": 1,
+          "status": "passed",
+          "version": "0.1.0-alpha.2",
+          "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+          "platform": "darwin",
+          "architecture": "x64",
+          "checks": [
+            "packaged_electron",
+            "frozen_native_python",
+            "fts5_ready",
+            "production_service_ready",
+            "packaged_chinese_import",
+            "packaged_actual_search",
+            "packaged_complete_evidence",
+            "packaged_document_version",
+            "packaged_cited_context",
+            "packaged_persistent_task",
+            "packaged_stable_mcp_config",
+            "packaged_renderer_search",
+            "packaged_backup_inspection",
+            "packaged_restore_service_resumed",
+            "packaged_restore_preserves_task_revision",
+            "packaged_restore_preserves_evidence",
+            "packaged_diagnostics_without_credentials",
+            "packaged_maintenance_ui",
+            "packaged_sample_search_ui",
+            "packaged_service_stop",
+            "packaged_service_restart"
+          ],
+          "screenshotCaptured": true,
+          "clientVerified": false,
+          "nativeDialogVerified": false,
+          "inputMethodVerified": false,
+          "checkedAt": "2026-12-15T08:23:14.163Z",
+          "installedFromArchive": true
+        },
+        "candidateAvailable": true
+      },
+      "desktopIntegration": "macOS arm64 桌面 CI 另行通过；Intel 安装应用自身直启 21 项通过",
+      "nativeInteraction": "pending",
+      "realUpgrade": "pending"
+    }
+  },
+  "ci": [
+    {
+      "type": "runtime",
+      "runId": 49495416076,
+      "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+      "status": "success",
+      "url": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49495416076"
+    },
+    {
+      "type": "desktop",
+      "runId": 49495416004,
+      "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+      "status": "success",
+      "url": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49495416004"
+    },
+    {
+      "type": "native",
+      "runId": 49495416136,
+      "sourceCommit": "e9bf500a77f2cf3e86f0662e10ae0e8f6f3d98d8",
+      "status": "success",
+      "platforms": {
+        "win32-x64": "success",
+        "darwin-x64": "success",
+        "darwin-arm64": "success"
+      },
+      "url": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49495416136"
+    },
+    {
+      "type": "pages",
+      "runId": 49492507144,
+      "sourceCommit": "45a93f0e5efffdf6e2b26d0d32c27452f54dbe6c",
+      "status": "success",
+      "url": "https://github.com/Ykontheway/knowledge-workbench/actions/runs/49492507144"
+    }
+  ],
+  "release": {
+    "status": "blocked",
+    "automaticPublish": false,
+    "releaseCreated": false,
+    "missing": [
+      "真实 Cursor 与 Claude Code 同任务同证据接续及来源审核",
+      "三平台原生文件选择、拖拽、输入法、高 DPI、多屏和快捷键人工验收",
+      "Intel Mac 与 Windows 实际旧应用升级和失败升级恢复验收"
+    ]
+  },
+  "core": {
+    "package": "knowledge-ykforward",
+    "version": "0.1.0",
+    "pypiAlreadyPublished": true,
+    "pr16": "open",
+    "mainMerged": false,
+    "releaseDocumentationPendingSeparateRepository": true
+  },
+  "backfillScope": "最终记录只更新文档、测试注释与结果标签；不修改被测安装应用实现，候选与发行验证保持绑定 sourceCommit。"
+}

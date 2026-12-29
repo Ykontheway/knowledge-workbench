@@ -1,3 +1,4 @@
+import { workbenchFetch } from "../shared/workbenchFetch";
 import {
   ManagementError,
   type DocumentDTO,
@@ -29,7 +30,7 @@ function defaultFetcher(input: string, init: RequestInit): Promise<Response> {
   if (typeof globalThis.fetch !== "function") {
     throw new ManagementError("unavailable");
   }
-  return globalThis.fetch(input, init);
+  return workbenchFetch(input, init);
 }
 
 function isAbortLike(error: unknown): boolean {

@@ -104,13 +104,17 @@ export function sameOriginRequest(req: IncomingMessage, port: number): boolean {
 }
 
 export function managementMiddleware(config: RuntimeConfig | undefined, port: () => number) {
+  return readonlyProxyMiddleware(config, port, namespace, allowedManagementPath);
+}
+
+export function readonlyProxyMiddleware(config: RuntimeConfig | undefined, port: () => number, prefix: string, allowedPath: (path: string) => boolean, maxBytes = maxResponseBytes) {
   return (req: IncomingMessage, res: ServerResponse, next: () => void): void => {
     const path = req.url ?? "";
-    if (!path.startsWith(namespace)) { next(); return; }
+    if (!path.startsWith(prefix)) { next(); return; }
     // 所有校验先完成，再创建 upstream request；不是 proxyReq 事后拦截。
     if (!sameOriginRequest(req, port())) { safeError(res, 403, "management_proxy_forbidden"); return; }
     if (req.method !== "GET") { safeError(res, 405, "management_proxy_method"); return; }
-    if (!allowedManagementPath(path) || req.headers["transfer-encoding"] ||
+    if (!allowedPath(path) || req.headers["transfer-encoding"] ||
         (req.headers["content-length"] !== undefined && req.headers["content-length"] !== "0")) {
       safeError(res, 400, "management_proxy_validation"); return;
     }
@@ -131,7 +135,7 @@ export function managementMiddleware(config: RuntimeConfig | undefined, port: ()
       let size = 0;
       response.on("data", (chunk: Buffer) => {
         size += chunk.length;
-        if (size > maxResponseBytes) {
+        if (size > maxBytes) {
           safeError(res, 502, "management_upstream_unavailable");
           upstream.destroy();
         } else chunks.push(chunk);

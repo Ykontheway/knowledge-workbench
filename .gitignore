@@ -16,3 +16,8 @@ __pycache__/
 *.pyc
 core
 core.*
+.runtime/
+verification/
+*.workbench-imports/
+
+desktop/gateway.js

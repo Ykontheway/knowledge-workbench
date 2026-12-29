@@ -1,8 +1,18 @@
+import { parseContextRoute, type ContextRoute } from "../context/route";
+import { parseDiffRoute,type DiffRoute } from "../comparison/route";
 import type { ManagementMode } from "./mode";
 import type { JobStatus } from "./types";
+import { parseLibraryRoute, type LibraryRoute } from "../library/route";
+import { parseToolRoute, type ToolRoute } from "../tools/route";
+import { parseTaskRoute, type TaskRoute } from "../tasks/route";
+import { parseImportRoute, type ImportRoute } from "../imports/route";
+import { parseSearchRoute, type SearchRoute } from "../search/route";
+import { parseDocumentRoute, type DocumentRoute } from "../documents/route";
+import { parseEvidenceRoute, type EvidenceRoute } from "../evidence/route";
+import { parseChatRoute, type ChatRoute } from "../chat/route";
 
 export type DemoView = "overview" | "trace" | "diff";
-export type View = DemoView | "home" | "connection" | "lifecycle" | "evaluation" | "guide" | "changes";
+export type View = DemoView | "chat" | "home" | "connection" | "library" | "import" | "tools" | "tasks" | "search" | "context" | "evidence" | "document" | "comparison" | "lifecycle" | "evaluation" | "guide" | "changes";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const INTEGER_PATTERN = /^(0|[1-9]\d*)$/;
@@ -128,7 +138,7 @@ export type EvaluationRoute = EvaluationCompareRoute | EvaluationInvalidRoute;
 export type GuideRoute = GuideCompareRoute | GuideInvalidRoute;
 export type ChangesHashRoute = ChangesRoute | ChangesInvalidRoute;
 export type EntryRoute = { readonly view: "home" | "connection" };
-export type HashRoute = EntryRoute | DemoRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
+export type HashRoute = ChatRoute | EntryRoute | DemoRoute | LibraryRoute | ImportRoute | TaskRoute | ToolRoute | SearchRoute | ContextRoute | EvidenceRoute | DocumentRoute | DiffRoute | LifecycleRoute | EvaluationRoute | GuideRoute | ChangesHashRoute;
 
 export interface BreadcrumbMeta {
   readonly section: string;
@@ -296,6 +306,16 @@ function parseManagedSegments(segments: readonly string[], rawHash: string, sear
 }
 
 export function parseHashRoute(rawHash: string): HashRoute {
+  if (/^#?chat(?:$|[?/%\\\s])/i.test(rawHash)) return parseChatRoute(rawHash);
+  if (/^#?compare(?:$|[?/%\\\s])/i.test(rawHash)) return parseDiffRoute(rawHash);
+  if (/^#?document(?:$|[?/%\\\s])/i.test(rawHash)) return parseDocumentRoute(rawHash);
+  if (/^#?evidence(?:$|[?/%\\\s])/i.test(rawHash)) return parseEvidenceRoute(rawHash);
+  if (/^#?context(?:$|[?/%\\\s])/i.test(rawHash)) return parseContextRoute(rawHash);
+  if (/^#?search(?:$|[?/%\\\s])/i.test(rawHash)) return parseSearchRoute(rawHash);
+  if (/^#?tools(?:$|[?/%\\\s])/i.test(rawHash)) return parseToolRoute(rawHash);
+  if (/^#?tasks(?:$|[?/%\\\s])/i.test(rawHash)) return parseTaskRoute(rawHash);
+  if (/^#?import(?:$|[?/%\\\s])/i.test(rawHash)) return parseImportRoute(rawHash);
+  if (/^#?library(?:$|[?/%\\\s])/i.test(rawHash)) return parseLibraryRoute(rawHash);
   if (/^#?\/*changes(?:$|[?/%\\\s])/i.test(rawHash)) return parseChangesRoute(rawHash);
   const normalized = rawHash.replace(/^#/, "").trim();
   if (normalized === "home" || normalized === "connection") return { view: normalized };
@@ -400,10 +420,30 @@ function breadcrumbSection(mode: ManagementMode): { readonly section: string; re
 
 export function getBreadcrumbMeta(route: HashRoute): BreadcrumbMeta {
   switch (route.view) {
+    case "chat":
+      return { section: route.mode === "live" ? "本机会话与模型" : "公开会话样例", title: "统一会话", tone: route.mode === "live" ? "live" : "demo" };
     case "home":
       return { section: "Knowledge", title: "工作台入口", tone: "demo" };
     case "connection":
       return { section: "Knowledge", title: "连接状态", tone: "live" };
+    case "library":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例资料库", title: "资料库浏览", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "context":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机上下文 / 只读" : "公开预置上下文", title: "上下文预览", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "search":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例检索回放", title: "知识检索", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "comparison":
+      return { section: route.kind === "detail" && route.mode === "live" ? "本机文档 / 只读" : "公开样例文档", title: "版本差异", tone: route.kind === "detail" && route.mode === "live" ? "live" : "demo" };
+    case "document":
+      return { section: route.kind === "detail" && route.mode === "live" ? "本机文档 / 只读" : "公开样例文档", title: "文档详情", tone: route.kind === "detail" && route.mode === "live" ? "live" : "demo" };
+    case "evidence":
+      return { section: route.kind === "detail" && route.mode === "live" ? "本机资料库 / 只读" : "公开样例证据", title: "证据详情", tone: route.kind === "detail" && route.mode === "live" ? "live" : "demo" };
+    case "tools":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机 MCP 与客户端接入" : "公开配置样例", title: "AI 工具接入", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "tasks":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机任务与索引" : "浏览器任务样例", title: "任务工作台", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
+    case "import":
+      return { section: route.kind === "browse" && route.mode === "live" ? "本机文件导入" : "公开样例演示", title: "单文件导入", tone: route.kind === "browse" && route.mode === "live" ? "live" : "demo" };
     case "overview":
       return { section: "版本快照", title: "总览", tone: "demo" };
     case "trace":

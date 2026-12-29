@@ -31,6 +31,16 @@ body {
   min-height: 100vh;
 }
 
+/* Native zoom / high DPI keep text and focus visible in both desktop engines. */
+button, input, textarea, select { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 /* Scrollbar styling to match the paper theme */
 ::-webkit-scrollbar {
   width: 8px;

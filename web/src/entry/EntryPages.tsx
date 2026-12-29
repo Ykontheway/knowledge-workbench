@@ -1,7 +1,11 @@
-import { ArrowUpRight, BookOpen, CheckCircle2, Database, GitCompare, Layers, PlugZap, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ClipboardList, CheckCircle2, Database, GitCompare, Layers, PlugZap, RefreshCw, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
-import { EXPECTED_BACKEND_VERSION, type ConnectionReport, type ConnectionState } from "./connection-types";
+import { EXPECTED_BACKEND_VERSION, WORKBENCH_VERSION, type ConnectionReport, type ConnectionState } from "./connection-types";
 import { useConnection } from "./useConnection";
+import { DiagnosticDetails } from "./DiagnosticDetails";
+import { ServicePanel } from "../desktop/ServicePanel";
+import { MaintenancePanel } from "../desktop/MaintenancePanel";
+import { FirstRun } from "./FirstRun";
 
 const copy: Record<ConnectionState, { title: string; description: string }> = {
   ready: { title: "本机服务已连接", description: "健康检查与管理读取均已通过，可以进入本机只读工作台。" },
@@ -21,6 +25,10 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      {page === "home" && <FirstRun preview={preview} />}
+      {!preview && <ServicePanel />}
+      {!preview && page === "connection" && <MaintenancePanel />}
+      {preview && <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-xs leading-6 text-amber-900">D13 任务样例支持当前浏览器编辑与重置。知识检索、证据和版本使用固定公开语料；真实任务文件与索引需在本机体验。</div>}
       {page === "home" ? (
         <>
           <section className="grid gap-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm md:grid-cols-5 md:p-10">
@@ -31,7 +39,10 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
               <h2 className="text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl">让知识跟上<br />你的工作。</h2>
               <p className="max-w-lg text-sm leading-7 text-stone-600">从一条证据开始，找回原文、核对版本。先探索样例，或连接本机资料库，继续你的工作。</p>
               <div className="flex flex-wrap gap-3">
-                <a href="#replay/guide" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-700">打开样例工作台 <ArrowUpRight size={16} /></a>
+                <a href="#library?mode=sample" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-700">浏览样例资料库 <ArrowUpRight size={16} /></a>
+                <a href="#tasks?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验任务工作台 <ArrowUpRight size={16} /></a>
+                <a href="#context?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验上下文预览 <ArrowUpRight size={16} /></a>
+                <a href="#search?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验样例检索 <ArrowUpRight size={16} /></a>
                 <a href="#connection" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">{preview ? "了解本机连接" : "检查本机连接"} <PlugZap size={16} /></a>
               </div>
               <p className="text-xs leading-5 text-stone-500">样例内容有明确版本，可以追溯；本机能力以实际服务状态为准。</p>
@@ -52,8 +63,8 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
           <section aria-label="工作台快捷入口">
             <div className="mb-4 flex items-end justify-between"><h3 className="text-lg font-semibold text-primary">选择你的起点</h3><span className="text-xs text-stone-500">继承包内工作台能力</span></div>
             <div className="grid gap-4 sm:grid-cols-3">
-              <EntryCard href="#overview" icon={<Database size={21} />} title="浏览知识样例" description="从固定版本快照了解知识结构与来源。" label="版本快照" />
-              <EntryCard href="#trace" icon={<BookOpen size={21} />} title="查看原文证据" description="打开样例原文，沿着引用查找对应内容。" label="公开样例" />
+              <EntryCard href="#library?mode=sample" icon={<Database size={21} />} title="浏览知识样例" description="查看来源、文档版本与对应样例原文。" label="资料库浏览" />
+              <EntryCard href="#tasks?mode=sample" icon={<ClipboardList size={21} />} title="继续工作任务" description="编辑、保存任务和状态，随时恢复公开样例。" label="当前浏览器" />
               <EntryCard href="#diff" icon={<GitCompare size={21} />} title="对照版本变化" description="对比两次版本，查看内容增加与修改。" label="固定版本对照" />
             </div>
           </section>
@@ -72,9 +83,12 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
         </div>
         {!preview && report && <ConnectionDetails report={report} />}
         {!preview && report?.state === "ready" && !checking && <a href="#lifecycle/jobs" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">进入本机只读工作台 <ArrowUpRight size={16} /></a>}
-        {page === "connection" && <div className="mt-6 border-t border-stone-100 pt-5"><p className="text-sm leading-6 text-stone-600">本机运行方法见项目 README。当前开发版检查服务健康与管理读取；个人资料导入界面和 AI 客户端配置将在后续开发。</p><a href="#replay/guide" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">先探索只读样例 <ArrowUpRight size={15} /></a></div>}
+        {!preview && report?.state === "ready" && !checking && <a href="#library?mode=live" className="ml-5 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">浏览本机资料库 <ArrowUpRight size={16} /></a>}
+        {!preview && report?.state === "ready" && !checking && <a href="#search?mode=live" className="ml-5 mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">检索本机知识 <ArrowUpRight size={16} /></a>}
+        {page === "connection" && <div className="mt-6 border-t border-stone-100 pt-5"><p className="text-sm leading-6 text-stone-600">本机运行方法见项目 README；桌面版可管理服务与选择文件。AI 工具使用说明见工具接入页。</p><a href="#tools?mode=sample" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">桌面与 AI 工具接入向导 <ArrowUpRight size={15} /></a><a href="#replay/guide" className="ml-5 mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary">先探索只读样例 <ArrowUpRight size={15} /></a></div>}
       </section>
-      <footer className="flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-5 text-xs text-stone-500"><span>工作台 0.1.0-d1 · knowledge-ykforward {EXPECTED_BACKEND_VERSION}</span><span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} />{preview ? "样例模式 · 个人资料保留在本机" : "只读连接 · 以检查结果为准"}</span></footer>
+      {page === "connection" && <DiagnosticDetails report={report} preview={preview} />}
+      <footer className="flex flex-wrap justify-between gap-3 border-t border-stone-200 pt-5 text-xs text-stone-500"><span>工作台 {WORKBENCH_VERSION} · knowledge-ykforward {EXPECTED_BACKEND_VERSION}</span><span className="inline-flex items-center gap-1.5"><CheckCircle2 size={13} />{preview ? "样例模式 · 个人资料保留在本机" : "只读连接 · 以检查结果为准"}</span></footer>
     </div>
   );
 }

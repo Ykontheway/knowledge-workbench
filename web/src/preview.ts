@@ -12,6 +12,16 @@ export function initialHash(hash: string, _preview = isReplayPreview()): string 
 
 export function previewRouteAllowed(route: HashRoute, preview = isReplayPreview()): boolean {
   if (!preview) return true;
+  if (route.view === "chat") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "tools") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "tasks") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "context") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "comparison") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "document") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "evidence") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "search") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "import") return route.kind === "invalid" || route.mode === "sample";
+  if (route.view === "library") return route.kind === "invalid" || route.mode === "sample";
   if (route.view === "changes") return false;
   if (isLifecycleRoute(route) || isEvaluationRoute(route) || isGuideRoute(route)) {
     return route.mode === "replay";
