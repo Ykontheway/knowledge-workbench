@@ -55,7 +55,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <span className="text-[#d39b3b]">Knowledge</span>
           <span>工作台</span>
         </h1>
-        <p className="mt-2 text-xs text-[#a0aec0]">让知识跟上你的工作</p>
+        <p className="mt-2 text-xs text-[#a0aec0]">查资料、看原文、接着做任务</p>
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto p-4" aria-label="主导航">

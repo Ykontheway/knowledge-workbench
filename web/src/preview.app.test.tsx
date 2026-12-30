@@ -192,7 +192,7 @@ describe("显式 replay preview build：真实 App 的只读隔离", () => {
     // 现有合同只提供默认路由，不强制重写地址栏；不能由测试补写 hash。
     expect(window.location.hash).toBe("");
     expect(initialHash(window.location.hash)).toBe("#home");
-    expect(container.textContent).toContain("让知识跟上");
+    expect(container.querySelector("h2.text-3xl")?.textContent).toBe("找到原文，核对版本。");
     expect(container.textContent).toContain("样例体验，无需连接");
     expect(fetchMock).not.toHaveBeenCalled();
     await follow(container, "#connection");

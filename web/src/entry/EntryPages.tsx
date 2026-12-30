@@ -8,7 +8,7 @@ import { MaintenancePanel } from "../desktop/MaintenancePanel";
 import { FirstRun } from "./FirstRun";
 
 const copy: Record<ConnectionState, { title: string; description: string }> = {
-  ready: { title: "本机服务已连接", description: "健康检查与管理读取均已通过，可以进入本机只读工作台。" },
+  ready: { title: "本机服务已连接", description: "服务运行正常，也能读取管理数据。现在可以进入本机只读工作台。" },
   unconfigured: { title: "尚未配置本机连接", description: "使用项目的本机启动命令启动服务后，重新检查连接。你也可以先查看样例。" },
   offline: { title: "暂时无法连接服务", description: "确认本机服务和工作台已启动，再重新检查。样例内容仍可查看。" },
   unauthorized: { title: "服务可达，读取需要授权", description: "请检查启动环境中的访问凭据，重新启动工作台后再检查。" },
@@ -36,8 +36,8 @@ export function EntryPages({ page, preview }: { page: "home" | "connection"; pre
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-stone-500">
                 <span className="h-2 w-2 rounded-full bg-accent" /> KNOWLEDGE WORKBENCH
               </div>
-              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl">让知识跟上<br />你的工作。</h2>
-              <p className="max-w-lg text-sm leading-7 text-stone-600">从一条证据开始，找回原文、核对版本。先探索样例，或连接本机资料库，继续你的工作。</p>
+              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-4xl">找到原文，<br />核对版本。</h2>
+              <p className="max-w-lg text-sm leading-7 text-stone-600">先在样例里搜一段话，看看它出自哪篇文档。要查自己的文件，请连接本机资料库。</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#library?mode=sample" className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-700">浏览样例资料库 <ArrowUpRight size={16} /></a>
                 <a href="#tasks?mode=sample" className="inline-flex items-center gap-2 rounded-xl border border-stone-200 px-5 py-3 text-sm font-medium text-primary transition hover:bg-stone-50">体验任务工作台 <ArrowUpRight size={16} /></a>

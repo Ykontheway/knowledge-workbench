@@ -1,19 +1,21 @@
 # Knowledge Workbench · 知识工作台
 
-配合 `knowledge-ykforward[api,mcp]==0.1.0` 使用的 React / Electron 工作台，当前候选版本 **0.1.0-alpha.2**。
+Knowledge Workbench 是一个本地知识工作台。你可以导入自己的文档，搜索需要的段落，核对原文和版本，再把带引用的资料交给 AI 继续用。
+
+工作台基于 React 和 Electron，依赖 Python 核心包 `knowledge-ykforward[api,mcp]==0.1.0`。工作台自己的候选版本是 **0.1.0-alpha.2**。
 
 [公开样例体验](https://ykontheway.github.io/knowledge-workbench/#home) · [当前交付状态](docs/current-status.md) · [安装、备份与升级](docs/alpha-install-upgrade.md) · [会话与模型使用说明](docs/chat-workbench.md) · [AI 工具接续](docs/ai-client-handoff.md) · [变更记录](CHANGELOG.md)
 
 ## 现在可以做什么
 
-- 浏览、导入 Markdown / TXT，查看持久导入记录、重复策略与失败项重试。
-- 检索当前生效知识，核对固定版本原文、证据 hash、历史与版本差异。
-- 生成带引用的上下文，复制或下载 Markdown。
-- 保存任务、候选与已确认决策，导出固定任务版本的交接内容。
-- 为 Cursor、Claude Code 生成同一资料库的 MCP 配置，执行宿主 stdio 自检。
-- 在桌面管理本机服务、选择文件与目录、导出和恢复备份、查看版本及诊断。
-- 在统一会话中导入 Knowledge／OpenAI／ChatGPT／Claude JSON，保存完整消息树、来源与模型尝试，导出 JSON 和 Markdown。
-- 接入 OpenAI 兼容、Anthropic、Gemini，手动切换模型继续同一会话，或按任务类别自动路由并启用有界失败回退。
+- **导入文件：**浏览和导入 Markdown 或 TXT 文件，查看历次导入记录，选择如何处理重复文件。某个文件导入失败时，可以单独重试。
+- **查找原文：**搜索当前有效的内容，打开引用对应版本的原文，核对证据哈希，也可以查看历史记录、比较两个版本的差异。
+- **整理引用：**把搜到的段落整理成带引用的上下文，复制或下载为 Markdown。
+- **交接任务：**分别记录待定方案和已确认的决定，按指定的任务版本导出交接说明。
+- **连接 AI 工具：**为 Cursor 和 Claude Code 生成 MCP 配置，让它们读取同一个资料库。可以先在工作台通过 stdio 自检本机的 MCP 服务。
+- **管理桌面版：**启动或停止本机服务，选择文件或目录，导出或恢复备份，查看版本和诊断信息。
+- **迁移聊天记录：**导入 Knowledge、OpenAI、ChatGPT 或 Claude 格式的 JSON，保留消息分支、来源和模型调用记录；需要时可导出 JSON 或 Markdown。
+- **切换模型：**支持 OpenAI 兼容接口、Anthropic 和 Gemini。可以手动换模型接着聊，也可以让工作台按任务类别选择模型；启用失败回退后，最多尝试三个已启用的模型。
 
 共享知识和任务通过 MCP 接续，六个工具均为只读。新增会话与模型功能已接入当前源码，尚未进入旧 Alpha 候选或线上 Pages。聊天 JSON 保留全部记录，附件文件、客户端私有状态及统一账号管理的范围见[会话使用说明](docs/chat-workbench.md)。
 
