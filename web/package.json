@@ -2,7 +2,7 @@
   "name": "knowledge-workbench",
   "private": true,
   "version": "0.1.0-alpha.2",
-  "description": "Knowledge CI 多模式工作台，用于查看知识生命周期、追溯历史证据和对照检索质量。支持版本快照、静态回放与本机只读管理服务；受控更新默认关闭，以服务端授权为准。",
+  "description": "在 Knowledge CI 工作台查看知识从发布到变更的过程，核对历史引用，比较检索质量。可以查看版本快照、回放固定样例，也可以连接本机只读管理服务。受控更新默认关闭，只有服务端授权后才能使用。",
   "type": "module",
   "packageManager": "pnpm@12.4.2",
   "scripts": {

@@ -2,7 +2,7 @@
 
 本轮候选与验收状态见 [当前状态表](current-status.md)。
 
-工作台版本 `0.1.0-alpha.2`，Python 核心固定 `knowledge-ykforward[api,mcp]==0.1.0`。安装包包含 Electron、生产静态资源和本平台冻结 Python；使用者无需安装 Python 或 Node。
+桌面工作台的候选版本是 `0.1.0-alpha.2`，使用的 Python 核心包是 `knowledge-ykforward[api,mcp]==0.1.0`。安装包自带 Electron、工作台页面和适用于当前平台的 Python 运行环境。直接安装桌面版即可，不用另外装 Python 或 Node。
 
 ## 平台与安装
 
