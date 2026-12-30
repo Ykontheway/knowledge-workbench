@@ -55,7 +55,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <span className="text-[#d39b3b]">Knowledge</span>
           <span>工作台</span>
         </h1>
-        <p className="mt-2 text-xs text-[#a0aec0]">查资料、看原文、接着做任务</p>
+        <p className="mt-2 text-xs text-[#a0aec0]">搜索资料、核对原文、继续任务</p>
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto p-4" aria-label="主导航">
@@ -90,14 +90,14 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
             <p className="mt-2">
               {workspaceReplay
-                ? "静态回放只读取 replay.json，非实时、只读，不会观察新任务。加载失败会显示错误，不连接实时服务。"
-                : "没有管理服务时，版本快照页仍可访问；实时工作台会停在只读提示，不会伪造成功数据。"}
+                ? "当前页面只读取固定的 replay.json，不连接实时服务，也不会显示新任务。"
+                : "管理服务未启动时，仍可浏览版本快照；实时页面会停在提示状态，不会显示模拟数据。"}
             </p>
           </div>
           {workspaceReplay ? null : (
             <a className="block rounded-xl border border-[#2d3b5a] bg-[#152033] p-3 text-xs leading-5 text-[#d7e3f4] transition hover:border-[#d39b3b] hover:text-white" href={replayHref}>
-              <div className="font-semibold text-[#f4efe6]">打开静态回放预览</div>
-              <p className="mt-1 text-[#a0aec0]">只读回放包含真实评测任务、版本 Diff 和历史证据，使用固定的公开合成语料。</p>
+              <div className="font-semibold text-[#f4efe6]">打开静态回放</div>
+              <p className="mt-1 text-[#a0aec0]">使用固定的公开语料查看任务、版本差异和历史证据。</p>
             </a>
           )}
         </div>
@@ -106,7 +106,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="space-y-2">
             <SectionLabel label="受控更新 / 默认关闭" tone="live" />
             <NavItem active={currentView === "changes"} badge="仅隔离副本" icon={<GitCompare size={18} />} label="受控变更" onClick={() => onViewChange("changes")} />
-            <p className="px-3 text-xs leading-5 text-amber-200">仅隔离副本。是否可更新以服务端授权为准，未启用时停在安全提示。</p>
+            <p className="px-3 text-xs leading-5 text-amber-200">只能操作隔离副本。是否开放写入由服务端授权；未授权时只显示安全提示。</p>
           </div>
         )}
 
@@ -131,7 +131,7 @@ export const Layout: React.FC<LayoutProps> = ({
           target="_blank"
         >
           <CodeIcon size={18} />
-          <span>knowledge 包源码</span>
+          <span>Knowledge 核心源码</span>
         </a>
       </div>
     </aside>
@@ -149,7 +149,7 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="flex flex-wrap items-center gap-3">
             <div className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${currentTone === "live" ? "border-[#d39b3b] bg-amber-50 text-amber-800" : currentTone === "replay" ? "border-blue-200 bg-blue-50 text-blue-800" : "border-slate-200 bg-slate-50 text-slate-700"}`}>
               <Zap fill="currentColor" size={14} />
-              <span>{currentView === "chat" ? (currentTone === "live" ? "本机会话 · 多模型接续" : "公开会话样例 · 不调用模型") : currentView === "tools" ? (currentTone === "live" ? "本机 MCP · 配置与自检" : "AI 接入样例 · 不执行本机工具") : currentView === "tasks" ? (currentTone === "live" ? "本机任务 · 文件与索引" : "浏览器任务样例 · 可编辑") : currentView === "context" ? (currentTone === "live" ? "本机上下文 · 只读" : "公开样例 · 上下文回放") : currentView === "comparison" ? (currentTone === "live" ? "本机版本差异 · 只读" : "公开样例 · 版本差异") : currentView === "evidence" ? (currentTone === "live" ? "本机证据 · 只读" : "公开样例 · 证据详情") : currentView === "search" ? (currentTone === "live" ? "本机知识检索" : "公开样例 · 检索回放") : currentView === "import" ? (currentTone === "live" ? "本机文件导入" : "公开样例 · 导入演示") : currentView === "library" ? (currentTone === "live" ? "本机资料库 · 只读" : "公开样例资料库 · 固定快照") : currentView === "home" || currentView === "connection" ? (replayOnly ? "样例体验 · 只读" : "本机工作台 · D17") : currentView === "changes" && !replayOnly ? "受控更新 / 仅隔离副本 / 以服务端授权为准" : currentTone === "replay" ? "静态回放 · 非实时 / 仅合成公开语料" : currentTone === "live" ? "实时工作台 / 只读" : `Snapshot v${snapshot.schema_version} / 版本快照`}</span>
+              <span>{currentView === "chat" ? (currentTone === "live" ? "本机会话 · 多模型接续" : "公开会话样例 · 不调用模型") : currentView === "tools" ? (currentTone === "live" ? "本机 MCP · 配置与自检" : "AI 接入样例 · 不执行本机工具") : currentView === "tasks" ? (currentTone === "live" ? "本机任务 · 文件与索引" : "浏览器任务样例 · 可编辑") : currentView === "context" ? (currentTone === "live" ? "本机上下文 · 只读" : "公开样例 · 上下文回放") : currentView === "comparison" ? (currentTone === "live" ? "本机版本差异 · 只读" : "公开样例 · 版本差异") : currentView === "evidence" ? (currentTone === "live" ? "本机证据 · 只读" : "公开样例 · 证据详情") : currentView === "search" ? (currentTone === "live" ? "本机知识检索" : "公开样例 · 检索回放") : currentView === "import" ? (currentTone === "live" ? "本机文件导入" : "公开样例 · 导入演示") : currentView === "library" ? (currentTone === "live" ? "本机资料库 · 只读" : "公开样例资料库 · 固定快照") : currentView === "home" || currentView === "connection" ? (replayOnly ? "样例模式 · 只读" : "本机模式 · 只读") : currentView === "changes" && !replayOnly ? "受控更新 / 仅隔离副本 / 以服务端授权为准" : currentTone === "replay" ? "静态回放 · 非实时 / 仅合成公开语料" : currentTone === "live" ? "实时工作台 / 只读" : `Snapshot v${snapshot.schema_version} / 版本快照`}</span>
             </div>
           </div>
         </div>
